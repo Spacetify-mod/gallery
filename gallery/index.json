@@ -7609,7 +7609,7 @@
         },
         {
           "path": "main.js",
-          "sha256": "097c977a4d6cd4570fcd8d29d9123b475b4fa876fc8f7e105f9dfbc0e60dd293"
+          "sha256": "8c3dc67d4f1fb02007db2c64f23c5f23ba0bfd79e4d6bf9cfb9e8cf772983b92"
         }
       ],
       "showcase": {
@@ -7735,11 +7735,11 @@
       "files": [
         {
           "path": "extension.toml",
-          "sha256": "5c5e16cc1693d81be134c0dd938e9e1da1c2f1fed603b31c50c9abcc2331dbdf"
+          "sha256": "3638fd4fe8ee000e26e45ee30d8de6b53f1691f33a14f7baa2eeb5cc66d10acf"
         },
         {
           "path": "main.js",
-          "sha256": "2a33b619eef9b41807f7633ee57b49393c437cbb8c0d9db5b323f8c3238740e3"
+          "sha256": "f00a6d61a6c07ada3fe4a3318bc30d450140cedb38f8e05993acaddea567bd9d"
         }
       ],
       "showcase": {
@@ -7912,7 +7912,7 @@
         },
         {
           "path": "main.js",
-          "sha256": "7ae0a85b1a0c4c3a60f2f52ce4848c9f2f4b86fc99e39199f7a242d26adfff7e"
+          "sha256": "571f5c76947dea63d54498e72a76e9fd0da46ba83a2221081126bc9f2badeb8a"
         }
       ],
       "showcase": {
@@ -8002,7 +8002,7 @@
         },
         {
           "path": "main.js",
-          "sha256": "25a2467d780b9118a826e0833bdea6037cfe9ce1150fbbc7253b6ba1a3208c05"
+          "sha256": "f1382bd2ee7d5e41e070ef89c025fc8a601df9a76b2de1d0e00e5ca7d9372f77"
         }
       ],
       "showcase": {
@@ -8430,7 +8430,7 @@
         },
         {
           "path": "main.js",
-          "sha256": "3dcc43761b0087dffde5e05a5e796bd4fc7c0435311414ab0243f95b2bb882d9"
+          "sha256": "cce7dd31ffe69b0be2b778105afb0e249064a1fdb4f96a93e613375152cdb79c"
         }
       ],
       "showcase": {
