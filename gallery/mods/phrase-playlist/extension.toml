@@ -1,0 +1,10 @@
+# Phrase to Playlist, a spacetify extension. See docs/extensions.md for every field.
+
+id = "phrase-playlist"
+name = "Phrase to Playlist"
+version = "1.0.0"
+author = "spacetify"
+description = "Type a sentence and get a playlist whose song titles, read in order, say it."
+spacetify = ">=0.5.0"
+
+selectors = []

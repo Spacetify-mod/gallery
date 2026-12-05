@@ -1,0 +1,10 @@
+# Sort Play, a spacetify extension. See docs/extensions.md for every field.
+
+id = "sort-play"
+name = "Sort Play"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click a playlist or an album to play it, or save it, sorted by plays, release date, tempo, energy, mood and more."
+spacetify = ">=0.5.0"
+
+selectors = []

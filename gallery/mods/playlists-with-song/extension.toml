@@ -1,0 +1,15 @@
+# In My Playlists, a spacetify extension. See docs/extensions.md for every field.
+
+id = "playlists-with-song"
+name = "In My Playlists"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click a song to see every playlist of your library that has it, even in another version."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.only_mine]
+type = "boolean"
+default = false
+label = "Only look in the playlists I made"

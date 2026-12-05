@@ -1,0 +1,20 @@
+# Enhanced Songs, a spacetify extension. See docs/extensions.md for every field.
+
+id = "enhanced-songs"
+name = "Enhanced Songs"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click any playlist, even someone else's, to play only the songs Spotify suggests for it: new music in the same mood."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.count]
+type = "number"
+default = 50
+label = "How many songs to play (100 at most)"
+
+[settings.skip_liked]
+type = "boolean"
+default = true
+label = "Leave out the songs you already liked"

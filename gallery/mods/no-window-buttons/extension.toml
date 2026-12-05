@@ -1,0 +1,15 @@
+# No Window Buttons, a spacetify extension. See docs/extensions.md for every field.
+
+id = "no-window-buttons"
+name = "No Window Buttons"
+version = "1.0.0"
+author = "spacetify"
+description = "Hides the minimize, maximize and close buttons of Spotify's window, for a cleaner top bar. F8 brings them back."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.hidden]
+type = "boolean"
+default = true
+label = "Hide the window buttons"

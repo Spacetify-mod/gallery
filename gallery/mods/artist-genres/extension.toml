@@ -1,0 +1,15 @@
+# Artist Genres, a spacetify extension. See docs/extensions.md for every field.
+
+id = "artist-genres"
+name = "Artist Genres"
+version = "1.0.0"
+author = "spacetify"
+description = "Shows the genres of the artist playing next to their name, from MusicBrainz, the open music encyclopedia."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="now-playing-widget-v2"]']
+
+[settings.count]
+type = "number"
+default = 3
+label = "How many genres to show"

@@ -1,0 +1,15 @@
+# Desk Cat, a spacetify extension. See docs/extensions.md for every field.
+
+id = "desk-cat"
+name = "Desk Cat"
+version = "1.0.0"
+author = "spacetify"
+description = "Neko, the classic little pixel cat, runs after your mouse in Spotify, plays and falls asleep when you stop."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.size]
+type = "number"
+default = 32
+label = "Size in pixels (32 to 96)"

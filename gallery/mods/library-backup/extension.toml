@@ -1,0 +1,10 @@
+# Library Backup, a spacetify extension. See docs/extensions.md for every field.
+
+id = "library-backup"
+name = "Library Backup"
+version = "1.0.0"
+author = "spacetify"
+description = "Saves your playlists, their songs and your Liked Songs in one file on your computer, and puts back what went missing."
+spacetify = ">=0.5.0"
+
+selectors = []

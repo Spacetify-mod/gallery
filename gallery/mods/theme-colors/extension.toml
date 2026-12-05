@@ -1,0 +1,10 @@
+# Theme Colors, a spacetify extension. See docs/extensions.md for every field.
+
+id = "theme-colors"
+name = "Theme Colors"
+version = "1.0.0"
+author = "spacetify"
+description = "For theme makers: every colour Spotify uses right now, set by set, to change live and copy as a ready colors.toml."
+spacetify = ">=0.5.0"
+
+selectors = []

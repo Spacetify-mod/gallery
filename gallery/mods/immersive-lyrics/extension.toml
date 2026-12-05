@@ -1,0 +1,20 @@
+# Immersive Lyrics, a spacetify extension. See docs/extensions.md for every field.
+
+id = "immersive-lyrics"
+name = "Immersive Lyrics"
+version = "1.0.0"
+author = "spacetify"
+description = "Big lyrics that light up word by word on the music, over the cover in motion, in a page or full screen."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.size]
+type = "number"
+default = 34
+label = "Text size in pixels (20 to 64)"
+
+[settings.motion]
+type = "boolean"
+default = true
+label = "Moving background"

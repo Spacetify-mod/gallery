@@ -1,0 +1,10 @@
+# Compare Playlists, a spacetify extension. See docs/extensions.md for every field.
+
+id = "common-songs"
+name = "Compare Playlists"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click a playlist to compare it with another: the songs they share, and the ones only each has, to play or save."
+spacetify = ">=0.5.0"
+
+selectors = []
