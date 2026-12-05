@@ -1,0 +1,15 @@
+# Skip Stats, a spacetify extension. See docs/extensions.md for every field.
+
+id = "skip-stats"
+name = "Skip Stats"
+version = "1.0.0"
+author = "spacetify"
+description = "Counts the songs you skip and the ones you listen to the end, shows it in every playlist, and lists the songs you skip most."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="tracklist-row"]']
+
+[settings.rows]
+type = "boolean"
+default = true
+label = "Show the count in playlists and albums"

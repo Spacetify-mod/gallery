@@ -1,0 +1,21 @@
+# Beat Cat, a spacetify extension. See docs/extensions.md for every field.
+
+id = "beat-cat"
+name = "Beat Cat"
+version = "1.0.0"
+author = "spacetify"
+description = "A cat next to the song playing nods its head on the beat, at the song's own tempo."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="now-playing-widget-v2"]']
+
+[settings.color]
+type = "choice"
+default = "ginger"
+label = "Coat"
+choices = ["ginger", "black", "white", "grey", "tabby"]
+
+[settings.half]
+type = "boolean"
+default = false
+label = "Nod every other beat, for fast songs"

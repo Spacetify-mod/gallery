@@ -1,0 +1,21 @@
+# Liked Filter, a spacetify extension. See docs/extensions.md for every field.
+
+id = "liked-filter"
+name = "Liked Filter"
+version = "1.0.0"
+author = "spacetify"
+description = "Plays only the songs you liked, or skips them to discover the rest. One button in the player bar switches between the two."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.mode]
+type = "choice"
+choices = ["off", "only liked", "skip liked"]
+default = "off"
+label = "What to do with liked songs"
+
+[settings.notify]
+type = "boolean"
+default = true
+label = "Say when a song is skipped"

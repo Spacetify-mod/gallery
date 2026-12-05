@@ -1,0 +1,15 @@
+# Gamepad, a spacetify extension. See docs/extensions.md for every field.
+
+id = "gamepad"
+name = "Gamepad"
+version = "1.0.0"
+author = "spacetify"
+description = "Control Spotify from the couch with any game controller: move around, play, skip, like, change the volume."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.swap]
+type = "boolean"
+default = false
+label = "Swap the A and B buttons (Nintendo layout)"

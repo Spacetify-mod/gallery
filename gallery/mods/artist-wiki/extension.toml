@@ -1,0 +1,10 @@
+# Artist Wiki, a spacetify extension. See docs/extensions.md for every field.
+
+id = "artist-wiki"
+name = "Artist Wiki"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click an artist to read their Wikipedia page in Spotify, in your language when it exists."
+spacetify = ">=0.5.0"
+
+selectors = []

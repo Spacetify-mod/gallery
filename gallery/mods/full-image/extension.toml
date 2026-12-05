@@ -1,0 +1,10 @@
+# Full-size Image, a spacetify extension. See docs/extensions.md for every field.
+
+id = "full-image"
+name = "Full-size Image"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click a song, an album, an artist or a playlist to see its picture at full size, then open or copy it."
+spacetify = ">=0.5.0"
+
+selectors = []

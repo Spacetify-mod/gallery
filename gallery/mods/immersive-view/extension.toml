@@ -1,0 +1,45 @@
+# Immersive View, a spacetify extension. See docs/extensions.md for every field.
+
+id = "immersive-view"
+name = "Immersive View"
+version = "1.0.0"
+author = "spacetify"
+description = "One button or F11 hides everything around the music: the top bar, the side panels, the window buttons. Choose what goes."
+spacetify = ">=0.5.0"
+
+selectors = [
+  '[data-testid="topbar"]',
+  '[data-testid="now-playing-bar"]',
+  "#Desktop_LeftSidebar_Id",
+  "#Desktop_PanelContainer_Id",
+]
+
+[settings.topbar]
+type = "boolean"
+default = true
+label = "Hide the top bar"
+
+[settings.left]
+type = "boolean"
+default = true
+label = "Hide the library on the left"
+
+[settings.right]
+type = "boolean"
+default = true
+label = "Hide the panel on the right"
+
+[settings.player]
+type = "boolean"
+default = false
+label = "Hide the player bar"
+
+[settings.window_buttons]
+type = "boolean"
+default = true
+label = "Hide the window buttons"
+
+[settings.remember]
+type = "boolean"
+default = false
+label = "Start Spotify in immersive view if it was on"

@@ -1,0 +1,15 @@
+# Full Release Date, a spacetify extension. See docs/extensions.md for every field.
+
+id = "release-date"
+name = "Full Release Date"
+version = "1.0.0"
+author = "spacetify"
+description = "Album pages show the full release date, day and month included, and how long ago it was."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="album-page"] [data-testid="release-date"]']
+
+[settings.ago]
+type = "boolean"
+default = true
+label = "Also say how long ago it was"

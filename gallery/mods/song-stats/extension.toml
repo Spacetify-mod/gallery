@@ -1,0 +1,15 @@
+# Song Stats, a spacetify extension. See docs/extensions.md for every field.
+
+id = "song-stats"
+name = "Song Stats"
+version = "1.0.0"
+author = "spacetify"
+description = "Tempo, key, energy, mood, danceability and play count of any song, as Spotify measured them, in a right-click."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.button]
+type = "boolean"
+default = true
+label = "A button in the player bar, for the song playing"

@@ -1,0 +1,50 @@
+# Skip Versions, a spacetify extension. See docs/extensions.md for every field.
+
+id = "skip-versions"
+name = "Skip Versions"
+version = "1.0.0"
+author = "spacetify"
+description = "Skips the versions you do not want: remixes, live, sped up or slowed, acoustic, instrumental, or any word you choose."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.enabled]
+type = "boolean"
+default = true
+label = "Skip the versions chosen below"
+
+[settings.remix]
+type = "boolean"
+default = true
+label = "Remixes"
+
+[settings.live]
+type = "boolean"
+default = true
+label = "Live versions"
+
+[settings.speed]
+type = "boolean"
+default = true
+label = "Sped up, slowed, nightcore"
+
+[settings.acoustic]
+type = "boolean"
+default = false
+label = "Acoustic versions"
+
+[settings.instrumental]
+type = "boolean"
+default = false
+label = "Instrumental and karaoke versions"
+
+[settings.words]
+type = "string"
+default = ""
+label = "Other words to skip, separated by commas"
+
+[settings.notify]
+type = "boolean"
+default = true
+label = "Say when a song is skipped"

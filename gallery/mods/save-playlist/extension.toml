@@ -1,0 +1,15 @@
+# Save Playlist, a spacetify extension. See docs/extensions.md for every field.
+
+id = "save-playlist"
+name = "Save Playlist"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click a playlist, an album or the queue to keep a copy of it in your library: Discover Weekly stays after Monday."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.date]
+type = "boolean"
+default = true
+label = "Add the date to the name of the copy"

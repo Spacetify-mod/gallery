@@ -1,0 +1,25 @@
+# Seek Keys, a spacetify extension. See docs/extensions.md for every field.
+
+id = "seek-keys"
+name = "Seek Keys"
+version = "1.0.0"
+author = "spacetify"
+description = "Moves through the song with the keyboard: 1 to 9 jump to 10 % to 90 %, the arrows go back or forward a few seconds."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.step]
+type = "number"
+default = 10
+label = "Seconds for each arrow press"
+
+[settings.digits]
+type = "boolean"
+default = true
+label = "Keys 0 to 9: jump to 0 % to 90 % of the song"
+
+[settings.arrows]
+type = "boolean"
+default = true
+label = "Left and right arrows: back and forward"
