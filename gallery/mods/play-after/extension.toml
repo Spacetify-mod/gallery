@@ -1,0 +1,15 @@
+# Play After This Song, a spacetify extension. See docs/extensions.md for every field.
+
+id = "play-after"
+name = "Play After This Song"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click an album, a playlist, an artist or a podcast: it starts as soon as the song playing ends, without cutting it. The queue is not touched."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.notify]
+type = "boolean"
+default = true
+label = "Say it when the switch is planned and when it happens"

@@ -1,0 +1,37 @@
+# Pixel Art, a spacetify extension. See docs/extensions.md for every field.
+
+id = "pixel-art"
+name = "Pixel Art"
+version = "1.0.0"
+author = "spacetify"
+description = "Turns covers and pictures into pixel art, with the size of the pixels and a retro palette to choose, and a button to switch it on and off."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.on]
+type = "boolean"
+default = true
+label = "Pixel art on"
+
+[settings.size]
+type = "number"
+default = 8
+label = "Size of the pixels, from 3 to 40"
+
+[settings.where]
+type = "choice"
+choices = ["covers", "everything"]
+default = "covers"
+label = "Pictures to change: covers only, or every picture"
+
+[settings.palette]
+type = "choice"
+choices = ["original", "retro", "gameboy"]
+default = "original"
+label = "Colours: the picture's, retro (64 colours) or Game Boy"
+
+[settings.button]
+type = "boolean"
+default = true
+label = "A button in the player bar to switch it on and off"

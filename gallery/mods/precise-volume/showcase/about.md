@@ -10,3 +10,7 @@ The volume in %, next to the volume bar. Change it with the mouse wheel, or clic
 ## Settings
 
 The wheel step (5 % by default), and turning the wheel off.
+
+## Credits
+
+A new take on the **Volume Percentage** extensions by [daksh2k](https://github.com/daksh2k) ([daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff)) and by [ohitstom](https://github.com/ohitstom) ([ohitstom/spicetify-extensions](https://github.com/ohitstom/spicetify-extensions)), Spicetify extensions, written from scratch for spacetify by the spacetify team.

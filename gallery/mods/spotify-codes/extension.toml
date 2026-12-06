@@ -1,0 +1,21 @@
+# Spotify Codes, a spacetify extension. See docs/extensions.md for every field.
+
+id = "spotify-codes"
+name = "Spotify Codes"
+version = "1.0.0"
+author = "spacetify"
+description = "The scannable Spotify Code of any song, album, playlist, artist or podcast, like on your phone: scan it with the Spotify app, save it as a picture or copy it."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.style]
+type = "choice"
+choices = ["cover", "theme", "black", "white"]
+default = "cover"
+label = "Code colours: the cover's, the theme's, black or white"
+
+[settings.button]
+type = "boolean"
+default = false
+label = "A button in the player bar, for the song playing"

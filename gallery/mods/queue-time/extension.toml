@@ -1,0 +1,21 @@
+# Queue Time, a spacetify extension. See docs/extensions.md for every field.
+
+id = "queue-time"
+name = "Queue Time"
+version = "1.0.0"
+author = "spacetify"
+description = "How long is left in the queue, and at what time it ends, at the top of the queue panel: the songs you queued, and the rest of the album or playlist."
+spacetify = ">=0.5.0"
+
+selectors = ["#queue-panel"]
+
+[settings.count]
+type = "choice"
+choices = ["everything", "queued"]
+default = "everything"
+label = "Count the whole list, or only the songs you queued"
+
+[settings.button]
+type = "boolean"
+default = false
+label = "A button in the player bar that says it too"

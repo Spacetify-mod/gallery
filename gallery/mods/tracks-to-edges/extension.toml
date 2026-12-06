@@ -1,0 +1,10 @@
+# Move to Top or Bottom, a spacetify extension. See docs/extensions.md for every field.
+
+id = "tracks-to-edges"
+name = "Move to Top or Bottom"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click songs of one of your playlists: Move to top or Move to bottom, in one click, for one song or the whole selection, in their order."
+spacetify = ">=0.6.0"
+
+selectors = []

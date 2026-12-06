@@ -1,0 +1,51 @@
+# DJ Info, a spacetify extension. See docs/extensions.md for every field.
+
+id = "dj-info"
+name = "DJ Info"
+version = "1.0.0"
+author = "spacetify"
+description = "The tempo, the key (Camelot or classic), the year and more, on every song of your lists and on the song playing: what DJs need to mix in key."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="tracklist-row"]']
+
+[settings.bpm]
+type = "boolean"
+default = true
+label = "Tempo (BPM)"
+
+[settings.key]
+type = "choice"
+choices = ["camelot", "classic", "both", "off"]
+default = "camelot"
+label = "Key: Camelot (8A), classic (Am), both, or hidden"
+
+[settings.year]
+type = "boolean"
+default = true
+label = "Year of release"
+
+[settings.energy]
+type = "boolean"
+default = false
+label = "Energy, from 0 to 100"
+
+[settings.dance]
+type = "boolean"
+default = false
+label = "Danceability, from 0 to 100"
+
+[settings.plays]
+type = "boolean"
+default = false
+label = "Number of plays"
+
+[settings.lists]
+type = "boolean"
+default = true
+label = "In lists of songs"
+
+[settings.playing]
+type = "boolean"
+default = true
+label = "Under the song playing"

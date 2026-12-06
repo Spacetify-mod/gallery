@@ -1,0 +1,31 @@
+# Player Bar Clock, a spacetify extension. See docs/extensions.md for every field.
+
+id = "playbar-clock"
+name = "Player Bar Clock"
+version = "1.0.0"
+author = "spacetify"
+description = "The time of day in the player bar, in your language's format or the one you choose, with seconds and the date if you like. Click it to change how it looks."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.format]
+type = "choice"
+choices = ["auto", "24h", "12h"]
+default = "auto"
+label = "Format: as in your language, 24 hours or 12 hours"
+
+[settings.seconds]
+type = "boolean"
+default = false
+label = "Show the seconds"
+
+[settings.date]
+type = "boolean"
+default = false
+label = "Show the date"
+
+[settings.ampm]
+type = "boolean"
+default = true
+label = "Show AM / PM in 12-hour format"

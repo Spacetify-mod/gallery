@@ -1,0 +1,21 @@
+# Japanese Reading, a spacetify extension. See docs/extensions.md for every field.
+
+id = "japanese-reading"
+name = "Japanese Reading"
+version = "1.0.0"
+author = "spacetify"
+description = "Reads Japanese names and lyrics for you: rōmaji, hiragana and katakana side by side, for songs, albums, artists and playlists, and every line of a song's lyrics."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.romaji]
+type = "choice"
+choices = ["macrons", "simple"]
+default = "macrons"
+label = "Rōmaji: long marks (Tōkyō) or simple (Toukyou)"
+
+[settings.button]
+type = "boolean"
+default = true
+label = "Player bar button, when the song playing is Japanese"

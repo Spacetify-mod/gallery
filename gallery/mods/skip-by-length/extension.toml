@@ -1,0 +1,40 @@
+# Skip by Length, a spacetify extension. See docs/extensions.md for every field.
+
+id = "skip-by-length"
+name = "Skip by Length"
+version = "1.0.0"
+author = "spacetify"
+description = "Skips songs that are too short (intros, skits, interludes) or too long, by the lengths you choose. A song you play on its own is never skipped."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.enabled]
+type = "boolean"
+default = true
+label = "Skip songs by their length"
+
+[settings.min]
+type = "number"
+default = 60
+label = "Skip songs shorter than, in seconds (0 to keep them all)"
+
+[settings.max]
+type = "number"
+default = 0
+label = "Skip songs longer than, in minutes (0 to keep them all)"
+
+[settings.podcasts]
+type = "boolean"
+default = false
+label = "Apply it to podcast episodes too"
+
+[settings.notify]
+type = "boolean"
+default = true
+label = "Say when a song is skipped"
+
+[settings.button]
+type = "boolean"
+default = true
+label = "A button in the player bar to switch it on and off"

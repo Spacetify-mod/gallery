@@ -1,0 +1,10 @@
+# Copy Anything, a spacetify extension. See docs/extensions.md for every field.
+
+id = "extended-copy"
+name = "Copy Anything"
+version = "1.0.0"
+author = "spacetify"
+description = "Right-click, then Copy…: the name, the artist, the link, the URI, the ID or all of Spotify's data of songs, albums, artists, playlists and podcasts, one or a whole selection."
+spacetify = ">=0.5.0"
+
+selectors = []

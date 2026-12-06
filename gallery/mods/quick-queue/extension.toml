@@ -1,0 +1,16 @@
+# Quick Queue, a spacetify extension. See docs/extensions.md for every field.
+
+id = "quick-queue"
+name = "Quick Queue"
+version = "1.0.0"
+author = "spacetify"
+description = "A queue button on every song of a list: one click adds it to the queue or takes it out, Shift or a right-click plays it next. It works on the selected songs too."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="tracklist-row"]']
+
+[settings.side]
+type = "choice"
+choices = ["right", "left"]
+default = "right"
+label = "Button next to the duration, or before the number"

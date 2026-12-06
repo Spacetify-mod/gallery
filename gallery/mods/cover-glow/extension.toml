@@ -2,12 +2,13 @@
 
 id = "cover-glow"
 name = "Cover Glow"
-version = "1.0.0"
+version = "1.1.0"
 author = "spacetify"
-description = "A soft glow in the cover's own colours, behind the cover of the Now Playing panel and of the player bar."
+description = "A soft glow in the cover's own colours, behind the cover of the Now Playing panel and of the player bar, and if you like the player bar and the panel tinted with them."
 spacetify = ">=0.4.0"
 
 selectors = [
+  '[data-testid="now-playing-bar"]',
   '#Desktop_PanelContainer_Id [data-testid="cover-art-image"]',
   '[data-testid="now-playing-bar"] [data-testid="cover-art-image"]',
 ]
@@ -31,3 +32,8 @@ label = "Breathe slowly while the music plays"
 type = "boolean"
 default = true
 label = "Also behind the small cover of the player bar"
+
+[settings.ambience]
+type = "boolean"
+default = false
+label = "Ambience: player bar and panel in the cover's colour"

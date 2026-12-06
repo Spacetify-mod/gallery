@@ -1,0 +1,15 @@
+# Sleep Timer, a spacetify extension. See docs/extensions.md for every field.
+
+id = "sleep-timer"
+name = "Sleep Timer"
+version = "1.0.0"
+author = "spacetify"
+description = "Stops the music after some minutes, at the end of the song or after a number of songs, like on your phone, and lowers the volume gently before."
+spacetify = ">=0.5.0"
+
+selectors = []
+
+[settings.fade]
+type = "number"
+default = 30
+label = "Lower the volume during the last seconds (0 to stop at once)"

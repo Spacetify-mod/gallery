@@ -1,0 +1,30 @@
+# AI Artist Blocker, a spacetify extension. See docs/extensions.md for every field.
+
+id = "ai-artist-blocker"
+name = "AI Artist Blocker"
+version = "1.0.0"
+author = "spacetify"
+description = "Skips the songs of artists known to be made by AI, from a public list of more than 10 000 artists kept up to date, and marks them with an AI badge everywhere in Spotify."
+spacetify = ">=0.5.0"
+
+selectors = ['[data-testid="tracklist-row"]']
+
+[settings.skip]
+type = "boolean"
+default = true
+label = "Skip the songs of AI artists"
+
+[settings.badge]
+type = "boolean"
+default = true
+label = "Show an AI badge next to AI artists"
+
+[settings.liked]
+type = "boolean"
+default = false
+label = "Never skip songs I liked"
+
+[settings.notify]
+type = "boolean"
+default = true
+label = "Say when a song is skipped"

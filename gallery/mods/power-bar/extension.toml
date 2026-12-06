@@ -1,0 +1,21 @@
+# Quick Search, a spacetify extension. See docs/extensions.md for every field.
+
+id = "power-bar"
+name = "Quick Search"
+version = "1.0.0"
+author = "spacetify"
+description = "Ctrl+Space opens a search bar over Spotify, like Spotlight: songs, artists, albums, playlists and your own playlists as you type. Enter opens, Ctrl+Enter plays, Shift+Enter queues."
+spacetify = ">=0.6.0"
+
+selectors = []
+
+[settings.shortcut]
+type = "choice"
+choices = ["ctrl+space", "alt+space", "ctrl+k", "ctrl+shift+space"]
+default = "ctrl+space"
+label = "Shortcut that opens it"
+
+[settings.count]
+type = "number"
+default = 3
+label = "Results per kind, from 1 to 8"

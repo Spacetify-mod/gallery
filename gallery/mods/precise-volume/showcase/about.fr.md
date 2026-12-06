@@ -10,3 +10,7 @@ Le volume en %, à côté de la barre de volume. Change-le à la molette de la s
 ## Réglages
 
 Le pas de la molette (5 % par défaut), et couper la molette.
+
+## Crédits
+
+Une nouvelle version des extensions **Volume Percentage** par [daksh2k](https://github.com/daksh2k) ([daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff)) et par [ohitstom](https://github.com/ohitstom) ([ohitstom/spicetify-extensions](https://github.com/ohitstom/spicetify-extensions)), des extensions Spicetify, réécrite de zéro pour spacetify par l'équipe spacetify.

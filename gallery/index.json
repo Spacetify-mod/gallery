@@ -639,19 +639,20 @@
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "a0924d814d68222c372aa607b08053055cb4a411e8e56ff08cddfc7873aaab38"
+          "sha256": "15042b805f7d380cc93a9c6cdd2145f59bc38af62e037d5c301467f5be6dc423"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "0cb87abf80626d0b29d30305fe1e704e488ee4e8bb5ebf02d7723b137d056a47"
+          "sha256": "c86a552dd92e2eee0eb1a301eb1b711bcd8d44b76021e676f34dd02a36419071"
         },
         "tags": [
           "volume",
           "player",
-          "mouse"
+          "mouse",
+          "spicetify"
         ]
       },
-      "updated": "2026-11-26"
+      "updated": "2026-12-06"
     },
     {
       "id": "no-podcasts",
@@ -7685,18 +7686,18 @@
       "kind": "extension",
       "name": "Cover Glow",
       "author": "spacetify",
-      "version": "1.0.0",
-      "description": "A soft glow in the cover's own colours, behind the cover of the Now Playing panel and of the player bar.",
-      "description_fr": "Une lueur aux couleurs de la pochette derrière le titre en cours, qui respire avec la musique.",
+      "version": "1.1.0",
+      "description": "A soft glow in the cover's own colours, behind the cover of the Now Playing panel and of the player bar, and if you like the player bar and the panel tinted with them.",
+      "description_fr": "Une lueur aux couleurs de la pochette derrière le titre en cours, et si tu veux la barre de lecture et le panneau teintés avec elles.",
       "path": "gallery/mods/cover-glow",
       "files": [
         {
           "path": "extension.toml",
-          "sha256": "23c83b8480ce34f84c0cca750434bb0daafd058063dced3d9f2da01a874dfe47"
+          "sha256": "d281322996fe9cf1b3c9333d9b98e36c15b13620bffe2e786284277489e4111d"
         },
         {
           "path": "main.js",
-          "sha256": "4e3c46a3a9dd4128b64809bdcf2592cce0495fe609a4f341d7bbb4b7b6515025"
+          "sha256": "72bbe6841e500af204844424786ccb711475dba4ac58822714dfe8a271e5a7ea"
         }
       ],
       "showcase": {
@@ -7708,11 +7709,11 @@
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "5b8dc0ce2d1f43314e3d15bdb6a45d321cfd150b55ea6024cb17ffdc240caca5"
+          "sha256": "f0c0e3db45efeb82d5dc4442d9fa2b7b218a889e1add7886f83fd6665b752f0e"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "2a213b2367ab741f3978d4455c33bb724d4edbfcb08f8ad6e2546f5039d565f6"
+          "sha256": "382b47f8f4997558e2ab650045afa96b22765c738f09641fcfaa750cf9b486b0"
         },
         "tags": [
           "cover",
@@ -7721,7 +7722,7 @@
           "spicetify"
         ]
       },
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     {
       "id": "desk-cat",
@@ -8034,18 +8035,18 @@
       "kind": "extension",
       "name": "Library Backup",
       "author": "spacetify",
-      "version": "1.0.0",
-      "description": "Saves your playlists, their songs and your Liked Songs in one file on your computer, and puts back what went missing.",
-      "description_fr": "Enregistre tes playlists, leurs titres et tes titres likés dans un fichier, et remet ce qui a disparu.",
+      "version": "1.1.0",
+      "description": "Saves your playlists, their songs, your Liked Songs and your settings in one file on your computer, and puts back what went missing.",
+      "description_fr": "Enregistre tes playlists, leurs titres, tes titres likés et tes réglages dans un fichier, et remet ce qui a disparu.",
       "path": "gallery/mods/library-backup",
       "files": [
         {
           "path": "extension.toml",
-          "sha256": "ac45df2134dd2bc092c5e353931d195cc5195974b8c27d6bbcc53921625874a5"
+          "sha256": "fb6dd288a3717eb899ce0f1b49cebc165908cdd27e9e3239b1b79d6b47b16ca6"
         },
         {
           "path": "main.js",
-          "sha256": "42fb945fc29c291adebe349a165112623d43f7a5436560d3f502c9b74039a3e6"
+          "sha256": "588e27ad068628974c1dde3c89c8a1ea629b49a3eff4c665b927aae31170d401"
         }
       ],
       "showcase": {
@@ -8057,11 +8058,11 @@
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "91770aa4fe8fc1e158822b7cb1bbce04803d9e961bae09bfdc66d513dca6141c"
+          "sha256": "d6a1b9d35ff3c486d34c35d9278cafd3cd25642fd7183826896a551eccfd2037"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "4f7379143e82c23d9fcc3ebcbf45d074dfc3d5d7adcffdca8473af71075cf2e9"
+          "sha256": "a7f8934a173124fa3e038845bb33ae0c1b1a732d1d353b3e2f562b19bc0e11a4"
         },
         "tags": [
           "backup",
@@ -8070,7 +8071,7 @@
           "spicetify"
         ]
       },
-      "updated": "2026-12-05"
+      "updated": "2026-12-06"
     },
     {
       "id": "liked-filter",
@@ -8718,6 +8719,727 @@
         ]
       },
       "updated": "2026-12-05"
+    },
+    {
+      "id": "ai-artist-blocker",
+      "kind": "extension",
+      "name": "AI Artist Blocker",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Skips the songs of artists known to be made by AI, from a public list of more than 10 000 artists kept up to date, and marks them with an AI badge everywhere in Spotify.",
+      "description_fr": "Passe les titres des artistes faits par IA, d'une liste publique de plus de 10 000 artistes tenue à jour, et les marque d'un badge IA partout dans Spotify.",
+      "path": "gallery/mods/ai-artist-blocker",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "9d5e12191ae67b0591ff4f38eee54e43a09faca9dd23fda4ee2d03f5762427b5"
+        },
+        {
+          "path": "main.js",
+          "sha256": "f177b59284d9d95e3b1dc88217a527235df9596fe37d766cdd832b1b0c432754"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-badge.webp",
+            "sha256": "bbeab2e7db72ff6ce46cbf3e16e355f60aa7b49ac016a9898fedf7e484e24a28"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "a75dcf13a839ae419eeeaa540fbf76ad480db833b8d7e3b9b5a9069011a4704a"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "091f511f03562263ddb6a6621609fd9f014099efc076520f270b00db1b95aace"
+        },
+        "tags": [
+          "ai",
+          "skip",
+          "artists",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "dj-info",
+      "kind": "extension",
+      "name": "DJ Info",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "The tempo, the key (Camelot or classic), the year and more, on every song of your lists and on the song playing: what DJs need to mix in key.",
+      "description_fr": "Le tempo, la tonalité (Camelot ou classique), l'année et plus, sur chaque titre de tes listes et sur le titre en cours : de quoi mixer en tonalité.",
+      "path": "gallery/mods/dj-info",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "72cf113309fad5b88303a3498b15567bcfad9fccb73855657b772e8a32c22de6"
+        },
+        {
+          "path": "main.js",
+          "sha256": "e79642fd439f35277f4de011bdcb51f1a55921bbcbbf15cba0e4c2b854d0a559"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-tags.webp",
+            "sha256": "ce1f07a183b77bfc455900fad4bdc3bee2d72925261a734e8bd6d85e3eb82d1c"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "46eb023c2e8a853653f41856773143e05c6a2836f92fb6545382646799802439"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "7fdfb4db906303cba705c8570b8cb3d73cda3a699295519e78f50e39436b4fe8"
+        },
+        "tags": [
+          "dj",
+          "bpm",
+          "key",
+          "lists",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "extended-copy",
+      "kind": "extension",
+      "name": "Copy Anything",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Right-click, then Copy…: the name, the artist, the link, the URI, the ID or all of Spotify's data of songs, albums, artists, playlists and podcasts, one or a whole selection.",
+      "description_fr": "Clic droit, puis Copier… : le nom, l'artiste, le lien, l'URI, l'ID ou toutes les données Spotify des titres, albums, artistes, playlists et podcasts, un seul ou toute une sélection.",
+      "path": "gallery/mods/extended-copy",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "ff1e24a93b63b8cbfbd1c71298c81b5a82aef460cdf23c8353ed756ee1682f2d"
+        },
+        {
+          "path": "main.js",
+          "sha256": "daf43b2a2f7e82d489c4cac911780868ef9baf87df179450a4acec33cd33b470"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-formats.webp",
+            "sha256": "139b32927f3fbc08be29be11eda8b6d6c48d825f4111b2615d4c706fb96d0465"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "979789866ccbd675ef594f61d3976139df0d81aa4a5a7dee9de0b9945527227d"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "08b5f194f02df98cb6b2ca979ae011c136a7d0a21fe039e2aa499f27fc759172"
+        },
+        "tags": [
+          "copy",
+          "share",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "japanese-reading",
+      "kind": "extension",
+      "name": "Japanese Reading",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Reads Japanese names and lyrics for you: rōmaji, hiragana and katakana side by side, for songs, albums, artists and playlists, and every line of a song's lyrics.",
+      "description_fr": "Lit pour toi les noms et les paroles en japonais : rōmaji, hiragana et katakana côte à côte, pour les titres, albums, artistes et playlists, et chaque ligne des paroles.",
+      "path": "gallery/mods/japanese-reading",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "ec08f273a48e2232632ccf10bf75cec60baa393df1c9e3945e249b782bd01827"
+        },
+        {
+          "path": "main.js",
+          "sha256": "69a6ff47614fe5cbe57de74b299d4696da81ab28abc5cac4d602b3adbb74f153"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-reading.webp",
+            "sha256": "5a7292feff533a81f65e1b9b54ee64513ebeb1d4910115208492a60dc408de71"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "b16d765b916b421a2e7b833272202d0f080fbc3bfb69b5e86beda26e716dc8cf"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "c5b69613985728f882554b75f8bdc71fdc75c01018f13667e1b753dc50f23a40"
+        },
+        "tags": [
+          "japanese",
+          "lyrics",
+          "language",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "made-for-you",
+      "kind": "extension",
+      "name": "Made For You",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "A crown in the top bar, and Ctrl+Shift+M, that open Made For You: your Daily Mixes, Discover Weekly, Release Radar and the other mixes Spotify makes for you.",
+      "description_fr": "Une couronne dans la barre du haut, et Ctrl+Maj+M, pour ouvrir Conçu pour vous : tes Daily Mix, Discover Weekly, Radar des sorties et les autres mix que Spotify fait pour toi.",
+      "path": "gallery/mods/made-for-you",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "6dc74073a2f9783755ee9f19d49bef7bc12e81a5b02889481eecb64c7092b781"
+        },
+        {
+          "path": "main.js",
+          "sha256": "bbe132070f9c814dae343dca172fe3b27bb9b388b7ef0c975b670e781ea8cf8f"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-button.webp",
+            "sha256": "8b94c8e08e138909e3765c5a997019ef97f3b7da9ffd551541bfb3c042aadce9"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "a0ed47611bc77cc6ee6c5f010a116f9e9d975fcf5d852912d9767c1799150ab8"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "cca3fc54324215c4fa4177fcbd18c88215c0cb3b7613060a395b035fc5d7421a"
+        },
+        "tags": [
+          "shortcut",
+          "mixes",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "pixel-art",
+      "kind": "extension",
+      "name": "Pixel Art",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Turns covers and pictures into pixel art, with the size of the pixels and a retro palette to choose, and a button to switch it on and off.",
+      "description_fr": "Change les pochettes et les images en pixel art, avec la taille des pixels et une palette rétro au choix, et un bouton pour l'allumer et l'éteindre.",
+      "path": "gallery/mods/pixel-art",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "c2f0d9f03386d3fbd400ca09d08ee6a44fc686cf015552057d2f36419779ef8b"
+        },
+        {
+          "path": "main.js",
+          "sha256": "094e986c4df6200c37b72dbfaa6f69a8ca17c813d3263cf7de32697ebce79e2b"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-covers.webp",
+            "sha256": "c68e6640c97b4e8578bdd73ef39e3c01dbca2cef89d52bcd08690ef0ecd2f9ef"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "b36b2e2ed1690ebb749404ea1b7a852411a03eadda21b73460a44dc031d678be"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "0bf56b7588e9a29abf3499354f17108120f4cb782f1eae538b5e7ef9716d2826"
+        },
+        "tags": [
+          "covers",
+          "look",
+          "retro",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "play-after",
+      "kind": "extension",
+      "name": "Play After This Song",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Right-click an album, a playlist, an artist or a podcast: it starts as soon as the song playing ends, without cutting it. The queue is not touched.",
+      "description_fr": "Clic droit sur un album, une playlist, un artiste ou un podcast : il démarre dès que le titre en cours se termine, sans le couper. La file d'attente n'est pas touchée.",
+      "path": "gallery/mods/play-after",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "5caee76f993ff3ab6c56ed576bc40b9f108070a1ee518647b6455cd919c572a1"
+        },
+        {
+          "path": "main.js",
+          "sha256": "3b3c2e02c2cfa3b3af371cf251c57d5d1920e7731a8e6f12f67d504bc26099f2"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-planned.webp",
+            "sha256": "fce68402ed576159c968002c5c32128c0c3bf355aa4b02821d53fe6597c89ce0"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "1afe3692a6f676ac1e153a94ece1cac6a5b06651c53408a8eea3f08dcad8e801"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "5ece29e1e0753732f5857249db9e6445f31b247411f698ef6b57eb552de78cff"
+        },
+        "tags": [
+          "queue",
+          "player",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "playbar-clock",
+      "kind": "extension",
+      "name": "Player Bar Clock",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "The time of day in the player bar, in your language's format or the one you choose, with seconds and the date if you like. Click it to change how it looks.",
+      "description_fr": "L'heure dans la barre de lecture, au format de ta langue ou à celui que tu choisis, avec les secondes et la date si tu veux. Clique dessus pour changer son allure.",
+      "path": "gallery/mods/playbar-clock",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "39d0598406a57f2dc9047ef22239bd3769817b64f487fd7a6409944f26016608"
+        },
+        {
+          "path": "main.js",
+          "sha256": "e8d4a0fd3b6e8b4b7f7054cb00a6f437c299d890a306e8c58c3ad36461ed1d10"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-clock.webp",
+            "sha256": "6dda740299ea5facc8743a5d00ccf02d52716383f0ebd7f17c22da7a47d62b21"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "39cb79274240c1cfd8038c0bcd07b2fe9d1eb175af64fbc121863cf7e423c879"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "d242f066a53f9f636d7f0694c30a11aa17627467eaf7526e8606b04f856176d5"
+        },
+        "tags": [
+          "clock",
+          "player",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "power-bar",
+      "kind": "extension",
+      "name": "Quick Search",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Ctrl+Space opens a search bar over Spotify, like Spotlight: songs, artists, albums, playlists and your own playlists as you type. Enter opens, Ctrl+Enter plays, Shift+Enter queues.",
+      "description_fr": "Ctrl+Espace ouvre une barre de recherche par-dessus Spotify, comme Spotlight : titres, artistes, albums, playlists et tes playlists pendant que tu tapes. Entrée ouvre, Ctrl+Entrée lance.",
+      "path": "gallery/mods/power-bar",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "3d9e37a5da9a47b85ac23db1afcedb81aa5806836337a855942af48a74908278"
+        },
+        {
+          "path": "main.js",
+          "sha256": "d0d14295cfa5d86e60347fd9ce953e066755095e014ce1971ec350c6b8bcb695"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-search.webp",
+            "sha256": "8cc2e61308a92a56f0b221b121680c72d1232474b03941e06fc8459a5ba292d5"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "5ca4238c7cc1673567c1b958d8fd265d3f8b13abbeb1ced36aa4d0c52d6170e3"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "a65656520543e6b6821ea5a4b86df7363e6b58d9774bc30e80053a2e979a1777"
+        },
+        "tags": [
+          "search",
+          "keyboard",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "queue-time",
+      "kind": "extension",
+      "name": "Queue Time",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "How long is left in the queue, and at what time it ends, at the top of the queue panel: the songs you queued, and the rest of the album or playlist.",
+      "description_fr": "Le temps qu'il reste dans la file d'attente, et l'heure où elle se termine, en haut du panneau de la file : tes titres ajoutés et la suite de l'album ou de la playlist.",
+      "path": "gallery/mods/queue-time",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "9fec14ac3583502804175f7bb6a3e6a6378f7e11c56773b57d7cc381c9acce2e"
+        },
+        {
+          "path": "main.js",
+          "sha256": "b46566576f8f9fc955235f03a9093db5141da98c62217d4edb27a1564ca521be"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-queue.webp",
+            "sha256": "ad33270c983edcdedf8208c94341851db891208ad80a0ac52a4aaf96dad30203"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "d3375ab40274bc04aff1bbf3e014ba70e41369b22abac578acb30cfa7a39868f"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "683796e2b57676af546f3837c7f1a73f00780eeb1fbf10ee8460aea87ccd961c"
+        },
+        "tags": [
+          "queue",
+          "time",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "quick-queue",
+      "kind": "extension",
+      "name": "Quick Queue",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "A queue button on every song of a list: one click adds it to the queue or takes it out, Shift or a right-click plays it next. It works on the selected songs too.",
+      "description_fr": "Un bouton file d'attente sur chaque titre d'une liste : un clic l'ajoute ou le retire, Maj ou un clic droit le lance juste après. Ça marche aussi sur les titres sélectionnés.",
+      "path": "gallery/mods/quick-queue",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "6760d0decd454e8657fc722645b7092395f98d0ea1f52db98aa923900eb0b575"
+        },
+        {
+          "path": "main.js",
+          "sha256": "e1f949a3031ef1187cd7502a5e287f020c90641884a67452b8312d26eb9c04de"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-buttons.webp",
+            "sha256": "02a7bac4e945410592338a31fcd5ef93c941209859fadf52fc64ccff8bb2ace0"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "2e42746bb0bd0b55930e167d1379d6a30e69808ce834a36d48644fdceef161c6"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "16a938b5b9db57fee8dd2f8b9d449176b4775b0c98905cf19e1615fe452fe151"
+        },
+        "tags": [
+          "queue",
+          "lists",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "skip-by-length",
+      "kind": "extension",
+      "name": "Skip by Length",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Skips songs that are too short (intros, skits, interludes) or too long, by the lengths you choose. A song you play on its own is never skipped.",
+      "description_fr": "Passe les titres trop courts (intros, sketches, interludes) ou trop longs, selon les durées que tu choisis. Un titre que tu lances tout seul n'est jamais passé.",
+      "path": "gallery/mods/skip-by-length",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "d3b86ed3e6aacf910559b844c221c87e0d711434e812b34d7e30c62d5be8289b"
+        },
+        {
+          "path": "main.js",
+          "sha256": "b2c9d5c0344c0b06013e972004958bf445581d10353a811af919368b6a2b3ddf"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-skipped.webp",
+            "sha256": "8e16faae3f83a94faf03ec082de711d9f0f23ec59b47b8cf16065719d7e93c3a"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "87eb74cf3d89ed0246a7ce34f1f10c8ffa03a5f94099ba7305e94a57909d1b5d"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "e3061aa3dc4fd04cf242bdf751acf053e05a910b20c4dd1ca98f4e4f45aa12d7"
+        },
+        "tags": [
+          "skip",
+          "player",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "sleep-timer",
+      "kind": "extension",
+      "name": "Sleep Timer",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Stops the music after some minutes, at the end of the song or after a number of songs, like on your phone, and lowers the volume gently before.",
+      "description_fr": "Arrête la musique après quelques minutes, à la fin du titre ou après un nombre de titres, comme sur ton téléphone, en baissant doucement le volume avant.",
+      "path": "gallery/mods/sleep-timer",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "13a523b1a0ec7cbfa90330ad3136dcc6ff858653db510c3648124a2bd53df2a3"
+        },
+        {
+          "path": "main.js",
+          "sha256": "7b0ec9fcaaa3ff2758ed160e0bd047b67f359acc2926a698f68cbdf019381ee3"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-timer.webp",
+            "sha256": "c06a4ca2363b5e0e643c4f231aaa3574d7aac672c217109b942e6bd5a73837a9"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "8893e6d4b82756fd5ec2aea2e2c3fe2ce1bd823adc34953455f96e8fbcdbaded"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "ed20ee8107ecfea4aa10e7032978ed474d38251c1296c7718b16c771c93513e0"
+        },
+        "tags": [
+          "timer",
+          "sleep",
+          "player",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "smooth-scroll",
+      "kind": "extension",
+      "name": "Smooth Scrolling",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "The mouse wheel glides instead of jumping, everywhere in Spotify: lists, pages, the side panels. You choose how far and how soft.",
+      "description_fr": "La molette de la souris glisse au lieu de sauter, partout dans Spotify : listes, pages, panneaux de côté. Tu choisis la distance et la douceur.",
+      "path": "gallery/mods/smooth-scroll",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "48dd7e0974f20d43f955a51895dd1d0bd96ce98a7348ece0ea95a7cfc6875782"
+        },
+        {
+          "path": "main.js",
+          "sha256": "bf2cd50e3ff6bba873f2bc043d9942db202756d884759f50ebaa0435b519c703"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-list.webp",
+            "sha256": "d638d60cf66cbe6f0d9f90c3b5df972200541323d11ad2fdac60c31ae8132dff"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "13926e2bc7ec3d24e4aae5a04e306700c553a38684b0e39db8a85d56b113ca1a"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "1869283637d0cd60acdbfa7c8431bf75c52c3c783b5b4a590b942e0dc2f15de4"
+        },
+        "tags": [
+          "scroll",
+          "mouse",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "spotify-codes",
+      "kind": "extension",
+      "name": "Spotify Codes",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "The scannable Spotify Code of any song, album, playlist, artist or podcast, like on your phone: scan it with the Spotify app, save it as a picture or copy it.",
+      "description_fr": "Le Spotify Code à scanner de n'importe quel titre, album, playlist, artiste ou podcast, comme sur ton téléphone : scanne-le avec l'appli Spotify, enregistre-le en image ou copie-le.",
+      "path": "gallery/mods/spotify-codes",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "44790f6a04e81a25c152475386b91eed4adcd39cab20edbe91ccb63e8fdf4306"
+        },
+        {
+          "path": "main.js",
+          "sha256": "f41ffce12b5cab2bf8e60a7c822bd4352dd1f6bc8267ff251b4c425345601408"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-code.webp",
+            "sha256": "0714098a621098fa807e87ac591e4771774e023935fe0c61a6956bd20601e7d5"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "4d2effff779209490e28d3256fdc6f370a4e7f448091eec972b3e2ddefac9d75"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "352b1df63b86212594f86d90a0546ca9041cbd2881587b2c64c83439df69776a"
+        },
+        "tags": [
+          "share",
+          "code",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "toggle-dj",
+      "kind": "extension",
+      "name": "Show DJ",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "A switch in Spotify's settings to show or hide Your DJ in your library, and a right-click on the DJ to take it out.",
+      "description_fr": "Un interrupteur dans les paramètres de Spotify pour montrer ou cacher Ton DJ dans ta bibliothèque, et un clic droit sur le DJ pour l'enlever.",
+      "path": "gallery/mods/toggle-dj",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "c89ef475a3bd7887c4088dd1521d6efd4b0eaed24458f4c01a15bf8939d1d32a"
+        },
+        {
+          "path": "main.js",
+          "sha256": "94b108ca75a9d5eae15cbdc3c0e29908d8078d5a69880f09b5a804fbc4a90df3"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-setting.webp",
+            "sha256": "38a54998d2ea24563368c1b6c44386c56daf742f97b62813468c425f35419e5f"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "85dec47bf14ee56d0346290ae3d9a98f2df909d10136e40c4e789511ad3ae053"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "739cc6adf8b39f56d4e617daef1d353e5ece00116db84e00019c69922fbf1450"
+        },
+        "tags": [
+          "dj",
+          "library",
+          "settings",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "tracks-to-edges",
+      "kind": "extension",
+      "name": "Move to Top or Bottom",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Right-click songs of one of your playlists: Move to top or Move to bottom, in one click, for one song or the whole selection, in their order.",
+      "description_fr": "Clic droit sur des titres d'une de tes playlists : Déplacer en haut ou Déplacer en bas, en un clic, pour un titre ou toute la sélection, dans leur ordre.",
+      "path": "gallery/mods/tracks-to-edges",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "8259c0076f5cff4b83faee22673d10e0c74fced8702668fe49bb899ab2880805"
+        },
+        {
+          "path": "main.js",
+          "sha256": "c2885fe48badd9762eb432979d9f7227b1796c18c1a9f19e2ff0555712f191aa"
+        }
+      ],
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-menu.webp",
+            "sha256": "37c5667e318d981657ee025b5af511e9b789c503ff6efd4a48b2302ae3121cfb"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "7f3ca5a7f0f97cf521a0a76c12e00daa41cf58dc3e7f1eb92cab2f8d3475959e"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "8f3888d13ea02977fad70e2e8e9a601ea87059d0374afdcac2dff16f2a96d7d2"
+        },
+        "tags": [
+          "playlists",
+          "sort",
+          "spicetify"
+        ]
+      },
+      "updated": "2026-12-06"
     }
   ]
 }

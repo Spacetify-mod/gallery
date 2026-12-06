@@ -1,0 +1,13 @@
+# Show DJ, a spacetify extension. See docs/extensions.md for every field.
+
+id = "toggle-dj"
+name = "Show DJ"
+version = "1.0.0"
+author = "spacetify"
+description = "A switch in Spotify's settings to show or hide Your DJ in your library, and a right-click on the DJ to take it out."
+spacetify = ">=0.6.0"
+
+selectors = [
+  '[data-testid="settings-page"]',
+  '[id="desktop.settings.explicitContentFilter"]',
+]

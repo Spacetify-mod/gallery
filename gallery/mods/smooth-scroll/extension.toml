@@ -1,0 +1,20 @@
+# Smooth Scrolling, a spacetify extension. See docs/extensions.md for every field.
+
+id = "smooth-scroll"
+name = "Smooth Scrolling"
+version = "1.0.0"
+author = "spacetify"
+description = "The mouse wheel glides instead of jumping, everywhere in Spotify: lists, pages, the side panels. You choose how far and how soft."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.speed]
+type = "number"
+default = 100
+label = "Distance per wheel step, in percent of normal (50 to 300)"
+
+[settings.smoothness]
+type = "number"
+default = 50
+label = "Softness, from 0 (snappy) to 100 (very soft)"

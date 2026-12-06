@@ -1,0 +1,15 @@
+# Made For You, a spacetify extension. See docs/extensions.md for every field.
+
+id = "made-for-you"
+name = "Made For You"
+version = "1.0.0"
+author = "spacetify"
+description = "A crown in the top bar, and Ctrl+Shift+M, that open Made For You: your Daily Mixes, Discover Weekly, Release Radar and the other mixes Spotify makes for you."
+spacetify = ">=0.4.0"
+
+selectors = []
+
+[settings.shortcut]
+type = "boolean"
+default = true
+label = "Open it with Ctrl+Shift+M too"

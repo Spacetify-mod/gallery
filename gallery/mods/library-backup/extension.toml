@@ -2,9 +2,9 @@
 
 id = "library-backup"
 name = "Library Backup"
-version = "1.0.0"
+version = "1.1.0"
 author = "spacetify"
-description = "Saves your playlists, their songs and your Liked Songs in one file on your computer, and puts back what went missing."
+description = "Saves your playlists, their songs, your Liked Songs and your settings in one file on your computer, and puts back what went missing."
 spacetify = ">=0.5.0"
 
 selectors = []

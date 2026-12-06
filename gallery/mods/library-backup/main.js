@@ -6,6 +6,10 @@
 // playlists you made that are gone are made again, with their songs, and
 // the liked songs that are no longer liked are liked again. Nothing is
 // changed before you say so, and nothing leaves your computer.
+//
+// The backup also keeps your settings: those of your spacetify extensions
+// and Spotify's own display choices (columns, sidebar width, sort order…).
+// They come back on another computer, or on another account.
 
 const FORMAT = "spacetify-library-backup";
 
@@ -30,6 +34,63 @@ spacetify.addStyle(`
 
 const day = () => new Date().toISOString().slice(0, 10);
 
+// ------------------------------------------------------------ settings
+
+// Spotify keeps its display choices under "<account>:", spacetify keeps
+// extension settings and data under "spacetify:". Spotify's statistics
+// and caches are left out: they are not settings.
+const ACCOUNT_KEY = /^([a-z0-9]{20,}):(.+)$/;
+// What extensions only keep to go faster, read again by them anyway.
+const CACHES = ["spacetify:dj-info"];
+
+async function myAccount() {
+  try {
+    const own = (await spacetify.library.playlists()).find((playlist) => playlist.isOwnedBySelf && playlist.owner && playlist.owner.uri);
+    if (own) return own.owner.uri.split(":")[2];
+  } catch {}
+  // No playlist of your own: the account with the most choices kept.
+  const counts = {};
+  for (const key of Object.keys(localStorage)) {
+    const found = key.match(ACCOUNT_KEY);
+    if (found) counts[found[1]] = (counts[found[1]] || 0) + 1;
+  }
+  return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || null;
+}
+
+async function readSettings() {
+  const account = await myAccount();
+  const spacetifyKeys = {};
+  const spotifyKeys = {};
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith("spacetify:") && !CACHES.includes(key)) spacetifyKeys[key] = localStorage.getItem(key);
+    const found = account && key.match(ACCOUNT_KEY);
+    if (found && found[1] === account) spotifyKeys[found[2]] = localStorage.getItem(key);
+  }
+  // The AI artists list is read again from GitHub: only your own choices are kept.
+  const ai = spacetifyKeys["spacetify:ai-artist-blocker"];
+  if (ai) {
+    try {
+      const { ai: marked = [], human = [] } = JSON.parse(ai);
+      spacetifyKeys["spacetify:ai-artist-blocker"] = JSON.stringify({ ai: marked, human });
+    } catch {
+      delete spacetifyKeys["spacetify:ai-artist-blocker"];
+    }
+  }
+  return { spacetify: spacetifyKeys, spotify: spotifyKeys };
+}
+
+async function writeSettings(settings) {
+  const account = await myAccount();
+  for (const [key, value] of Object.entries(settings.spacetify || {})) {
+    if (key.startsWith("spacetify:") && typeof value === "string") localStorage.setItem(key, value);
+  }
+  if (account) {
+    for (const [key, value] of Object.entries(settings.spotify || {})) {
+      if (typeof value === "string") localStorage.setItem(`${account}:${key}`, value);
+    }
+  }
+}
+
 async function makeBackup(say) {
   const playlists = await spacetify.library.playlists();
   const saved = [];
@@ -46,7 +107,9 @@ async function makeBackup(say) {
   }
   say(t("Reading Liked Songs…", "Lecture des titres likés…"));
   const liked = (await spacetify.library.tracks("spotify:collection")).map((track) => track.uri);
-  return { format: FORMAT, version: 1, made: new Date().toISOString(), playlists: saved, liked };
+  say(t("Reading settings…", "Lecture des réglages…"));
+  const settings = await readSettings();
+  return { format: FORMAT, version: 2, made: new Date().toISOString(), playlists: saved, liked, settings };
 }
 
 function download(name, data) {
@@ -116,7 +179,9 @@ async function restore(backup, area) {
   when.className = "stlb-quiet";
   when.textContent = t(`Backup of ${String(backup.made).slice(0, 10)}.`, `Sauvegarde du ${String(backup.made).slice(0, 10)}.`);
   area.append(when);
-  if (!lost.length && !unliked.length && !others.length) {
+  const settings = backup.settings || null;
+  const settingCount = settings ? Object.keys(settings.spacetify || {}).length + Object.keys(settings.spotify || {}).length : 0;
+  if (!lost.length && !unliked.length && !others.length && !settingCount) {
     area.append(document.createTextNode(t("Nothing is missing: your library has everything of this backup.", "Rien ne manque : ta bibliothèque a tout ce que contient cette sauvegarde.")));
     return;
   }
@@ -139,6 +204,19 @@ async function restore(backup, area) {
         say(t(`Liking songs… ${start} / ${unliked.length}`, `Ajout aux titres likés… ${start} / ${unliked.length}`));
         await spacetify.library.save(unliked.slice(start, start + 50));
       }
+    } });
+  }
+  let reload = false;
+  if (settingCount) {
+    const choice = check(
+      t("Put back the settings of this backup (your extensions' and Spotify's display choices); Spotify reloads after", "Remettre les réglages de cette sauvegarde (ceux de tes extensions et l'affichage de Spotify) ; Spotify se recharge après"),
+      false,
+    );
+    area.append(choice.label);
+    choices.push({ choice, run: async (say) => {
+      say(t("Putting settings back…", "Remise des réglages…"));
+      await writeSettings(settings);
+      reload = true;
     } });
   }
   if (others.length) {
@@ -170,6 +248,7 @@ async function restore(backup, area) {
     try {
       for (const { choice, run } of choices) if (choice.box.checked) await run((text) => (status.textContent = text));
       status.textContent = t("Done: everything chosen is back.", "Fait : tout ce qui était coché est revenu.");
+      if (reload) setTimeout(() => location.reload(), 1500);
     } catch (error) {
       spacetify.log.warn(error);
       status.textContent = t(
@@ -186,8 +265,8 @@ function open() {
   box.className = "stlb";
   const intro = document.createElement("p");
   intro.textContent = t(
-    "A backup is one file with your playlists, their songs and your Liked Songs. Keep it somewhere safe: if a playlist disappears, it can come back from it.",
-    "Une sauvegarde est un fichier avec tes playlists, leurs titres et tes titres likés. Garde-le en lieu sûr : si une playlist disparaît, elle pourra revenir grâce à lui.",
+    "A backup is one file with your playlists, their songs, your Liked Songs and your settings. Keep it somewhere safe: if a playlist disappears, it can come back from it.",
+    "Une sauvegarde est un fichier avec tes playlists, leurs titres, tes titres likés et tes réglages. Garde-le en lieu sûr : si une playlist disparaît, elle pourra revenir grâce à lui.",
   );
   const row = document.createElement("div");
   row.className = "stlb-row";
@@ -210,9 +289,11 @@ function open() {
     try {
       const backup = await makeBackup((text) => (status.textContent = text));
       download(`spotify-backup-${day()}.json`, backup);
+      const lists = backup.playlists.length;
+      const songs = backup.liked.length;
       status.textContent = t(
-        `Saved: ${backup.playlists.length} playlists and ${backup.liked.length} liked songs, in your Downloads folder.`,
-        `Sauvegardé : ${backup.playlists.length} playlists et ${backup.liked.length} titres likés, dans ton dossier Téléchargements.`,
+        `Saved: ${lists} playlist${lists === 1 ? "" : "s"}, ${songs} liked song${songs === 1 ? "" : "s"} and your settings, in your Downloads folder.`,
+        `Sauvegardé : ${lists} playlist${lists > 1 ? "s" : ""}, ${songs} titre${songs > 1 ? "s" : ""} liké${songs > 1 ? "s" : ""} et tes réglages, dans ton dossier Téléchargements.`,
       );
     } catch (error) {
       spacetify.log.warn(error);
