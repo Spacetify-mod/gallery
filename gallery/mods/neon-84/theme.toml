@@ -1,0 +1,6 @@
+id = "neon-84"
+name = "Néon 84"
+version = "1.0.0"
+author = "spacetify"
+description = "Synthwave: a striped setting sun, an endless scrolling neon grid and glowing titles."
+spacetify = ">=0.2.0"

@@ -1,0 +1,228 @@
+/*
+ * Aurore — une aurore boréale qui ondule derrière Spotify.
+ *
+ * Calques (du fond vers l'avant) :
+ *   .Root              ciel arctique
+ *   .Root::before      étoiles clairsemées qui scintillent
+ *   cadre::after       grand voile d'aurore vert
+ *   cadre::before      second voile, magenta et cyan, à contretemps
+ *   .Root::after       silhouette des montagnes
+ * Seulement des accroches stables ; animations sur transform et opacity.
+ */
+
+:root {
+  --aur-glass: rgba(6, 18, 27, 0.56);
+  --aur-glass-edge: rgba(92, 255, 176, 0.13);
+  --aur-green: #5cffb0;
+  --aur-teal: #43e8d8;
+  --aur-magenta: #c77dff;
+  --aur-gradient: linear-gradient(110deg, var(--aur-teal), var(--aur-green) 45%, var(--aur-magenta));
+}
+
+/* ───────────── Le ciel ───────────── */
+
+.Root {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 100%, #0d2a36 0%, transparent 70%),
+    linear-gradient(180deg, #02060c 0%, #051321 45%, #0a2230 100%);
+}
+
+.Root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/stars-sparse.svg");
+  animation: aur-twinkle 7s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+/* Les montagnes, devant l'aurore. */
+.Root::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30vh;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/mountains.svg") bottom / 100% 100% no-repeat;
+}
+
+.Root > div:has(> div > .main-view-container),
+#global-nav-bar,
+div:has(> [data-testid="now-playing-bar"]) {
+  background: transparent !important;
+}
+
+/* Premier voile : vert, large, il ondule lentement. */
+.Root > div:has(> div > .main-view-container)::after {
+  content: "";
+  position: fixed;
+  left: -20%;
+  right: -20%;
+  top: 5%;
+  height: 70vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 35% 60% at 25% 60%, rgba(92, 255, 176, 0.85), transparent 70%),
+    radial-gradient(ellipse 30% 55% at 55% 45%, rgba(67, 232, 216, 0.7), transparent 70%),
+    radial-gradient(ellipse 28% 50% at 80% 65%, rgba(92, 255, 176, 0.7), transparent 70%);
+  filter: blur(30px);
+  transform-origin: 50% 100%;
+  animation: aur-wave-a 22s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Second voile : magenta et cyan, à contretemps. */
+.Root > div:has(> div > .main-view-container)::before {
+  content: "";
+  position: fixed;
+  left: -20%;
+  right: -20%;
+  top: 0;
+  height: 60vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 25% 45% at 35% 40%, rgba(199, 125, 255, 0.7), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 70% 35%, rgba(67, 232, 216, 0.6), transparent 70%);
+  filter: blur(46px);
+  transform-origin: 50% 0%;
+  animation: aur-wave-b 17s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes aur-twinkle {
+  from { opacity: 0.9; }
+  to   { opacity: 0.45; }
+}
+@keyframes aur-wave-a {
+  0%   { opacity: 0.7; transform: translateX(-6%) skewX(-8deg) scaleY(0.9); }
+  50%  { opacity: 1;   transform: translateX(3%)  skewX(6deg)  scaleY(1.1); }
+  100% { opacity: 0.8; transform: translateX(7%)  skewX(-4deg) scaleY(0.95); }
+}
+@keyframes aur-wave-b {
+  0%   { opacity: 0.5; transform: translateX(8%)  skewX(10deg) scaleY(1); }
+  100% { opacity: 0.9; transform: translateX(-8%) skewX(-6deg) scaleY(1.2); }
+}
+
+/* ───────────── Panneaux de glace ───────────── */
+
+div:has(> .main-view-container),
+.Root > div > div:has(.YourLibraryX),
+div:has(> div > div > div > #Desktop_PanelContainer_Id) {
+  background-color: var(--aur-glass) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(234, 255, 247, 0.08),
+    inset 0 0 0 1px var(--aur-glass-edge),
+    0 12px 40px rgba(0, 0, 0, 0.35);
+}
+#Desktop_PanelContainer_Id {
+  background-color: transparent !important;
+}
+
+/* ───────────── Lecteur ───────────── */
+
+[data-testid="now-playing-bar"] {
+  position: relative;
+}
+[data-testid="now-playing-bar"]::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -1px;
+  height: 1px;
+  background: var(--aur-gradient);
+  opacity: 0.6;
+}
+
+[data-testid="progress-bar"] {
+  --fg-color: var(--aur-green);
+  --is-active-fg-color: var(--aur-green);
+  --bg-color: rgba(92, 255, 176, 0.16);
+}
+[data-testid="progress-bar-background"] > div > div > div {
+  background: var(--aur-gradient) !important;
+  box-shadow: 0 0 10px rgba(92, 255, 176, 0.55);
+}
+[data-testid="progress-bar-handle"] {
+  background: #eafff7 !important;
+  box-shadow: 0 0 10px 2px rgba(92, 255, 176, 0.8);
+}
+
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] > span {
+  background: var(--aur-gradient) !important;
+  background-size: 220% 220% !important;
+  color: #04130c !important;
+  box-shadow: 0 0 18px rgba(92, 255, 176, 0.4);
+  animation: aur-flow 7s ease-in-out infinite alternate;
+}
+[data-testid="play-button"]:hover > span,
+[data-testid="control-button-playpause"]:hover > span {
+  box-shadow: 0 0 28px rgba(92, 255, 176, 0.75), 0 0 60px rgba(199, 125, 255, 0.3);
+}
+@keyframes aur-flow {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* ───────────── Contenu ───────────── */
+
+/* Les titres de page prennent les couleurs de l'aurore, qui coulent. */
+[data-testid="entity-header"] h1 {
+  background: linear-gradient(100deg, #eafff7 10%, var(--aur-green) 40%, var(--aur-teal) 60%, var(--aur-magenta) 85%, #eafff7);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 16px rgba(92, 255, 176, 0.3));
+  animation: aur-flow 9s ease-in-out infinite alternate;
+}
+
+[data-encore-id="card"] {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+[data-encore-id="card"]:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(92, 255, 176, 0.2),
+    0 0 26px rgba(67, 232, 216, 0.16);
+}
+
+#global-nav-bar form input:focus {
+  box-shadow: 0 0 0 1px var(--aur-green), 0 0 18px rgba(92, 255, 176, 0.3) !important;
+}
+
+::selection {
+  background-color: rgba(92, 255, 176, 0.3);
+  color: #fff;
+}
+:focus-visible {
+  outline-color: var(--aur-green);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(92, 255, 176, 0.22) !important;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(92, 255, 176, 0.45) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  .Root > div:has(> div > .main-view-container)::before,
+  .Root > div:has(> div > .main-view-container)::after,
+  [data-testid="play-button"] > span,
+  [data-testid="control-button-playpause"] > span,
+  [data-testid="entity-header"] h1 {
+    animation: none !important;
+  }
+}

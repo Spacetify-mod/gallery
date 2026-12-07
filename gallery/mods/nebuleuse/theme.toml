@@ -1,0 +1,6 @@
+id = "nebuleuse"
+name = "Nébuleuse"
+version = "1.0.0"
+author = "spacetify"
+description = "A living starry sky: twinkling stars in parallax, breathing nebulae, shooting stars and glass panels."
+spacetify = ">=0.2.0"
