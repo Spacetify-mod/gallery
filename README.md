@@ -57,6 +57,8 @@ shows what changed.
   in the mod's colours, like every other mod of the gallery. A screenshot
   shows your account, your music, and covers and photos that do not belong
   to us. The submission form asks you to confirm it.
+  [`tools/mockups/`](tools/mockups) draws that picture from your theme, still
+  or animated.
 
 ## Writing your own
 
