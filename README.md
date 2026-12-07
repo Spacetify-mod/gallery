@@ -45,6 +45,19 @@ that does not match. The mods themselves are in [`gallery/mods/`](gallery/mods).
 Only the account that sent a mod first can send its updates, and the robot
 shows what changed.
 
+## Rules for every pull request
+
+- **No AI co-author.** No commit may carry a `Co-authored-by:` line that
+  names an AI tool (Claude, Codex, Copilot, ChatGPT, Gemini, Cursor…) or
+  its company (Anthropic, OpenAI…). You may use these tools, but you are the
+  author. Turn the line off in your tool, or remove it from the commit
+  message before you push. The CI fails the pull request if a commit has one
+  ([`.github/workflows/no-ai-coauthor.yml`](.github/workflows/no-ai-coauthor.yml)).
+- **No screenshots of Spotify in `showcase/`.** Only drawings or mockups,
+  in the mod's colours, like every other mod of the gallery. A screenshot
+  shows your account, your music, and covers and photos that do not belong
+  to us. The submission form asks you to confirm it.
+
 ## Writing your own
 
 Guides for [themes](https://github.com/spacetify-mod/spacetify/blob/main/docs/themes.md)

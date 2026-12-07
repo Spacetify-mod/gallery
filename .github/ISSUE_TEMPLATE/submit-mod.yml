@@ -89,3 +89,10 @@ body:
       options:
         - label: This mod is mine, or I may share it, and it hides nothing harmful. / Ce mod est de moi, ou j'ai le droit de le partager, et il ne cache rien de dangereux.
           required: true
+  - type: checkboxes
+    id: showcase
+    attributes:
+      label: Showcase pictures / Images de la vitrine
+      options:
+        - label: "The pictures in showcase/ are drawings or mockups, not screenshots of Spotify: a screenshot shows the account, the music and covers that are not ours. / Les images de showcase/ sont des dessins ou des maquettes, pas des captures de Spotify : une capture montre le compte, la musique et des pochettes qui ne nous appartiennent pas."
+          required: true
