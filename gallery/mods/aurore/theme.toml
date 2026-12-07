@@ -1,0 +1,6 @@
+id = "aurore"
+name = "Aurore"
+version = "1.0.0"
+author = "spacetify"
+description = "Northern lights rippling above the mountains under an arctic sky, behind panels of ice."
+spacetify = ">=0.2.0"

@@ -1,0 +1,265 @@
+/*
+ * Nébuleuse — un ciel étoilé vivant derrière Spotify.
+ *
+ * Les calques du ciel (du fond vers l'avant) :
+ *   .Root              dégradé de l'espace et nuages de nébuleuse
+ *   .Root::before      étoiles lointaines, dérive lente (parallaxe)
+ *   cadre::after       nébuleuses qui respirent
+ *   cadre::before      étoile filante
+ *   .Root::after       étoiles proches qui scintillent, dérive plus rapide
+ * Les panneaux deviennent du verre fumé pour laisser voir le ciel.
+ *
+ * Seulement des accroches stables : variables de couleur, data-testid,
+ * classes lisibles (.Root, .main-view-container, .YourLibraryX). Les animations ne touchent
+ * qu'à transform et opacity, pour rester fluides.
+ */
+
+:root {
+  --neb-glass: rgba(9, 10, 30, 0.7);
+  --neb-glass-edge: rgba(185, 166, 255, 0.14);
+  --neb-violet: #b9a6ff;
+  --neb-cyan: #8fe8ff;
+  --neb-pink: #ff8ad8;
+  --neb-gradient: linear-gradient(120deg, var(--neb-cyan), var(--neb-violet) 50%, var(--neb-pink));
+}
+
+/* ───────────── Le ciel ───────────── */
+
+.Root {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 20%, rgba(120, 72, 255, 0.30), transparent 70%),
+    radial-gradient(ellipse 45% 38% at 85% 75%, rgba(255, 70, 180, 0.20), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 62% 12%, rgba(40, 200, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 110%, #1b1344 0%, #080920 55%, #03040c 100%);
+}
+
+/* Étoiles lointaines : deux tuiles superposées, dérive très lente. */
+.Root::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -1536px;
+  width: calc(100% + 1536px);
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/stars-mid.svg"), url("assets/stars-far.svg");
+  opacity: 0.85;
+  animation: neb-drift-far 420s linear infinite;
+  will-change: transform;
+}
+
+/* Étoiles proches : plus grosses, avec un halo, elles scintillent. */
+.Root::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -1024px;
+  width: calc(100% + 1024px);
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/stars-near.svg");
+  animation:
+    neb-drift-near 200s linear infinite,
+    neb-twinkle 5.5s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Le cadre noir de Spotify devient transparent : on voit le ciel. */
+.Root > div:has(> div > .main-view-container),
+#global-nav-bar,
+div:has(> [data-testid="now-playing-bar"]) {
+  background: transparent !important;
+}
+
+/* Nébuleuses qui respirent. */
+.Root > div:has(> div > .main-view-container)::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 22% at 30% 65%, rgba(143, 232, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 72% 30%, rgba(185, 120, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 25% 18% at 50% 90%, rgba(255, 110, 200, 0.10), transparent 70%);
+  animation: neb-breathe 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Étoile filante : passe toutes les 14 secondes environ. */
+.Root > div:has(> div > .main-view-container)::before {
+  content: "";
+  position: fixed;
+  top: 12%;
+  left: 70%;
+  width: 180px;
+  height: 2px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(220, 230, 255, 0.9) 85%, #fff);
+  filter: drop-shadow(0 0 6px rgba(190, 210, 255, 0.9));
+  opacity: 0;
+  transform: rotate(-35deg) translateX(0);
+  animation: neb-shooting 14s ease-in 3s infinite;
+}
+
+@keyframes neb-drift-far {
+  to { transform: translate3d(1536px, 0, 0); }
+}
+@keyframes neb-drift-near {
+  to { transform: translate3d(1024px, 0, 0); }
+}
+@keyframes neb-twinkle {
+  0%   { opacity: 1; }
+  35%  { opacity: 0.55; }
+  60%  { opacity: 0.95; }
+  100% { opacity: 0.4; }
+}
+@keyframes neb-breathe {
+  from { opacity: 0.55; transform: scale(1) rotate(0deg); }
+  to   { opacity: 1;    transform: scale(1.08) rotate(3deg); }
+}
+@keyframes neb-shooting {
+  0%       { opacity: 0; transform: rotate(-35deg) translateX(0); }
+  2%       { opacity: 1; }
+  9%       { opacity: 0; transform: rotate(-35deg) translateX(-620px); }
+  100%     { opacity: 0; transform: rotate(-35deg) translateX(-620px); }
+}
+
+/* ───────────── Panneaux de verre ───────────── */
+
+div:has(> .main-view-container),
+.Root > div > div:has(.YourLibraryX),
+div:has(> div > div > div > #Desktop_PanelContainer_Id) {
+  background-color: var(--neb-glass) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--neb-glass-edge),
+    0 12px 40px rgba(0, 0, 0, 0.35);
+}
+#Desktop_PanelContainer_Id {
+  background-color: transparent !important;
+}
+
+/* ───────────── Lecteur ───────────── */
+
+/* Une ligne d'aurore au-dessus de la barre de lecture. */
+[data-testid="now-playing-bar"] {
+  position: relative;
+}
+[data-testid="now-playing-bar"]::before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: -1px;
+  height: 1px;
+  background: var(--neb-gradient);
+  opacity: 0.55;
+  filter: blur(0.3px);
+}
+
+/* Barres de progression et de volume en dégradé cosmique. */
+[data-testid="progress-bar"] {
+  --fg-color: var(--neb-violet);
+  --is-active-fg-color: var(--neb-violet);
+  --bg-color: rgba(185, 166, 255, 0.18);
+}
+[data-testid="progress-bar-background"] > div > div > div {
+  background: var(--neb-gradient) !important;
+  box-shadow: 0 0 10px rgba(185, 166, 255, 0.6);
+}
+[data-testid="progress-bar-handle"] {
+  background: #fff !important;
+  box-shadow: 0 0 10px 2px rgba(200, 190, 255, 0.85);
+}
+
+/* Les boutons lecture brillent comme une étoile. */
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] > span {
+  background: var(--neb-gradient) !important;
+  background-size: 200% 200% !important;
+  color: #0b0c22 !important;
+  box-shadow: 0 0 18px rgba(185, 166, 255, 0.45);
+  animation: neb-shimmer 6s ease-in-out infinite alternate;
+}
+[data-testid="play-button"]:hover > span,
+[data-testid="control-button-playpause"]:hover > span {
+  box-shadow: 0 0 28px rgba(185, 166, 255, 0.8), 0 0 60px rgba(143, 232, 255, 0.35);
+}
+@keyframes neb-shimmer {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* La pochette en cours de lecture a un halo. */
+[data-testid="now-playing-widget-v2"] [data-testid="cover-art-button"] img,
+[data-testid="now-playing-widget-v2"] img {
+  box-shadow: 0 0 16px rgba(185, 166, 255, 0.45);
+}
+
+/* ───────────── Contenu ───────────── */
+
+/* Les titres de page en lumière d'étoile. */
+[data-testid="entity-header"] h1 {
+  background: linear-gradient(100deg, #ffffff 20%, var(--neb-cyan) 55%, var(--neb-violet) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 14px rgba(150, 140, 255, 0.35));
+}
+
+/* Les cartes flottent et s'illuminent au survol. */
+[data-encore-id="card"] {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+[data-encore-id="card"]:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(185, 166, 255, 0.22),
+    0 0 24px rgba(185, 166, 255, 0.18);
+}
+
+/* Les puces (filtres) en verre. */
+[data-encore-id="chip"] {
+  backdrop-filter: blur(4px);
+}
+
+/* Barre de recherche lumineuse. */
+#global-nav-bar form input:focus {
+  box-shadow: 0 0 0 1px var(--neb-violet), 0 0 18px rgba(185, 166, 255, 0.35) !important;
+}
+
+/* Sélection et focus. */
+::selection {
+  background-color: rgba(185, 166, 255, 0.35);
+  color: #fff;
+}
+:focus-visible {
+  outline-color: var(--neb-violet);
+}
+
+/* Barres de défilement fines et lumineuses. */
+::-webkit-scrollbar-thumb {
+  background: rgba(185, 166, 255, 0.25) !important;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 166, 255, 0.5) !important;
+}
+
+/* Pour qui préfère moins de mouvement : le ciel reste immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  .Root::after,
+  .Root > div:has(> div > .main-view-container)::before,
+  .Root > div:has(> div > .main-view-container)::after,
+  [data-testid="play-button"] > span,
+  [data-testid="control-button-playpause"] > span {
+    animation: none !important;
+  }
+}

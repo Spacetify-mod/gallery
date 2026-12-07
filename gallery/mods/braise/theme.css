@@ -1,0 +1,244 @@
+/*
+ * Braise — un feu de camp derrière Spotify.
+ *
+ * Calques (du fond vers l'avant) :
+ *   .Root              nuit chaude, rougeoiement en bas
+ *   cadre::after       la chaleur qui pulse depuis le bas
+ *   .Root::before      grosses braises qui montent lentement
+ *   .Root::after       petites étincelles, plus rapides, qui vacillent
+ *   cadre::before      fumée légère qui dérive
+ * Seulement des accroches stables ; animations sur transform et opacity.
+ */
+
+:root {
+  --brz-glass: rgba(20, 11, 8, 0.66);
+  --brz-glass-edge: rgba(255, 159, 67, 0.14);
+  --brz-amber: #ff9f43;
+  --brz-gold: #ffd36b;
+  --brz-red: #ff4d2e;
+  --brz-gradient: linear-gradient(100deg, var(--brz-red), var(--brz-amber) 55%, var(--brz-gold));
+}
+
+/* ───────────── Le feu ───────────── */
+
+.Root {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 110%, rgba(255, 90, 30, 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 25% at 50% 105%, rgba(255, 190, 90, 0.35), transparent 70%),
+    linear-gradient(180deg, #050302 0%, #0d0605 55%, #1d0b06 100%);
+}
+
+.Root > div:has(> div > .main-view-container),
+#global-nav-bar,
+div:has(> [data-testid="now-playing-bar"]) {
+  background: transparent !important;
+}
+
+/* Grosses braises : la tuile monte d'une hauteur entière, en boucle. */
+.Root::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 600px);
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/embers.svg");
+  -webkit-mask-image: linear-gradient(0deg, #000 20%, transparent 85%);
+  mask-image: linear-gradient(0deg, #000 20%, transparent 85%);
+  animation: brz-rise 26s linear infinite;
+  will-change: transform;
+}
+
+/* Petites étincelles : même tuile, plus petite, plus rapide, qui vacille. */
+.Root::after {
+  content: "";
+  position: fixed;
+  left: -300px;
+  right: 0;
+  top: 0;
+  height: calc(100% + 300px);
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/embers.svg");
+  background-size: 300px 300px;
+  background-position: 150px 0;
+  -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 70%);
+  mask-image: linear-gradient(0deg, #000 10%, transparent 70%);
+  animation:
+    brz-rise-small 11s linear infinite,
+    brz-flicker 0.9s steps(3, end) infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* La chaleur pulse depuis le bas. */
+.Root > div:has(> div > .main-view-container)::after {
+  content: "";
+  position: fixed;
+  left: -10%;
+  right: -10%;
+  bottom: -20vh;
+  height: 60vh;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 70%, rgba(255, 110, 40, 0.55), transparent 70%);
+  filter: blur(20px);
+  animation: brz-heat 3.2s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Fumée légère qui dérive. */
+.Root > div:has(> div > .main-view-container)::before {
+  content: "";
+  position: fixed;
+  left: -20%;
+  right: -20%;
+  top: 0;
+  height: 70vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 25% 35% at 30% 60%, rgba(180, 140, 120, 0.08), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 70% 40%, rgba(180, 140, 120, 0.07), transparent 70%);
+  filter: blur(30px);
+  animation: brz-smoke 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes brz-rise {
+  to { transform: translate3d(0, -600px, 0); }
+}
+@keyframes brz-rise-small {
+  to { transform: translate3d(120px, -300px, 0); }
+}
+@keyframes brz-flicker {
+  from { opacity: 1; }
+  to   { opacity: 0.55; }
+}
+@keyframes brz-heat {
+  0%   { opacity: 0.7; transform: scale(1, 1); }
+  40%  { opacity: 1;   transform: scale(1.04, 1.08); }
+  70%  { opacity: 0.8; transform: scale(0.98, 1.02); }
+  100% { opacity: 1;   transform: scale(1.06, 1.12); }
+}
+@keyframes brz-smoke {
+  from { transform: translate3d(-4%, 0, 0); }
+  to   { transform: translate3d(4%, -6%, 0); }
+}
+
+/* ───────────── Panneaux ───────────── */
+
+div:has(> .main-view-container),
+.Root > div > div:has(.YourLibraryX),
+div:has(> div > div > div > #Desktop_PanelContainer_Id) {
+  background-color: var(--brz-glass) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 159, 67, 0.12),
+    inset 0 0 0 1px var(--brz-glass-edge),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+}
+#Desktop_PanelContainer_Id {
+  background-color: transparent !important;
+}
+
+/* ───────────── Lecteur ───────────── */
+
+[data-testid="now-playing-bar"] {
+  position: relative;
+}
+[data-testid="now-playing-bar"]::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -1px;
+  height: 1px;
+  background: var(--brz-gradient);
+  box-shadow: 0 0 10px rgba(255, 130, 50, 0.7);
+  opacity: 0.7;
+}
+
+[data-testid="progress-bar"] {
+  --fg-color: var(--brz-amber);
+  --is-active-fg-color: var(--brz-amber);
+  --bg-color: rgba(255, 159, 67, 0.16);
+}
+[data-testid="progress-bar-background"] > div > div > div {
+  background: var(--brz-gradient) !important;
+  box-shadow: 0 0 10px rgba(255, 120, 40, 0.75);
+}
+[data-testid="progress-bar-handle"] {
+  background: #fff1e4 !important;
+  box-shadow: 0 0 10px 3px rgba(255, 159, 67, 0.9);
+}
+
+/* Les boutons lecture rougeoient comme une braise qu'on attise. */
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] > span {
+  background: var(--brz-gradient) !important;
+  background-size: 220% 220% !important;
+  color: #1a0a02 !important;
+  animation: brz-ember 2.8s ease-in-out infinite alternate;
+}
+[data-testid="play-button"]:hover > span,
+[data-testid="control-button-playpause"]:hover > span {
+  box-shadow: 0 0 26px rgba(255, 130, 50, 0.95), 0 0 60px rgba(255, 77, 46, 0.45) !important;
+}
+@keyframes brz-ember {
+  from { background-position: 0% 50%;   box-shadow: 0 0 12px rgba(255, 110, 40, 0.45); }
+  to   { background-position: 100% 50%; box-shadow: 0 0 22px rgba(255, 150, 60, 0.75); }
+}
+
+/* ───────────── Contenu ───────────── */
+
+/* Titres de page : métal chauffé au rouge. */
+[data-testid="entity-header"] h1 {
+  background: linear-gradient(180deg, #fff6e0 10%, var(--brz-gold) 45%, var(--brz-amber) 70%, var(--brz-red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 0 14px rgba(255, 120, 40, 0.45));
+}
+
+[data-encore-id="card"] {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+[data-encore-id="card"]:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 159, 67, 0.25),
+    0 6px 26px rgba(255, 110, 40, 0.22);
+}
+
+#global-nav-bar form input:focus {
+  box-shadow: 0 0 0 1px var(--brz-amber), 0 0 18px rgba(255, 130, 50, 0.4) !important;
+}
+
+::selection {
+  background-color: rgba(255, 159, 67, 0.35);
+  color: #fff;
+}
+:focus-visible {
+  outline-color: var(--brz-amber);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 159, 67, 0.25) !important;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 159, 67, 0.5) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  .Root::after,
+  .Root > div:has(> div > .main-view-container)::before,
+  .Root > div:has(> div > .main-view-container)::after,
+  [data-testid="play-button"] > span,
+  [data-testid="control-button-playpause"] > span {
+    animation: none !important;
+  }
+}

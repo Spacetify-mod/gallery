@@ -9440,6 +9440,262 @@
         ]
       },
       "updated": "2026-12-06"
+    },
+    {
+      "id": "nebuleuse",
+      "kind": "theme",
+      "name": "Nébuleuse",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "A living starry sky: twinkling stars in parallax, breathing nebulae, shooting stars and glass panels.",
+      "description_fr": "Un ciel étoilé vivant : étoiles qui scintillent en parallaxe, nébuleuses qui respirent, étoiles filantes et panneaux de verre.",
+      "path": "gallery/mods/nebuleuse",
+      "files": [
+        {
+          "path": "assets/stars-far.svg",
+          "sha256": "eb5feff721555a65aa83295c1a5121eaa7c591e0f5d6c6215c89ee139d354b14"
+        },
+        {
+          "path": "assets/stars-mid.svg",
+          "sha256": "46215be9e6aa0b97f88f790d01c87bba4ea7cd1f827f4c072ab10a788fca303f"
+        },
+        {
+          "path": "assets/stars-near.svg",
+          "sha256": "fc2e0c7bb71794d9fb19583b8b6c35ce915ad5521605f00778418e94894723fc"
+        },
+        {
+          "path": "colors.toml",
+          "sha256": "504cc385800b69fce76eb6211f261e417224d5fa23d004684f8a5a4bd5040742"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "4dc191f57412194b4931bf42ecb8c97baeea01f13434449569dc51cd2d15869c"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "7ece48226f714e871a3bc3ab693fdfe4c0d2129b4fcea4269b5e034015eb0969"
+        }
+      ],
+      "preview": {
+        "frame": "#05060f",
+        "background": "#0b0c22",
+        "highlight": "#1a1c44",
+        "text": "#f1f0ff",
+        "accent": "#b9a6ff"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-album.webp",
+            "sha256": "bb0d660cf9ce66a357f654bb4ce76efd2b52aee5e9819e2197c2d852c0a4a760"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "e35f313f1950329eb428c45e26f8b29ea766d21eb4bd5b1d6e521d3019cbcac0"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "39612578ee3c2297d753cb9a63f7debbe0492a104eb216215153409a97ae8d79"
+        },
+        "tags": [
+          "animated",
+          "dark",
+          "space",
+          "stars",
+          "glass",
+          "purple"
+        ]
+      },
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "aurore",
+      "kind": "theme",
+      "name": "Aurore",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Northern lights rippling above the mountains under an arctic sky, behind panels of ice.",
+      "description_fr": "Une aurore boréale qui ondule au-dessus des montagnes, sous un ciel arctique, derrière des panneaux de glace.",
+      "path": "gallery/mods/aurore",
+      "files": [
+        {
+          "path": "assets/mountains.svg",
+          "sha256": "c2ee29694c76b3d53f418bd03654875efe46377afdd046f32b67dc8a2a9a7c8f"
+        },
+        {
+          "path": "assets/stars-sparse.svg",
+          "sha256": "92a7e2a9a335bf9ec4237e612976f772ee8177c39c9f2e6635ad5f964611e1cb"
+        },
+        {
+          "path": "colors.toml",
+          "sha256": "afefe9da5539ebfc1a2025d20272f0bb586d4d64adcb0fbeec6f2cd51276821f"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "5feb6855918bfc264c0b660f50acb10dc608005638b48a20ad541077c93e3d49"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "46140753b895e18139aa6389c23c35bb600e280ee56796cdbfc303f94129a62f"
+        }
+      ],
+      "preview": {
+        "frame": "#030a10",
+        "background": "#07131c",
+        "highlight": "#12283a",
+        "text": "#eafff7",
+        "accent": "#5cffb0"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-album.webp",
+            "sha256": "b7a2697dc0f8865e95943dca9667618c54987fbab2a687815eb7e679fb8075f9"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "88264fe52b71d2805e409f1b1571468f82f3f59df0f8771eb8fa363dbaa7b8c0"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "4362a306b3bb76ccb055e16e5f088112e5ea222ccd2eb915aa30bda372c9a944"
+        },
+        "tags": [
+          "animated",
+          "dark",
+          "aurora",
+          "green",
+          "glass",
+          "nature"
+        ]
+      },
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "neon-84",
+      "kind": "theme",
+      "name": "Néon 84",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "Synthwave: a striped setting sun, an endless scrolling neon grid and glowing titles.",
+      "description_fr": "Synthwave : un soleil couchant rayé, une grille au néon qui défile à l'infini et des titres qui brillent.",
+      "path": "gallery/mods/neon-84",
+      "files": [
+        {
+          "path": "assets/stars-far.svg",
+          "sha256": "eb5feff721555a65aa83295c1a5121eaa7c591e0f5d6c6215c89ee139d354b14"
+        },
+        {
+          "path": "assets/stars-mid.svg",
+          "sha256": "46215be9e6aa0b97f88f790d01c87bba4ea7cd1f827f4c072ab10a788fca303f"
+        },
+        {
+          "path": "colors.toml",
+          "sha256": "c0f35a43dd33d7851ef10ae0c0d7374177dcde049c965b05cc3fffdbcde86651"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "f487ff816889b88bf2cc7bde528c858c56d8347408508187d056456cb5048efe"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "208c2271419d215c1fb61b8b54617495721eab055cc1fead105dc7b8ee799b17"
+        }
+      ],
+      "preview": {
+        "frame": "#08020f",
+        "background": "#120724",
+        "highlight": "#231040",
+        "text": "#fff0ff",
+        "accent": "#ff2bd6"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-album.webp",
+            "sha256": "e0394b8d0e72aa788f46348ef78f5736c0f98c236fbe50d34d577023d9f39f9f"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "9eb0a4e57c7ac33b19b92d80b80c54998a689fb656314eec3584eb8c3e1db9a2"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "779c0a2bece889f3d6e3c016c8e72ffa3017838c7952f4ca3bb2293693d9bea1"
+        },
+        "tags": [
+          "animated",
+          "synthwave",
+          "retro",
+          "neon",
+          "pink",
+          "purple"
+        ]
+      },
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "braise",
+      "kind": "theme",
+      "name": "Braise",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "A campfire at night: embers rising and flickering, warmth pulsing from the bottom of the screen.",
+      "description_fr": "Un feu de camp dans la nuit : des braises qui montent et vacillent, une chaleur qui pulse depuis le bas de l'écran.",
+      "path": "gallery/mods/braise",
+      "files": [
+        {
+          "path": "assets/embers.svg",
+          "sha256": "e70fe3a466471a0b68c8b0a2d952a6aec2875dc9f00c2fa6ddc157ccdff6bc9c"
+        },
+        {
+          "path": "colors.toml",
+          "sha256": "d73b771b6c47f9d8c9949709746cb4ff363542880b918d158d6b88a5d88e33f9"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "5b3520e87bba950c20a0580fe13e75241f80373f95be719f91bf5e0d7cb1fd4f"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "4f3ce199dc94be3448c4645f62ff8272c621d20281e29e649c33e9d04d67a02a"
+        }
+      ],
+      "preview": {
+        "frame": "#080403",
+        "background": "#140c09",
+        "highlight": "#2a1810",
+        "text": "#fff1e4",
+        "accent": "#ff9f43"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-album.webp",
+            "sha256": "1297fe1c7adc08e0b31313928f04aa223972de770232136294d66ffa527bf75b"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "dbdf0bf9910b9b70e6701e7a479949b0fcbd950637505ad80795ca14199995c7"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "2c115635ea7a696320d56c2779cb92de66658aee9cdfbe68c6d88ba325fa26fc"
+        },
+        "tags": [
+          "animated",
+          "dark",
+          "fire",
+          "orange",
+          "warm",
+          "cozy"
+        ]
+      },
+      "updated": "2026-12-07"
     }
   ]
 }

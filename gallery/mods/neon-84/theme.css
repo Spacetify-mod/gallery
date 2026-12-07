@@ -1,0 +1,251 @@
+/*
+ * Néon 84 — synthwave derrière Spotify.
+ *
+ * Calques (du fond vers l'avant) :
+ *   .Root              ciel violet qui vire au rose sur l'horizon
+ *   .Root::before      étoiles, en haut du ciel
+ *   cadre::before      le soleil couchant, rayé, qui pulse
+ *   cadre::after       halo de l'horizon
+ *   .Root::after       la grille au néon, en perspective, qui défile
+ * Seulement des accroches stables ; animations sur transform et opacity.
+ */
+
+:root {
+  --neo-glass: rgba(16, 5, 32, 0.55);
+  --neo-glass-edge: rgba(255, 43, 214, 0.18);
+  --neo-pink: #ff2bd6;
+  --neo-cyan: #22e4ff;
+  --neo-sun: #ffc857;
+  --neo-gradient: linear-gradient(100deg, var(--neo-cyan), var(--neo-pink) 55%, var(--neo-sun));
+}
+
+/* ───────────── Le décor ───────────── */
+
+.Root {
+  isolation: isolate;
+  background: linear-gradient(180deg, #05010d 0%, #14052b 40%, #3b0a4e 62%, #7a1460 70%, #12021f 70.2%, #0a0114 100%);
+}
+
+/* Étoiles, seulement dans le haut du ciel. */
+.Root::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62vh;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("assets/stars-mid.svg"), url("assets/stars-far.svg");
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  animation: neo-flicker 4s steps(2, end) infinite;
+}
+
+.Root > div:has(> div > .main-view-container),
+#global-nav-bar,
+div:has(> [data-testid="now-playing-bar"]) {
+  background: transparent !important;
+}
+
+/* Le soleil : un disque en dégradé, coupé par des bandes. */
+.Root > div:has(> div > .main-view-container)::before {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 70vh;
+  width: 46vh;
+  height: 46vh;
+  margin-left: -23vh;
+  margin-top: -36vh;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff27a 0%, #ffc857 30%, #ff6f91 60%, #ff2bd6 100%);
+  /* Les bandes s'élargissent vers le bas, comme sur les pochettes de 1984. */
+  -webkit-mask-image: linear-gradient(180deg, #000 0 55%, transparent 55% 58%, #000 58% 66%, transparent 66% 70%, #000 70% 76%, transparent 76% 81%, #000 81% 86%, transparent 86% 92%, #000 92% 95%, transparent 95% 100%);
+  mask-image: linear-gradient(180deg, #000 0 55%, transparent 55% 58%, #000 58% 66%, transparent 66% 70%, #000 70% 76%, transparent 76% 81%, #000 81% 86%, transparent 86% 92%, #000 92% 95%, transparent 95% 100%);
+  filter: drop-shadow(0 0 40px rgba(255, 90, 160, 0.7));
+  animation: neo-sun 6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Halo rose sur la ligne d'horizon. */
+.Root > div:has(> div > .main-view-container)::after {
+  content: "";
+  position: fixed;
+  left: -10%;
+  right: -10%;
+  top: calc(70vh - 60px);
+  height: 120px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 43, 214, 0.55), transparent 70%);
+  filter: blur(10px);
+  animation: neo-glow 3s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+/* La grille : un plan incliné en perspective, qui avance vers nous. */
+.Root::after {
+  content: "";
+  position: fixed;
+  left: -50%;
+  right: -50%;
+  top: 70vh;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 43, 214, 0.75) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(34, 228, 255, 0.55) 2px, transparent 2px);
+  background-size: 80px 80px;
+  transform-origin: 50% 0;
+  transform: perspective(240px) rotateX(62deg) translateY(0);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 100%);
+  animation: neo-grid 1.6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes neo-grid {
+  to { transform: perspective(240px) rotateX(62deg) translateY(80px); }
+}
+@keyframes neo-sun {
+  from { transform: translateY(0) scale(1); opacity: 0.85; }
+  to   { transform: translateY(-6px) scale(1.03); opacity: 1; }
+}
+@keyframes neo-glow {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+@keyframes neo-flicker {
+  0%, 100% { opacity: 0.9; }
+  50%      { opacity: 0.75; }
+}
+
+/* ───────────── Panneaux ───────────── */
+
+div:has(> .main-view-container),
+.Root > div > div:has(.YourLibraryX),
+div:has(> div > div > div > #Desktop_PanelContainer_Id) {
+  background-color: var(--neo-glass) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--neo-glass-edge),
+    0 0 24px rgba(255, 43, 214, 0.12),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+}
+#Desktop_PanelContainer_Id {
+  background-color: transparent !important;
+}
+
+/* ───────────── Lecteur ───────────── */
+
+[data-testid="now-playing-bar"] {
+  position: relative;
+}
+[data-testid="now-playing-bar"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--neo-gradient);
+  box-shadow: 0 0 12px rgba(255, 43, 214, 0.8);
+  opacity: 0.8;
+}
+
+[data-testid="progress-bar"] {
+  --fg-color: var(--neo-pink);
+  --is-active-fg-color: var(--neo-pink);
+  --bg-color: rgba(255, 43, 214, 0.18);
+}
+[data-testid="progress-bar-background"] > div > div > div {
+  background: var(--neo-gradient) !important;
+  box-shadow: 0 0 12px rgba(255, 43, 214, 0.8);
+}
+[data-testid="progress-bar-handle"] {
+  background: #fff !important;
+  box-shadow: 0 0 10px 3px rgba(34, 228, 255, 0.9);
+}
+
+[data-testid="play-button"] > span,
+[data-testid="control-button-playpause"] > span {
+  background: var(--neo-gradient) !important;
+  background-size: 220% 220% !important;
+  color: #12001a !important;
+  box-shadow: 0 0 16px rgba(255, 43, 214, 0.6), 0 0 32px rgba(34, 228, 255, 0.25);
+  animation: neo-shift 4s ease-in-out infinite alternate;
+}
+[data-testid="play-button"]:hover > span,
+[data-testid="control-button-playpause"]:hover > span {
+  box-shadow: 0 0 26px rgba(255, 43, 214, 0.95), 0 0 60px rgba(34, 228, 255, 0.45);
+}
+@keyframes neo-shift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* ───────────── Contenu ───────────── */
+
+/* Titres de page : enseigne au néon. */
+[data-testid="entity-header"] h1 {
+  color: #fff0ff !important;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.6),
+    0 0 18px var(--neo-pink),
+    0 0 42px rgba(255, 43, 214, 0.6);
+  animation: neo-sign 5s infinite;
+}
+@keyframes neo-sign {
+  0%, 92%, 100% { opacity: 1; }
+  93%           { opacity: 0.55; }
+  94%           { opacity: 1; }
+  96%           { opacity: 0.7; }
+}
+
+/* Titres de sections en cyan néon. */
+div:has(> .main-view-container) h2 {
+  text-shadow: 0 0 14px rgba(34, 228, 255, 0.45);
+}
+
+[data-encore-id="card"] {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+[data-encore-id="card"]:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(255, 43, 214, 0.5),
+    0 0 22px rgba(255, 43, 214, 0.35),
+    0 0 44px rgba(34, 228, 255, 0.15);
+}
+
+#global-nav-bar form input:focus {
+  box-shadow: 0 0 0 1px var(--neo-pink), 0 0 20px rgba(255, 43, 214, 0.45) !important;
+}
+
+::selection {
+  background-color: rgba(255, 43, 214, 0.4);
+  color: #fff;
+}
+:focus-visible {
+  outline-color: var(--neo-cyan);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neo-pink), var(--neo-cyan)) !important;
+  border-radius: 8px;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  .Root::after,
+  .Root > div:has(> div > .main-view-container)::before,
+  .Root > div:has(> div > .main-view-container)::after,
+  [data-testid="play-button"] > span,
+  [data-testid="control-button-playpause"] > span,
+  [data-testid="entity-header"] h1 {
+    animation: none !important;
+  }
+}
