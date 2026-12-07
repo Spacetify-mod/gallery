@@ -15,4 +15,4 @@ Il n'utilise que les variables de couleur de Spotify, ses repères `data-testid`
 
 ## Crédits
 
-Fait pour spacetify par l'équipe spacetify. L'image est une capture du thème sur une page d'album publique.
+Fait pour spacetify par l'équipe spacetify. L'image est une maquette animée aux couleurs du thème, pas une capture d'écran.

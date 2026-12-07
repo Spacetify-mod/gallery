@@ -9486,17 +9486,17 @@
       "showcase": {
         "images": [
           {
-            "path": "showcase/1-album.webp",
-            "sha256": "bb0d660cf9ce66a357f654bb4ce76efd2b52aee5e9819e2197c2d852c0a4a760"
+            "path": "showcase/1-home.webp",
+            "sha256": "7c9fab883cdfce2512db571a0005ee035d7052a70b55b224e9f41e31eed1e9ba"
           }
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "e35f313f1950329eb428c45e26f8b29ea766d21eb4bd5b1d6e521d3019cbcac0"
+          "sha256": "beaf9b6b233b4c7732a9f1911493fc510eb190f9e031525f542467e8ef18a73e"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "39612578ee3c2297d753cb9a63f7debbe0492a104eb216215153409a97ae8d79"
+          "sha256": "bb06aa55770b84a96e3562d1e916bfa793a533ffdc910de4a7a641dea1c27c70"
         },
         "tags": [
           "animated",
@@ -9550,17 +9550,17 @@
       "showcase": {
         "images": [
           {
-            "path": "showcase/1-album.webp",
-            "sha256": "b7a2697dc0f8865e95943dca9667618c54987fbab2a687815eb7e679fb8075f9"
+            "path": "showcase/1-home.webp",
+            "sha256": "a7199f5c8fed05832515de61c69407817282d575361210a453d0cc81dfbfce03"
           }
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "88264fe52b71d2805e409f1b1571468f82f3f59df0f8771eb8fa363dbaa7b8c0"
+          "sha256": "5f139966b21aefe250425521a5651ba8f2f8ad6a377117b09398783f0cbc6aec"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "4362a306b3bb76ccb055e16e5f088112e5ea222ccd2eb915aa30bda372c9a944"
+          "sha256": "d56ba2db3fc1aaeaca42d13254deb696d638a5b13810679f9dc60869c4c6735e"
         },
         "tags": [
           "animated",
@@ -9614,17 +9614,17 @@
       "showcase": {
         "images": [
           {
-            "path": "showcase/1-album.webp",
-            "sha256": "e0394b8d0e72aa788f46348ef78f5736c0f98c236fbe50d34d577023d9f39f9f"
+            "path": "showcase/1-home.webp",
+            "sha256": "b96041ba73d8aca39bd83a9a68de78bdc05cb6f02e0e20b36df7345597ca0d20"
           }
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "9eb0a4e57c7ac33b19b92d80b80c54998a689fb656314eec3584eb8c3e1db9a2"
+          "sha256": "893a1bb66d7bcc19c470797d64ce53a60fa7ef710e406c21161b116c49e68f90"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "779c0a2bece889f3d6e3c016c8e72ffa3017838c7952f4ca3bb2293693d9bea1"
+          "sha256": "e5f284a3a157b3c5b194ff97753126b36ee21e35ef79db43bf67a03382ef437c"
         },
         "tags": [
           "animated",
@@ -9674,17 +9674,17 @@
       "showcase": {
         "images": [
           {
-            "path": "showcase/1-album.webp",
-            "sha256": "1297fe1c7adc08e0b31313928f04aa223972de770232136294d66ffa527bf75b"
+            "path": "showcase/1-home.webp",
+            "sha256": "e2272af23e3416c6a4209a446f7f75bf3ed8f6616b9e55e7c4143f30002786c2"
           }
         ],
         "about": {
           "path": "showcase/about.md",
-          "sha256": "dbdf0bf9910b9b70e6701e7a479949b0fcbd950637505ad80795ca14199995c7"
+          "sha256": "4c0a706a2f8ce317272d1f8baa00346a47817807e3cbb4c2793f0f1c100b3b0e"
         },
         "about_fr": {
           "path": "showcase/about.fr.md",
-          "sha256": "2c115635ea7a696320d56c2779cb92de66658aee9cdfbe68c6d88ba325fa26fc"
+          "sha256": "50db0bf6b06bc864d365b142f5b520f0f5d16a70f5cc696a2dfe30f28c288d7e"
         },
         "tags": [
           "animated",

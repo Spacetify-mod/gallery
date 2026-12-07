@@ -15,4 +15,4 @@ Only Spotify's colour variables, `data-testid` hooks and a few readable classes 
 
 ## Credits
 
-Made for spacetify by the spacetify team. The picture is a screenshot of the theme on a public album page.
+Made for spacetify by the spacetify team. The picture is an animated mockup in the theme's colours, not a screenshot.
