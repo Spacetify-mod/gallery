@@ -1,0 +1,48 @@
+# No commit may name an AI tool or its company in a "Co-authored-by:" line
+# (Claude, Codex, Copilot, Anthropic, OpenAI…). Using such tools is fine; the
+# person who sends the commit is its author. See the README's rules.
+#
+# The pull request is untrusted: its commits are only read with git, and
+# nothing from them goes into a command line.
+
+name: No AI co-author
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  commits:
+    name: no AI co-author
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Check every commit of the pull request
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ai='claude|anthropic|codex|openai|chatgpt|gpt-?[0-9]|copilot|gemini|cursor|devin|aider|windsurf|codeium|tabnine|jules|lovable'
+          found=0
+          for sha in $(git rev-list "$BASE..$HEAD"); do
+            lines="$(git log -1 --format=%B "$sha" | grep -iE "^[[:space:]]*co-authored-by:.*(${ai})" || true)"
+            if [ -n "$lines" ]; then
+              echo "::error::Commit ${sha:0:7} has an AI co-author: $(printf '%s' "$lines" | head -1)"
+              found=1
+            fi
+          done
+          if [ "$found" -ne 0 ]; then
+            echo "Remove the Co-authored-by line (git commit --amend, or git rebase for older commits), then push again."
+            echo "Enlève la ligne Co-authored-by (git commit --amend, ou git rebase pour les commits plus anciens), puis pousse à nouveau."
+            exit 1
+          fi
+          echo "No AI co-author in $(git rev-list --count "$BASE..$HEAD") commit(s)."
