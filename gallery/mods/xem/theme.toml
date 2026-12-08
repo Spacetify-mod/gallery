@@ -1,0 +1,11 @@
+# Xem: dark burgundy and black.
+#
+# This is the shape spacetify 0.6.0 actually loads: flat top-level keys.
+# The colour map lives in colors.toml, one [section] per Spotify colour set.
+
+id = "xem"
+name = "Xem"
+version = "1.0.0"
+author = "Xem"
+description = "Dark burgundy and black theme"
+spacetify = ">=0.2.0"

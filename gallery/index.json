@@ -9696,6 +9696,38 @@
         ]
       },
       "updated": "2026-12-07"
+    },
+    {
+      "id": "xem",
+      "kind": "theme",
+      "name": "Xem",
+      "author": "Xem",
+      "version": "1.0.0",
+      "description": "Dark burgundy and black theme",
+      "description_fr": "thème rouge bordeau voila voila mon pseudo discord \"Xem7_\"",
+      "path": "gallery/mods/xem",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "b5986298354d0d348768b1e0ed59673ceb1f21c964f383e557c4c87f94dab661"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "cbb99eb4c13488a0df209e91fbcd0ebea077d98606e9bcabb741a4e67563cf50"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "1702ca1c0cc40383d5af05e7b417123fa2cc9333dbffb5df9cf0d5f7896bb07d"
+        }
+      ],
+      "preview": {
+        "frame": "#080000",
+        "background": "#0d0000",
+        "highlight": "#1a0005",
+        "text": "#f0e0e0",
+        "accent": "#8b0000"
+      },
+      "updated": "2026-12-08"
     }
   ]
 }
