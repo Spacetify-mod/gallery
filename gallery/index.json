@@ -9704,7 +9704,7 @@
       "author": "Xem",
       "version": "1.0.0",
       "description": "Dark burgundy and black theme",
-      "description_fr": "thème rouge bordeau voila voila mon pseudo discord \"Xem7_\"",
+      "description_fr": "Un thème bordeaux et noir.",
       "path": "gallery/mods/xem",
       "files": [
         {
@@ -9726,6 +9726,27 @@
         "highlight": "#1a0005",
         "text": "#f0e0e0",
         "accent": "#8b0000"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "26ed902140a988ee1791249c217307d75efb5e376169f7fe999f542a041d37e9"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "70900396d3199500259fb1f982a2d29ef8ac97668555bbfccf802337256b30de"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "99a036480cbd75990f68becfb54bfa7a1f9b0719f3e04925cf2b9b74479548e3"
+        },
+        "tags": [
+          "dark",
+          "red",
+          "burgundy"
+        ]
       },
       "updated": "2026-12-08"
     }
