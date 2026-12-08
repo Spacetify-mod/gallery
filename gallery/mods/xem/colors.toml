@@ -1,0 +1,138 @@
+# Colours of the Xem theme.
+#
+# Palette
+#   background        #0d0000
+#   surface / cards   #1a0005
+#   elevated surface  #240008
+#   accent            #8b0000
+#   accent bright     #a50010
+#   text primary      #f0e0e0
+#   text secondary    #9e7070
+#   subdued           #5a3030
+#   border            #3d0010
+#
+# Each [section] is one of Spotify's colour sets, each key one of its tokens.
+# Anything left out keeps Spotify's own colour. spacetify writes these into
+# /spacetify/inject.css as `--token: value !important` on the matching
+# `.encore-*-set` class, so they beat the stylesheet Spotify ships.
+
+# The general look of the app: page background, cards, text.
+[base]
+background-base = "#0d0000"
+background-highlight = "#1a0005"
+background-press = "#080000"
+background-elevated-base = "#1a0005"
+background-elevated-highlight = "#240008"
+background-elevated-press = "#120003"
+background-tinted-base = "#8b0000"
+background-tinted-highlight = "#a50010"
+background-tinted-press = "#6e0000"
+text-base = "#f0e0e0"
+text-subdued = "#9e7070"
+text-bright-accent = "#a50010"
+text-negative = "#a50010"
+text-warning = "#a50010"
+text-positive = "#a50010"
+text-announcement = "#a50010"
+essential-base = "#f0e0e0"
+essential-subdued = "#5a3030"
+essential-bright-accent = "#a50010"
+essential-negative = "#a50010"
+essential-warning = "#a50010"
+essential-positive = "#a50010"
+essential-announcement = "#a50010"
+decorative-base = "#3d0010"
+decorative-subdued = "#3d0010"
+
+# The frame around the panels, and the sidebar in current builds.
+[app-frame]
+background-base = "#080000"
+background-highlight = "#140004"
+background-press = "#050000"
+background-elevated-base = "#140004"
+background-elevated-highlight = "#1a0005"
+background-elevated-press = "#0a0002"
+background-tinted-base = "#6e0000"
+background-tinted-highlight = "#8b0000"
+background-tinted-press = "#5a0000"
+text-base = "#f0e0e0"
+text-subdued = "#9e7070"
+text-bright-accent = "#a50010"
+text-negative = "#a50010"
+text-warning = "#a50010"
+text-positive = "#a50010"
+text-announcement = "#a50010"
+essential-base = "#f0e0e0"
+essential-subdued = "#5a3030"
+essential-bright-accent = "#a50010"
+essential-negative = "#a50010"
+essential-warning = "#a50010"
+essential-positive = "#a50010"
+essential-announcement = "#a50010"
+decorative-base = "#3d0010"
+decorative-subdued = "#3d0010"
+
+# Accent buttons: the big play button, primary CTAs, active toggles.
+[bright-accent]
+background-base = "#8b0000"
+background-highlight = "#a50010"
+background-press = "#6e0000"
+background-elevated-base = "#a50010"
+background-elevated-highlight = "#a50010"
+background-elevated-press = "#6e0000"
+background-tinted-base = "#8b0000"
+background-tinted-highlight = "#a50010"
+background-tinted-press = "#6e0000"
+text-base = "#f0e0e0"
+text-subdued = "#f0e0e0"
+text-bright-accent = "#f0e0e0"
+text-negative = "#f0e0e0"
+text-warning = "#f0e0e0"
+text-positive = "#f0e0e0"
+text-announcement = "#f0e0e0"
+essential-base = "#f0e0e0"
+essential-subdued = "#e0c8c8"
+essential-bright-accent = "#f0e0e0"
+essential-negative = "#f0e0e0"
+essential-warning = "#f0e0e0"
+essential-positive = "#f0e0e0"
+essential-announcement = "#f0e0e0"
+decorative-base = "#6e0000"
+decorative-subdued = "#6e0000"
+
+# Error states, kept in the burgundy family so nothing goes green or blue.
+[negative]
+background-base = "#8b0000"
+background-highlight = "#a50010"
+background-press = "#6e0000"
+background-elevated-base = "#a50010"
+background-elevated-highlight = "#a50010"
+background-elevated-press = "#6e0000"
+text-base = "#f0e0e0"
+text-subdued = "#e0c8c8"
+essential-base = "#f0e0e0"
+essential-bright-accent = "#f0e0e0"
+
+# Warning states.
+[warning]
+background-base = "#5a3030"
+background-highlight = "#6e3c3c"
+background-press = "#472525"
+background-elevated-base = "#6e3c3c"
+background-elevated-highlight = "#7d4646"
+text-base = "#f0e0e0"
+text-subdued = "#c8a0a0"
+essential-base = "#f0e0e0"
+essential-bright-accent = "#f0e0e0"
+
+# Positive states — "saved", "added", the liked-heart.
+[positive]
+background-base = "#8b0000"
+background-highlight = "#a50010"
+background-press = "#6e0000"
+background-elevated-base = "#a50010"
+background-elevated-highlight = "#a50010"
+text-base = "#f0e0e0"
+text-subdued = "#e0c8c8"
+essential-base = "#f0e0e0"
+essential-bright-accent = "#f0e0e0"
