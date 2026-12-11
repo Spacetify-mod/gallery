@@ -10066,6 +10066,58 @@
         ]
       },
       "updated": "2026-12-11"
+    },
+    {
+      "id": "bubblegum",
+      "kind": "theme",
+      "name": "Bubblegum",
+      "author": "Xem",
+      "version": "2.0.0",
+      "description": "Saturated candy pink surfaces, bubblegum accents and warm white text.",
+      "path": "gallery/mods/bubblegum",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "aaade9c178928c5c0e68555a38f31ffb4b5dbc22c1b470e6050195c856c97414"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "737d024981dfa6b458678742bd9e08b2f08ad5f4bef3d9b9f0d6d852d359fb94"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "75835a0adfaab147b63584da4743bbf160eb29402ad6b69280ea3ee2485ad5e6"
+        }
+      ],
+      "preview": {
+        "frame": "#aa1455",
+        "background": "#c4115f",
+        "highlight": "#d4156a",
+        "text": "#fff4f9",
+        "accent": "#ff5fa8"
+      },
+      "description_fr": "Des surfaces rose bonbon saturé, des touches chewing-gum et un texte blanc chaud.",
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "926a8552abb552d24ffd4ee8e1eb19f3a652936a64fe49b13664617bdf08b3b7"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "58638b95fc8023b68de4f098afa8bedeb14db16b9bdeaf933fed3af8f6c693b4"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "726f58e9aba01a1495c1987ad688c0788aa2d115253a3310c85233ac599ce0c4"
+        },
+        "tags": [
+          "pink",
+          "colorful"
+        ]
+      },
+      "updated": "2026-12-11"
     }
   ]
 }

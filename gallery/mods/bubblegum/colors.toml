@@ -1,0 +1,144 @@
+# Colours of the Bubblegum theme. Saturated pass.
+#
+# No white, no black. The surfaces are the candy - #c4115f through #e01b74,
+# all at 100% saturation - and the ink is a warm white.
+#
+#   background        #c4115f
+#   surface / cards   #d4156a
+#   elevated surface  #e01b74
+#   accent            #ff5fa8   (the gum)
+#   accent bright     #ff8ec4
+#   hot               #ff2d87
+#   text primary      #fff4f9
+#   text secondary    #ffd2e6
+#   subdued           #ff9ec9
+#   border            #ff6fb0
+#   ink on gum        #4a0b2a
+#
+# Derived shades, kept in family:
+#   deepest           #6e0936  #7d0b3d  #8c0e45
+#   recessed          #9b114d  #aa1455  #b8175d
+#
+# Each [section] is one of Spotify's colour sets, each key one of its tokens.
+# spacetify writes these into /spacetify/inject.css as `--token: value
+# !important` on the matching `.encore-*-set` class. Anything left out keeps
+# Spotify's own colour — on 1.3.13 that means green, so every semantic set is
+# filled in below, all of them pink.
+
+[base]
+background-base = "#c4115f"
+background-highlight = "#d4156a"
+background-press = "#aa1455"
+background-elevated-base = "#d4156a"
+background-elevated-highlight = "#e01b74"
+background-elevated-press = "#b8175d"
+background-tinted-base = "#ff5fa8"
+background-tinted-highlight = "#ff8ec4"
+background-tinted-press = "#ff2d87"
+text-base = "#fff4f9"
+text-subdued = "#ffd2e6"
+text-bright-accent = "#ffd2e6"
+text-negative = "#ffd2e6"
+text-warning = "#ffd2e6"
+text-positive = "#ffd2e6"
+text-announcement = "#ffd2e6"
+essential-base = "#fff4f9"
+essential-subdued = "#ff9ec9"
+essential-bright-accent = "#ffd2e6"
+essential-negative = "#ffd2e6"
+essential-warning = "#ffd2e6"
+essential-positive = "#ffd2e6"
+essential-announcement = "#ffd2e6"
+decorative-base = "#ff6fb0"
+decorative-subdued = "#ff6fb0"
+
+[app-frame]
+background-base = "#aa1455"
+background-highlight = "#b8175d"
+background-press = "#8c0e45"
+background-elevated-base = "#b8175d"
+background-elevated-highlight = "#c4115f"
+background-elevated-press = "#9b114d"
+background-tinted-base = "#ff2d87"
+background-tinted-highlight = "#ff5fa8"
+background-tinted-press = "#e01b74"
+text-base = "#fff4f9"
+text-subdued = "#ffd2e6"
+text-bright-accent = "#ffd2e6"
+text-negative = "#ffd2e6"
+text-warning = "#ffd2e6"
+text-positive = "#ffd2e6"
+text-announcement = "#ffd2e6"
+essential-base = "#fff4f9"
+essential-subdued = "#ff9ec9"
+essential-bright-accent = "#ffd2e6"
+essential-negative = "#ffd2e6"
+essential-warning = "#ffd2e6"
+essential-positive = "#ffd2e6"
+essential-announcement = "#ffd2e6"
+decorative-base = "#ff6fb0"
+decorative-subdued = "#ff6fb0"
+
+[bright-accent]
+background-base = "#ff5fa8"
+background-highlight = "#ff8ec4"
+background-press = "#ff2d87"
+background-elevated-base = "#ff8ec4"
+background-elevated-highlight = "#ffb8dc"
+background-elevated-press = "#ff2d87"
+background-tinted-base = "#ff5fa8"
+background-tinted-highlight = "#ff8ec4"
+background-tinted-press = "#ff2d87"
+text-base = "#4a0b2a"
+text-subdued = "#4a0b2a"
+text-bright-accent = "#4a0b2a"
+text-negative = "#4a0b2a"
+text-warning = "#4a0b2a"
+text-positive = "#4a0b2a"
+text-announcement = "#4a0b2a"
+essential-base = "#4a0b2a"
+essential-subdued = "#7d0b3d"
+essential-bright-accent = "#4a0b2a"
+essential-negative = "#4a0b2a"
+essential-warning = "#4a0b2a"
+essential-positive = "#4a0b2a"
+essential-announcement = "#4a0b2a"
+decorative-base = "#ff2d87"
+decorative-subdued = "#ff2d87"
+
+[negative]
+background-base = "#ff5fa8"
+background-highlight = "#ff8ec4"
+background-press = "#ff2d87"
+background-elevated-base = "#ff8ec4"
+background-elevated-highlight = "#ffb8dc"
+background-elevated-press = "#ff2d87"
+text-base = "#4a0b2a"
+text-subdued = "#7d0b3d"
+essential-base = "#4a0b2a"
+essential-bright-accent = "#4a0b2a"
+decorative-base = "#ff2d87"
+
+[warning]
+background-base = "#e01b74"
+background-highlight = "#ef2280"
+background-press = "#c4115f"
+background-elevated-base = "#ef2280"
+background-elevated-highlight = "#f52b87"
+text-base = "#fff4f9"
+text-subdued = "#ffd2e6"
+essential-base = "#fff4f9"
+essential-bright-accent = "#fff4f9"
+decorative-base = "#ff6fb0"
+
+[positive]
+background-base = "#ff5fa8"
+background-highlight = "#ff8ec4"
+background-press = "#ff2d87"
+background-elevated-base = "#ff8ec4"
+background-elevated-highlight = "#ffb8dc"
+text-base = "#4a0b2a"
+text-subdued = "#7d0b3d"
+essential-base = "#4a0b2a"
+essential-bright-accent = "#4a0b2a"
+decorative-base = "#ff2d87"
