@@ -1,0 +1,937 @@
+/*
+ * Violet: deep purple and black.
+ *
+ * Two layers:
+ *   1. --encore-*     Spotify's design-system tokens, pinned on the colour-set
+ *                     classes so nothing falls back to Spotify's green. The
+ *                     same map is in colors.toml (which is what spacetify
+ *                     generates); it is repeated here so this file stands on
+ *                     its own for the tokens that need !important anyway.
+ *   2. selectors      the surfaces themselves.
+ *
+ * Only stable hooks are used: element tags, `data-testid`, `role`, `#main`,
+ * `.Root` and the `.encore-*-set` classes. No generated class names such as
+ * `.gyQ3lHdZrOLMpQhHd2rw` — those change with every Spotify update.
+ *
+ * Checked against Spotify 1.3.13.2972. --spice-* is dead on this version and
+ * is not used anywhere below.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  /* palette */
+  --violet-bg: #0d0014;
+  --violet-surface: #1a0a24;
+  --violet-elevated: #241330;
+  --violet-accent: #6b1fb0;
+  --violet-accent-bright: #8b2fd0;
+  --violet-text: #ede0f5;
+  --violet-text-2: #a080b8;
+  --violet-subdued: #5a3a6e;
+  --violet-border: #3d1a50;
+
+  /* derived, kept in family */
+
+  /* gradients — one ramp, three tiers: black-violet at the top of the window,
+     the palette violet through the middle, light violet at the bottom. Every
+     stop is on the same hue line, only value moves, so it reads as depth and
+     not as a rainbow. */
+  --violet-grad-page:
+    radial-gradient(120% 80% at 50% 108%, #a445e04d 0%, #a445e000 70%),
+    linear-gradient(180deg,
+      #04000a 0%,
+      #0a0012 8%,
+      #120620 24%,
+      #1c0d2c 38%,
+      #241330 50%,
+      #331a4d 64%,
+      #472268 78%,
+      #5e2f8a 90%,
+      #7b3fb8 100%);
+  --violet-grad-main:
+    linear-gradient(180deg,
+      #1a0a2433 0%,
+      #6b1fb00d 35%,
+      #12062080 65%,
+      #180a24b3 85%,
+      #120620cc 100%);
+  --violet-grad-sidebar:
+    linear-gradient(180deg,
+      #04000a 0%,
+      #0c0418 30%,
+      #150a26 52%,
+      #24133c 74%,
+      #3a1e5e 90%,
+      #4e2880 100%);
+  --violet-grad-surface:
+    linear-gradient(160deg, #2a1440 0%, #1e0f2b 55%, #180a24 100%);
+  --violet-grad-elevated:
+    linear-gradient(160deg, #3a1d55 0%, #2b1445 55%, #1e0f2b 100%);
+  --violet-grad-player:
+    linear-gradient(0deg,
+      #6b2fa8 0%,
+      #4a2372 26%,
+      #2a1440 62%,
+      #120620 100%);
+  --violet-grad-bar:
+    linear-gradient(90deg, #b06aff 0%, #6b1fb0 100%);
+  --violet-grad-accent:
+    linear-gradient(135deg, #8b2fd0 0%, #55178c 100%);
+  --violet-grad-accent-hover:
+    linear-gradient(135deg, #b06aff 0%, #7b28c4 100%);
+  --violet-grad-thumb:
+    linear-gradient(180deg, #d0a6ff 0%, #8b2fd0 100%);
+
+  /* blur / glow budget — radii chosen so a 1080p window stays under one
+     composited layer each; nothing here animates unless motion is allowed */
+  --violet-blur-glass: 24px;
+  --violet-blur-soft: 10px;
+  --violet-blur-aurora: 110px;
+  --violet-glow-accent: 0 0 24px 0 rgb(139 47 208 / 45%);
+  --violet-glow-soft: 0 0 16px 0 rgb(107 31 176 / 30%);
+  --violet-glow-strong: 0 6px 34px 0 rgb(139 47 208 / 55%);
+  --violet-glass-bg: #1a0a24b3;
+
+  /* design-system tokens that do not chain to a colour set */
+  --encore-container-bg: #1a0a24;
+  --encore-container-hover-bg: #241330;
+  --encore-container-active-bg: #120720;
+  --encore-container-border-color: #3d1a50;
+  --encore-list-row-bg: transparent;
+  --encore-list-row-hover-bg: #241330;
+  --encore-list-row-active-bg: #120720;
+  --encore-list-row-border-bottom: 1px solid #3d1a50;
+  --encore-button-tertiary-color: #ede0f5;
+  --encore-link-color: #8b2fd0;
+  --encore-chip-bordered-color: #3d1a50;
+  --encore-focus-outline-color: #8b2fd0;
+  --encore-focus-box-shadow: 0 0 0 2px #8b2fd066;
+  --encore-box-shadow-color: #3d1a50;
+  --encore-field-box-shadow-color: #3d1a50;
+  --encore-overlay-box-shadow: 0 4px 12px 0 #00000099;
+  --encore-image-background-color: #1a0a24;
+  --encore-image-color: #5a3a6e;
+  --encore-app-semantic-background-color: #0d0014;
+  --encore-logo-fill-color: #8b2fd0;
+  --encore-logo-artists-fill-color: #6b1fb0;
+  --encore-verified-badge-background: #6b1fb0;
+  --encore-status-indicator-essential-color: #8b2fd0;
+  --encore-border-radius-rounded: 8px;
+  --encore-corner-radius-base: 6px;
+}
+
+/* The base set: page background, cards, text. */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base: #0d0014 !important;
+  --background-elevated-base: #1a0a24 !important;
+  --background-elevated-highlight: #241330 !important;
+  --background-elevated-press: #120720 !important;
+  --background-highlight: #1a0a24 !important;
+  --background-press: #080010 !important;
+  --background-tinted-base: #6b1fb0 !important;
+  --background-tinted-highlight: #8b2fd0 !important;
+  --background-tinted-press: #55178c !important;
+  --decorative-base: #3d1a50 !important;
+  --decorative-subdued: #3d1a50 !important;
+  --essential-base: #ede0f5 !important;
+  --essential-subdued: #5a3a6e !important;
+  --essential-bright-accent: #8b2fd0 !important;
+  --essential-negative: #8b2fd0 !important;
+  --essential-warning: #8b2fd0 !important;
+  --essential-positive: #8b2fd0 !important;
+  --essential-announcement: #8b2fd0 !important;
+  --text-base: #ede0f5 !important;
+  --text-subdued: #a080b8 !important;
+  --text-bright-accent: #8b2fd0 !important;
+  --text-negative: #8b2fd0 !important;
+  --text-warning: #8b2fd0 !important;
+  --text-positive: #8b2fd0 !important;
+  --text-announcement: #8b2fd0 !important;
+}
+
+/* The app frame / sidebar set. */
+.encore-dark-theme .encore-app-frame-set {
+  --background-base: #080010 !important;
+  --background-elevated-base: #120720 !important;
+  --background-elevated-highlight: #1a0a24 !important;
+  --background-elevated-press: #0a0012 !important;
+  --background-highlight: #120720 !important;
+  --background-press: #05000a !important;
+  --background-tinted-base: #55178c !important;
+  --background-tinted-highlight: #6b1fb0 !important;
+  --background-tinted-press: #43126f !important;
+  --decorative-base: #3d1a50 !important;
+  --decorative-subdued: #3d1a50 !important;
+  --essential-base: #ede0f5 !important;
+  --essential-subdued: #5a3a6e !important;
+  --essential-bright-accent: #8b2fd0 !important;
+  --text-base: #ede0f5 !important;
+  --text-subdued: #a080b8 !important;
+  --text-bright-accent: #8b2fd0 !important;
+}
+
+/* The bright accent set: play button, primary CTAs, toggles. */
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: #6b1fb0 !important;
+  --background-highlight: #8b2fd0 !important;
+  --background-press: #55178c !important;
+  --background-elevated-base: #8b2fd0 !important;
+  --background-elevated-highlight: #8b2fd0 !important;
+  --background-tinted-base: #6b1fb0 !important;
+  --background-tinted-highlight: #8b2fd0 !important;
+  --background-tinted-press: #55178c !important;
+  --decorative-base: #55178c !important;
+  --essential-base: #ede0f5 !important;
+  --essential-subdued: #dcc9ec !important;
+  --essential-bright-accent: #ede0f5 !important;
+  --text-base: #ede0f5 !important;
+  --text-subdued: #ede0f5 !important;
+  --text-bright-accent: #ede0f5 !important;
+}
+
+/* Semantic sets, all kept violet so nothing goes green, red or blue. */
+.encore-dark-theme .encore-negative-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-warning-set,
+.encore-dark-theme .encore-announcement-set {
+  --essential-bright-accent: #ede0f5 !important;
+  --text-base: #ede0f5 !important;
+  --text-subdued: #dcc9ec !important;
+  --text-bright-accent: #ede0f5 !important;
+  --decorative-base: #55178c !important;
+}
+
+/* ------------------------------------------------------------- app surface */
+
+html,
+body {
+  background-color: var(--violet-bg);
+  background-image: var(--violet-grad-page);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--violet-text);
+}
+
+body {
+  accent-color: var(--violet-accent-bright);
+}
+
+.Root {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--violet-bg);
+  background-image: var(--violet-grad-page);
+  background-attachment: fixed;
+}
+
+/* Aurora: four blurred colour blobs behind everything. Fixed, so the wash
+   stays put while the list scrolls; `isolation` on .Root keeps the negative
+   z-index above .Root's own background and below every row of content. */
+.Root::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(closest-side circle at 24% 16%, #4a2372e6 0%, #4a237200 100%),
+    radial-gradient(closest-side circle at 80% 10%, #6b1fb0b3 0%, #6b1fb000 100%),
+    radial-gradient(closest-side circle at 66% 88%, #a445e0cc 0%, #a445e000 100%),
+    radial-gradient(closest-side circle at 14% 74%, #7b3fb899 0%, #7b3fb800 100%);
+  background-size: 62% 58%, 54% 52%, 70% 66%, 58% 60%;
+  background-position: 0 0, 100% 0, 60% 100%, 0 100%;
+  background-repeat: no-repeat;
+  filter: blur(var(--violet-blur-aurora)) saturate(150%);
+  opacity: 0.62;
+  animation: violet-drift 44s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Slow drift of the aurora. Transform only — one composited layer, no paint. */
+@keyframes violet-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
+}
+
+/* A vignette at the top of the content area: keeps the black-violet crown
+   readable while the light violet rises from the bottom of the window. */
+#main::before,
+[role="main"]::before {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 320px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(70% 110% at 50% 0%, #04000abb 0%, #04000a00 100%);
+  filter: blur(50px);
+}
+
+#main > *,
+[role="main"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+#main,
+[role="main"] {
+  background-color: transparent;
+  background-image: var(--violet-grad-main);
+}
+
+/* Spotify paints a per-page gradient over the main view; flatten it so the
+   deep purple base is what shows through, not a tinted green/blue. */
+[data-testid="home-page"],
+[data-testid="home-section-page"],
+[data-testid="home-subfeed-page"],
+[data-testid="playlist-page"],
+[data-testid="album-page"],
+[data-testid="artist-page"],
+[data-testid="track-page"],
+[data-testid="your-episodes-page"] {
+  background-color: transparent;
+  background-image: none;
+}
+
+[data-testid="entity-header"] {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #04000ad9 0%, #14082699 55%, #2a144033 100%);
+  border-bottom: 1px solid var(--violet-border);
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+[role="navigation"] {
+  background-color: #04000a80;
+  background-image: var(--violet-grad-sidebar);
+  border-right: 1px solid var(--violet-border);
+  backdrop-filter: blur(var(--violet-blur-soft)) saturate(130%);
+}
+
+[data-testid="left-sidebar-footer"] {
+  background-color: #4e288099;
+  background-image: linear-gradient(0deg, #5e2f8ab3 0%, #4e288000 100%);
+  border-top: 1px solid #8b2fd033;
+  backdrop-filter: blur(var(--violet-blur-soft));
+}
+
+[data-testid="left-sidebar-legal-links"] {
+  color: #c4a8d8;
+}
+
+[role="navigation"] a,
+[role="navigation"] button {
+  color: var(--violet-text-2);
+  transition: color 140ms ease-out, text-shadow 140ms ease-out;
+}
+
+[role="navigation"] a:hover,
+[role="navigation"] button:hover {
+  color: var(--violet-text);
+  text-shadow: 0 0 12px rgb(139 47 208 / 60%);
+}
+
+/* The selected library row. `aria-current` is set by the app itself. */
+[role="navigation"] [aria-current="page"],
+[role="navigation"] [aria-selected="true"] {
+  background-color: var(--violet-elevated);
+  background-image: linear-gradient(90deg, #8b2fd04d 0%, #6b1fb014 60%, #24133000 100%);
+  color: var(--violet-text);
+  box-shadow: inset 2px 0 0 0 var(--violet-accent-bright);
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+[data-testid="topbar"] {
+  background-color: #04000a99;
+  background-image: linear-gradient(180deg, #0d0014e6 0%, #1c0d2caa 100%);
+  border-bottom: 1px solid var(--violet-border);
+  backdrop-filter: blur(var(--violet-blur-glass)) saturate(150%);
+}
+
+[data-testid="topbar-content"],
+[data-testid="topbar-content-wrapper"] {
+  background-color: transparent;
+}
+
+[data-testid="top-bar-forward-button"] {
+  color: var(--violet-text);
+  background-color: var(--violet-surface);
+}
+
+[data-testid="top-bar-forward-button"]:hover {
+  background-color: var(--violet-elevated);
+}
+
+/* ----------------------------------------------------------------- search */
+
+[data-testid="search-modal-input"],
+[role="search"] input,
+input[type="search"],
+input[type="text"] {
+  background-color: var(--violet-surface);
+  background-image: linear-gradient(180deg, #2d1445 0%, #1e0f2b 100%);
+  color: var(--violet-text);
+  border: 1px solid var(--violet-border);
+  border-radius: 8px;
+  caret-color: var(--violet-accent-bright);
+}
+
+[data-testid="search-modal-input"]:hover,
+[role="search"] input:hover,
+input[type="search"]:hover,
+input[type="text"]:hover {
+  background-color: var(--violet-elevated);
+  background-image: linear-gradient(180deg, #3a1d55 0%, #2a1440 100%);
+  border-color: var(--violet-accent);
+}
+
+[data-testid="search-modal-input"]:focus,
+[role="search"] input:focus,
+input[type="search"]:focus,
+input[type="text"]:focus {
+  background-color: var(--violet-elevated);
+  background-image: linear-gradient(180deg, #3a1d55 0%, #2a1440 100%);
+  border-color: var(--violet-accent-bright);
+  outline: 2px solid rgb(139 47 208 / 40%);
+  outline-offset: 1px;
+}
+
+input::placeholder,
+[data-testid="search-modal-input"]::placeholder {
+  color: var(--violet-subdued);
+}
+
+[data-testid="search-modal-results"],
+[data-testid="search-tracks-result"],
+[data-testid="assisted-curation-search-results"] {
+  background-color: var(--violet-surface);
+}
+
+[data-testid="no-search-results-view"] {
+  color: var(--violet-text-2);
+}
+
+/* ------------------------------------------------------------------ cards */
+
+[data-testid="card-image-fallback"],
+[data-testid="image-container"],
+[data-testid="cover-art-container"],
+[data-testid="track-artist-link-card"],
+[data-testid="track-artist-link-card-container"],
+[data-testid="top-result-card"],
+[data-testid="chart-category-card"],
+[data-testid="concert-card"],
+[data-testid="on-tour-card"],
+[data-testid="venue-card"],
+[data-testid="skeleton-card"],
+[data-testid="plan-card"],
+[data-testid="campaign-card"] {
+  background-color: var(--violet-surface);
+  background-image: var(--violet-grad-surface);
+  border: 1px solid var(--violet-border);
+  border-radius: 8px;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 200ms ease-out,
+              border-color 160ms ease-out;
+}
+
+/* Hover on any card-shaped thing. The app sets the card's own background on
+   the wrapper, so both the wrapper and the inner card get the same rule. */
+[data-testid="card-image-fallback"]:hover,
+[data-testid="track-artist-link-card"]:hover,
+[data-testid="track-artist-link-card-container"]:hover,
+[data-testid="top-result-card"]:hover,
+[data-testid="chart-category-card"]:hover,
+[data-testid="concert-card"]:hover,
+[data-testid="on-tour-card"]:hover,
+[data-testid="venue-card"]:hover {
+  background-color: var(--violet-elevated);
+  background-image: var(--violet-grad-elevated);
+  border-color: var(--violet-accent);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 28px 0 #00000099, var(--violet-glow-soft);
+}
+
+[data-testid="skeleton-card"],
+[data-testid="skeleton-section"] {
+  background-color: var(--violet-surface);
+  background-image: var(--violet-grad-surface);
+}
+
+/* List rows inside playlists, albums, search results. */
+[role="row"]:hover,
+[data-testid="tracklist-row"]:hover,
+[data-testid="list-row-title"]:hover {
+  background-color: #6b1fb01f;
+  background-image: linear-gradient(90deg, #8b2fd02e 0%, #6b1fb00a 70%, #6b1fb000 100%);
+}
+
+[data-testid="list-row-title"],
+[data-testid="tracklist-row"] {
+  color: var(--violet-text);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+button,
+[role="button"] {
+  color: var(--violet-text);
+}
+
+[data-testid="play-button"] {
+  background-color: var(--violet-accent);
+  background-image: var(--violet-grad-accent);
+  color: var(--violet-text);
+  box-shadow: 0 2px 10px 0 rgb(107 31 176 / 45%);
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 180ms ease-out,
+              filter 180ms ease-out;
+}
+
+[data-testid="play-button"]:hover {
+  background-color: var(--violet-accent-bright);
+  background-image: var(--violet-grad-accent-hover);
+  box-shadow: var(--violet-glow-strong);
+  transform: translate3d(0, -1px, 0) scale(1.035);
+  filter: brightness(1.06);
+}
+
+[data-testid="play-button"]:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+  box-shadow: 0 0 12px 0 rgb(139 47 208 / 40%);
+  transition-duration: 70ms;
+}
+
+[data-testid="control-button-playpause"]:not([disabled]) {
+  color: var(--violet-text);
+}
+
+/* Spotify's primary play button is the bright-accent set; keep its glyph
+   legible against violet. */
+[data-testid="play-button"] svg,
+[data-testid="control-button-playpause"] svg {
+  fill: currentColor;
+}
+
+[data-testid="control-button-shuffle"],
+[data-testid="control-button-skip-back"],
+[data-testid="control-button-skip-forward"],
+[data-testid="control-button-repeat"],
+[data-testid="control-button-seek-forward-15"],
+[data-testid="control-button-seek-back-15"],
+[data-testid="control-button-playback-speed"],
+[data-testid="control-button-sleep-timer"],
+[data-testid="context-menu-button"] {
+  color: var(--violet-text-2);
+}
+
+[data-testid="control-button-shuffle"]:hover,
+[data-testid="control-button-skip-back"]:hover,
+[data-testid="control-button-skip-forward"]:hover,
+[data-testid="control-button-repeat"]:hover,
+[data-testid="control-button-seek-forward-15"]:hover,
+[data-testid="control-button-seek-back-15"]:hover,
+[data-testid="context-menu-button"]:hover {
+  color: var(--violet-text);
+}
+
+/* Active toggles (shuffle on, repeat on) carry aria-checked / aria-pressed. */
+[data-testid^="control-button-"][aria-checked="true"],
+[data-testid^="control-button-"][aria-pressed="true"] {
+  color: var(--violet-accent-bright);
+}
+
+[data-testid="add-button"],
+[data-testid="save-button"] {
+  color: var(--violet-text-2);
+  border-color: var(--violet-border);
+}
+
+[data-testid="add-button"]:hover,
+[data-testid="save-button"]:hover {
+  color: var(--violet-text);
+  border-color: var(--violet-accent);
+}
+
+[data-testid="close-button"] {
+  color: var(--violet-text-2);
+}
+
+[data-testid="close-button"]:hover {
+  color: var(--violet-text);
+  background-color: var(--violet-elevated);
+}
+
+/* ------------------------------------------------------- now-playing bar */
+
+[data-testid="now-playing-bar"] {
+  background-color: #2a1440aa;
+  background-image: var(--violet-grad-player);
+  border-top: 1px solid #a445e04d;
+  backdrop-filter: blur(var(--violet-blur-glass)) saturate(160%);
+  box-shadow: 0 -10px 36px 0 #04000acc, inset 0 1px 0 0 #b06aff40;
+}
+
+[data-testid="now-playing-widget-v2"],
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="desktop-next-now-playing-bar"] {
+  background-color: transparent;
+  color: var(--violet-text);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a,
+[data-testid="context-item-info-first-row"] a {
+  color: var(--violet-text-2);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a:hover,
+[data-testid="context-item-info-first-row"] a:hover {
+  color: var(--violet-accent-bright);
+  text-decoration: underline;
+}
+
+[data-testid="context-item-info-second-row"] {
+  color: var(--violet-subdued);
+}
+
+[data-testid="cover-art-button"]:hover {
+  box-shadow: 0 0 0 1px var(--violet-accent), var(--violet-glow-accent);
+  transition: box-shadow 200ms ease-out;
+}
+
+[data-testid="image-container"],
+[data-testid="cover-art-container"] {
+  box-shadow: inset 0 0 0 1px #8b2fd01f;
+}
+
+/* ------------------------------------------------------ progress / volume */
+
+/* Seek bar. The fill and handle are divs on this build; they read
+   --essential-bright-accent, which is already repointed, and are pinned again
+   here so a cached stylesheet cannot bring Spotify's green back. */
+[data-testid="progress-bar-background"] {
+  background-color: var(--violet-border);
+  background-image: none;
+}
+
+[data-testid="progressBarFg"],
+[data-testid="progress-bar-handle"] {
+  background-color: var(--violet-accent-bright);
+  background-image: var(--violet-grad-bar);
+}
+
+[data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(139 47 208 / 25%);
+  transition: box-shadow 160ms ease-out;
+}
+
+[data-testid="progressBarFg"],
+[data-testid="progress-bar-handle"] {
+  transition: background-image 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+[data-testid="playback-progressbar"]:hover [data-testid="progressBarFg"] {
+  background-color: var(--violet-accent-bright);
+  background-image: var(--violet-grad-bar);
+  box-shadow: 0 0 14px 0 rgb(139 47 208 / 60%);
+}
+
+/* ---- volume bar: explicit, idle and hover, no fallback to green ---- */
+
+[data-testid="volume-bar"] {
+  --essential-bright-accent: #8b2fd0 !important;
+  --essential-base: #ede0f5 !important;
+  --essential-subdued: #5a3a6e !important;
+  --text-subdued: #a080b8 !important;
+  --encore-status-indicator-essential-color: #8b2fd0 !important;
+  accent-color: #8b2fd0;
+  color: #a080b8;
+}
+
+/* Native range, if this build renders one. */
+[data-testid="volume-bar"] input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  background-image: none;
+  accent-color: #8b2fd0;
+  color: #8b2fd0;
+  height: 12px;
+  cursor: pointer;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-runnable-track {
+  background-color: #3d1a50;
+  background-image: linear-gradient(90deg, #8b2fd0 0%, #6b1fb0 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #8b2fd0;
+  background-image: var(--violet-grad-thumb);
+  border: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  box-shadow: 0 0 0 0 rgb(139 47 208 / 0%);
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background-color: #8b2fd0;
+  background-image: var(--violet-grad-accent-hover);
+  box-shadow: 0 0 0 3px rgb(139 47 208 / 25%), 0 0 12px 2px rgb(139 47 208 / 50%);
+  animation: violet-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes violet-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgb(139 47 208 / 25%), 0 0 10px 1px rgb(139 47 208 / 40%);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(139 47 208 / 18%), 0 0 18px 3px rgb(139 47 208 / 60%);
+  }
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-runnable-track {
+  background-color: #55178c;
+  background-image: linear-gradient(90deg, #a445e0 0%, #8b2fd0 100%);
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-track {
+  background-color: #3d1a50;
+  background-image: linear-gradient(90deg, #8b2fd0 0%, #6b1fb0 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-progress {
+  background-color: #8b2fd0;
+  background-image: var(--violet-grad-bar);
+  height: 4px;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-thumb {
+  background-color: #8b2fd0;
+  background-image: var(--violet-grad-thumb);
+  border: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+[data-testid="volume-bar"] input[type="range"]:hover::-moz-range-progress,
+[data-testid="volume-bar"] input[type="range"]:focus::-moz-range-progress {
+  background-color: #8b2fd0;
+  background-image: linear-gradient(90deg, #a445e0 0%, #8b2fd0 100%);
+}
+
+/* Div-based fill on 1.3.x: same ids as the seek bar, scoped to the volume bar. */
+[data-testid="volume-bar"] [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"] [role="slider"],
+[data-testid="volume-bar"] [role="progressbar"] > div:last-child > div {
+  background-color: var(--violet-accent-bright);
+  background-image: var(--violet-grad-bar);
+}
+
+[data-testid="volume-bar"]:hover [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progressBarFg"]:hover,
+[data-testid="volume-bar"]:hover [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"]:hover [role="slider"] {
+  background-color: var(--violet-accent-bright);
+  background-image: linear-gradient(90deg, #a445e0 0%, #8b2fd0 100%);
+}
+
+[data-testid="volume-bar"] [role="slider"][aria-valuenow],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(139 47 208 / 20%);
+}
+
+[data-testid="volume-bar-toggle-mute-button"] {
+  color: var(--violet-text-2);
+}
+
+[data-testid="volume-bar-toggle-mute-button"]:hover {
+  color: var(--violet-text);
+}
+
+/* ---------------------------------------------------------------- panels */
+
+[data-testid="playlist-toolbar"],
+[data-testid="action-bar-row-actions"],
+[data-testid="action-bar-row-trailing"] {
+  background-color: transparent;
+  border-color: var(--violet-border);
+}
+
+[data-testid="lyrics-container"] {
+  background-color: var(--violet-bg);
+  color: var(--violet-text);
+}
+
+[data-testid="lyrics-line-always-visible"] {
+  color: var(--violet-text);
+}
+
+[data-testid="dialog-root"],
+[role="dialog"] {
+  background-color: var(--violet-glass-bg);
+  background-image: linear-gradient(160deg, #241330e0 0%, #1a0a24d9 60%, #150821e6 100%);
+  border: 1px solid var(--violet-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px 0 #000000cc, inset 0 1px 0 0 #8b2fd040;
+  backdrop-filter: blur(var(--violet-blur-glass)) saturate(160%);
+}
+
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--violet-glass-bg);
+  background-image: linear-gradient(180deg, #241330e0 0%, #1a0a24d9 100%);
+  border: 1px solid var(--violet-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px 0 #000000cc, inset 0 1px 0 0 #8b2fd033;
+  backdrop-filter: blur(var(--violet-blur-glass)) saturate(160%);
+}
+
+[role="menuitem"],
+[role="option"] {
+  transition: background-image 140ms ease-out, color 120ms ease-out;
+}
+
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: var(--violet-elevated);
+  background-image: linear-gradient(90deg, #8b2fd02e 0%, #24133000 100%);
+  color: var(--violet-text);
+}
+
+[role="tooltip"] {
+  background-color: #2d1a3de6;
+  background-image: linear-gradient(180deg, #2d1a3d 0%, #241330 100%);
+  color: var(--violet-text);
+  border: 1px solid var(--violet-border);
+  box-shadow: 0 6px 18px 0 #000000aa, var(--violet-glow-soft);
+  backdrop-filter: blur(var(--violet-blur-soft)) saturate(150%);
+}
+
+/* -------------------------------------------------------------- scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet-accent-bright) #120620;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #120620;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--violet-accent);
+  background-image: linear-gradient(180deg, #d0a6ff 0%, #8b2fd0 100%);
+  border: 2px solid #120620;
+  border-radius: 6px;
+  transition: box-shadow 160ms ease-out;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--violet-accent-bright);
+  background-image: linear-gradient(180deg, #e2c6ff 0%, #a445e0 100%);
+  box-shadow: inset 0 0 6px 0 #d9a7ff66;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--violet-accent-bright);
+  background-image: linear-gradient(180deg, #e2c6ff 0%, #a445e0 100%);
+  box-shadow: inset 0 0 8px 0 #e0c0ff88;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: #120620;
+}
+
+/* -------------------------------------------------------------- selection */
+
+::selection {
+  background-color: rgb(139 47 208 / 40%);
+  color: var(--violet-text);
+}
+
+::-moz-selection {
+  background-color: rgb(139 47 208 / 40%);
+  color: var(--violet-text);
+}
+
+/* ------------------------------------------------------------------ focus */
+
+:focus-visible {
+  outline: 2px solid var(--violet-accent-bright);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--violet-text);
+  transition: color 140ms ease-out, text-shadow 140ms ease-out;
+}
+
+a:hover {
+  color: var(--violet-accent-bright);
+  text-shadow: 0 0 14px rgb(139 47 208 / 55%);
+}
+
+/* ------------------------------------------------------------- motion off */
+
+/* Everything above that moves lives behind this. A user who asked the OS for
+   less motion gets the same colours and the same static blur, none of the
+   drift, none of the pulses, none of the lifts. */
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  [data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+    animation: none;
+  }
+
+  [data-testid="play-button"],
+  [data-testid="play-button"]:hover,
+  [data-testid="play-button"]:active,
+  [data-testid="card-image-fallback"]:hover,
+  [data-testid="track-artist-link-card"]:hover,
+  [data-testid="track-artist-link-card-container"]:hover,
+  [data-testid="top-result-card"]:hover,
+  [data-testid="chart-category-card"]:hover,
+  [data-testid="concert-card"]:hover,
+  [data-testid="on-tour-card"]:hover,
+  [data-testid="venue-card"]:hover {
+    transform: none;
+    transition: none;
+  }
+}

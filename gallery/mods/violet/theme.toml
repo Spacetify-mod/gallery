@@ -1,0 +1,16 @@
+﻿# Violet â€” manifeste.
+#
+# Six champs, tous obligatoires, aucun autre tolÃ©rÃ© (0.6.1 refuse les champs
+# inconnus : "unknown field"). `author` doit Ãªtre non vide, `description` peut
+# rester vide. Pour retyper, utilise violet-meta.ps1 Ã  cÃ´tÃ© du thÃ¨me.
+#
+# Contraintes :
+#   - `id` doit Ãªtre identique au nom du dossier (violet).
+#   - aprÃ¨s Ã©dition : spacetify theme violet ; spacetify apply --yes
+
+id = "violet"
+name = "Violet"
+version = "1.0.0"
+author = "Xem"
+description = ""
+spacetify = ">=0.2.0"

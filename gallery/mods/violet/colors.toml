@@ -1,0 +1,147 @@
+# Colours of the Violet theme.
+#
+# Palette
+#   background        #0d0014
+#   surface / cards   #1a0a24
+#   elevated surface  #241330
+#   accent            #6b1fb0
+#   accent bright     #8b2fd0
+#   text primary      #ede0f5
+#   text secondary    #a080b8
+#   subdued           #5a3a6e
+#   border            #3d1a50
+#
+# Each [section] is one of Spotify's colour sets, each key one of its tokens.
+# spacetify writes these into /spacetify/inject.css as `--token: value !important`
+# on the matching `.encore-*-set` class, so they beat the stylesheet Spotify
+# ships. Anything left out keeps Spotify's own colour — on 1.3.13 that means
+# green, so the semantic sets are filled in below, all of them violet.
+#
+# Derived shades (not in the palette, kept in family):
+#   press / deepest   #080010  #05000a  #120720
+#   accent press      #55178c
+#   accent tint 10%   #2a0f3d
+
+# The general look of the app: page background, cards, text.
+[base]
+background-base = "#0d0014"
+background-highlight = "#1a0a24"
+background-press = "#080010"
+background-elevated-base = "#1a0a24"
+background-elevated-highlight = "#241330"
+background-elevated-press = "#120720"
+background-tinted-base = "#6b1fb0"
+background-tinted-highlight = "#8b2fd0"
+background-tinted-press = "#55178c"
+text-base = "#ede0f5"
+text-subdued = "#a080b8"
+text-bright-accent = "#8b2fd0"
+text-negative = "#8b2fd0"
+text-warning = "#8b2fd0"
+text-positive = "#8b2fd0"
+text-announcement = "#8b2fd0"
+essential-base = "#ede0f5"
+essential-subdued = "#5a3a6e"
+essential-bright-accent = "#8b2fd0"
+essential-negative = "#8b2fd0"
+essential-warning = "#8b2fd0"
+essential-positive = "#8b2fd0"
+essential-announcement = "#8b2fd0"
+decorative-base = "#3d1a50"
+decorative-subdued = "#3d1a50"
+
+# The frame around the panels, and the sidebar in current builds.
+[app-frame]
+background-base = "#080010"
+background-highlight = "#120720"
+background-press = "#05000a"
+background-elevated-base = "#120720"
+background-elevated-highlight = "#1a0a24"
+background-elevated-press = "#0a0012"
+background-tinted-base = "#55178c"
+background-tinted-highlight = "#6b1fb0"
+background-tinted-press = "#43126f"
+text-base = "#ede0f5"
+text-subdued = "#a080b8"
+text-bright-accent = "#8b2fd0"
+text-negative = "#8b2fd0"
+text-warning = "#8b2fd0"
+text-positive = "#8b2fd0"
+text-announcement = "#8b2fd0"
+essential-base = "#ede0f5"
+essential-subdued = "#5a3a6e"
+essential-bright-accent = "#8b2fd0"
+essential-negative = "#8b2fd0"
+essential-warning = "#8b2fd0"
+essential-positive = "#8b2fd0"
+essential-announcement = "#8b2fd0"
+decorative-base = "#3d1a50"
+decorative-subdued = "#3d1a50"
+
+# Accent buttons: the big play button, primary CTAs, active toggles.
+[bright-accent]
+background-base = "#6b1fb0"
+background-highlight = "#8b2fd0"
+background-press = "#55178c"
+background-elevated-base = "#8b2fd0"
+background-elevated-highlight = "#8b2fd0"
+background-elevated-press = "#55178c"
+background-tinted-base = "#6b1fb0"
+background-tinted-highlight = "#8b2fd0"
+background-tinted-press = "#55178c"
+text-base = "#ede0f5"
+text-subdued = "#ede0f5"
+text-bright-accent = "#ede0f5"
+text-negative = "#ede0f5"
+text-warning = "#ede0f5"
+text-positive = "#ede0f5"
+text-announcement = "#ede0f5"
+essential-base = "#ede0f5"
+essential-subdued = "#dcc9ec"
+essential-bright-accent = "#ede0f5"
+essential-negative = "#ede0f5"
+essential-warning = "#ede0f5"
+essential-positive = "#ede0f5"
+essential-announcement = "#ede0f5"
+decorative-base = "#55178c"
+decorative-subdued = "#55178c"
+
+# Error states, kept in the violet family so nothing goes red or green.
+[negative]
+background-base = "#6b1fb0"
+background-highlight = "#8b2fd0"
+background-press = "#55178c"
+background-elevated-base = "#8b2fd0"
+background-elevated-highlight = "#8b2fd0"
+background-elevated-press = "#55178c"
+text-base = "#ede0f5"
+text-subdued = "#dcc9ec"
+essential-base = "#ede0f5"
+essential-bright-accent = "#ede0f5"
+decorative-base = "#55178c"
+
+# Warning states.
+[warning]
+background-base = "#5a3a6e"
+background-highlight = "#6b4a80"
+background-press = "#472a58"
+background-elevated-base = "#6b4a80"
+background-elevated-highlight = "#7a5790"
+text-base = "#ede0f5"
+text-subdued = "#c4a8d8"
+essential-base = "#ede0f5"
+essential-bright-accent = "#ede0f5"
+decorative-base = "#3d1a50"
+
+# Positive states — "saved", "added", the liked-heart.
+[positive]
+background-base = "#6b1fb0"
+background-highlight = "#8b2fd0"
+background-press = "#55178c"
+background-elevated-base = "#8b2fd0"
+background-elevated-highlight = "#8b2fd0"
+text-base = "#ede0f5"
+text-subdued = "#dcc9ec"
+essential-base = "#ede0f5"
+essential-bright-accent = "#ede0f5"
+decorative-base = "#55178c"
