@@ -9802,6 +9802,38 @@
         ]
       },
       "updated": "2026-12-10"
+    },
+    {
+      "id": "sunset",
+      "kind": "theme",
+      "name": "Sunset",
+      "author": "Xem",
+      "version": "1.0.0",
+      "description": "Sunset sky theme: violet dusk at the top of the window, gold at the horizon",
+      "description_fr": "Thème « ciel au coucher du soleil » : crépuscule violet en haut de la fenêtre, doré à l’horizon",
+      "path": "gallery/mods/sunset",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "96da105e748886b89033230cd7a74ab5e758fd2ff4c07df537da3981b6af5e8d"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "b4ea0b87b20e607cc6c2d27c614e381c2ad3f63ebb7f1babae611c640f4d8eae"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "abf84e6700dc0e521f5e6e3c28e0bdd2bd35e0302db8fe3dce075d078c5edea7"
+        }
+      ],
+      "preview": {
+        "frame": "#16071b",
+        "background": "#221029",
+        "highlight": "#33152c",
+        "text": "#fff0e2",
+        "accent": "#e8541a"
+      },
+      "updated": "2026-12-10"
     }
   ]
 }
