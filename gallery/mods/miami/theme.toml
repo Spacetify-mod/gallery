@@ -1,0 +1,27 @@
+# Miami: #FF8DA1 neon, on lit magenta surfaces.
+#
+# The manifest shape spacetify 0.6.1 loads: flat top-level keys.
+# Six fields, all mandatory, nothing else tolerated.
+# The colour map lives in colors.toml, the surface rules in theme.css.
+#
+# Main colour
+#   #FF8DA1  rgb(255 141 161)  hsl(349, 100%, 78%)
+#
+# Palette
+#   background        #380a20
+#   surface / cards   #5c1234
+#   elevated surface  #731843
+#   accent            #ff8da1
+#   accent bright     #ffb8c6
+#   hot / press       #ff5c82
+#   text primary      #fff2f6
+#   text secondary    #ffcfdc
+#   subdued           #d78fa6
+#   border            #a63a62
+
+id = "miami"
+name = "Miami"
+version = "2.0.0"
+author = "Xem"
+description = "Flashy #FF8DA1 neon on lit magenta: bright pink all the way down"
+spacetify = ">=0.2.0"

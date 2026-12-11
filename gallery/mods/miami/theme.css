@@ -1,0 +1,917 @@
+/* Miami: #FF8DA1 neon on lit magenta surfaces.
+ *
+ *   #FF8DA1  ·  rgb(255 141 161)  ·  hsl(349, 100%, 78%)
+ *
+ * "Too dark" was the complaint on the first pass, and it was right: the
+ * surfaces sat at 7% lightness, so the pink only ever appeared as trim against
+ * near-black. Here the surfaces themselves are magenta - background at 13%
+ * lightness, cards at 24%, elevated at 27% - and the pink is used at full
+ * strength for every accent, so the window reads pink rather than black with
+ * pink edges.
+ *
+ * The ramp is held at #d62e6e at the bottom edge on purpose. White text on it
+ * is 4.8:1; pushing to #ff8da1 there would drop white text to 2.2:1 and the
+ * last row of a long playlist would wash out.
+ *
+ * Two layers:
+ *   1. --encore-*     Spotify's design-system tokens, pinned on the colour-set
+ *                     classes so nothing falls back to Spotify's green.
+ *   2. selectors      the surfaces themselves.
+ *
+ * Only stable hooks are used: element tags, `data-testid`, `role`, `#main`,
+ * `.Root` and the `.encore-*-set` classes. No generated class names.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  /* palette */
+  --miami-bg: #380a20;
+  --miami-surface: #5c1234;
+  --miami-elevated: #731843;
+  --miami-accent: #ff8da1;
+  --miami-accent-bright: #ffb8c6;
+  --miami-hot: #ff5c82;
+  --miami-text: #fff2f6;
+  --miami-text-2: #ffcfdc;
+  --miami-subdued: #d78fa6;
+  --miami-border: #a63a62;
+
+  /* gradients - the window starts at hot magenta and climbs to a lit rose at
+     the bottom edge. Hue holds at 340-346 deg the whole way; only the value
+     moves, and the whole range sits 10 points lighter than the first pass. */
+  --miami-grad-page:
+    radial-gradient(130% 90% at 50% 112%, #ff8da177 0%, #ff8da100 70%),
+    radial-gradient(90% 60% at 82% 6%, #ff5c8240 0%, #ff5c8200 100%),
+    linear-gradient(180deg,
+      #2c0618 0%,
+      #3a0820 10%,
+      #490b28 24%,
+      #5a0f32 38%,
+      #6c133c 52%,
+      #821848 66%,
+      #9a1e55 80%,
+      #b42462 92%,
+      #d62e6e 100%);
+  --miami-grad-main:
+    linear-gradient(180deg,
+      #ff8da114 0%,
+      #ff5c820c 32%,
+      #490b2855 66%,
+      #3a082088 88%,
+      #34071ba8 100%);
+  --miami-grad-sidebar:
+    linear-gradient(180deg,
+      #240412 0%,
+      #300619 26%,
+      #3e0922 48%,
+      #4c0c2b 70%,
+      #5b1035 88%,
+      #6c143f 100%);
+  --miami-grad-surface:
+    linear-gradient(160deg, #731843 0%, #5c1234 55%, #4c0f2b 100%);
+  --miami-grad-elevated:
+    linear-gradient(160deg, #8d1e50 0%, #731843 55%, #5c1234 100%);
+  --miami-grad-player:
+    linear-gradient(0deg,
+      #d62e6e 0%,
+      #a8225a 26%,
+      #6c133c 62%,
+      #490b28 100%);
+  --miami-grad-bar:
+    linear-gradient(90deg, #ffb8c6 0%, #ff8da1 45%, #ff5c82 100%);
+  --miami-grad-accent:
+    linear-gradient(135deg, #ffb8c6 0%, #ff8da1 55%, #ff6f8c 100%);
+  --miami-grad-accent-hover:
+    linear-gradient(135deg, #ffd2dc 0%, #ffa6b8 100%);
+  --miami-grad-thumb:
+    linear-gradient(180deg, #ffd2dc 0%, #ff8da1 100%);
+
+  /* blur / glow budget - one composited layer per surface */
+  --miami-blur-glass: 24px;
+  --miami-blur-soft: 10px;
+  --miami-blur-aurora: 110px;
+  --miami-glow-accent: 0 0 26px 0 rgb(255 141 161 / 60%);
+  --miami-glow-soft: 0 0 18px 0 rgb(255 141 161 / 45%);
+  --miami-glow-strong: 0 6px 36px 0 rgb(255 141 161 / 72%);
+  --miami-glass-bg: #5c1234cc;
+
+  /* design-system tokens that do not chain to a colour set */
+  --encore-container-bg: #5c1234;
+  --encore-container-hover-bg: #731843;
+  --encore-container-active-bg: #4c0f2b;
+  --encore-container-border-color: #a63a62;
+  --encore-list-row-bg: transparent;
+  --encore-list-row-hover-bg: #731843;
+  --encore-list-row-active-bg: #4c0f2b;
+  --encore-list-row-border-bottom: 1px solid #a63a62;
+  --encore-button-tertiary-color: #fff2f6;
+  --encore-link-color: #ff8da1;
+  --encore-chip-bordered-color: #a63a62;
+  --encore-focus-outline-color: #ffb8c6;
+  --encore-focus-box-shadow: 0 0 0 2px #ff8da166;
+  --encore-box-shadow-color: #a63a62;
+  --encore-field-box-shadow-color: #a63a62;
+  --encore-overlay-box-shadow: 0 4px 12px 0 #24041299;
+  --encore-image-background-color: #5c1234;
+  --encore-image-color: #d78fa6;
+  --encore-app-semantic-background-color: #380a20;
+  --encore-logo-fill-color: #ff8da1;
+  --encore-logo-artists-fill-color: #ffb8c6;
+  --encore-verified-badge-background: #ff5c82;
+  --encore-status-indicator-essential-color: #ff8da1;
+  --encore-border-radius-rounded: 8px;
+  --encore-corner-radius-base: 6px;
+}
+
+/* The base set: page background, cards, text. */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base: #380a20 !important;
+  --background-elevated-base: #5c1234 !important;
+  --background-elevated-highlight: #731843 !important;
+  --background-elevated-press: #4c0f2b !important;
+  --background-highlight: #5c1234 !important;
+  --background-press: #2c0618 !important;
+  --background-tinted-base: #ff8da1 !important;
+  --background-tinted-highlight: #ffb8c6 !important;
+  --background-tinted-press: #ff5c82 !important;
+  --decorative-base: #a63a62 !important;
+  --decorative-subdued: #a63a62 !important;
+  --essential-base: #fff2f6 !important;
+  --essential-subdued: #d78fa6 !important;
+  --essential-bright-accent: #ff8da1 !important;
+  --essential-negative: #ff8da1 !important;
+  --essential-warning: #ff8da1 !important;
+  --essential-positive: #ff8da1 !important;
+  --essential-announcement: #ff8da1 !important;
+  --text-base: #fff2f6 !important;
+  --text-subdued: #ffcfdc !important;
+  --text-bright-accent: #ff8da1 !important;
+  --text-negative: #ff8da1 !important;
+  --text-warning: #ff8da1 !important;
+  --text-positive: #ff8da1 !important;
+  --text-announcement: #ff8da1 !important;
+}
+
+/* The app frame / sidebar set. */
+.encore-dark-theme .encore-app-frame-set {
+  --background-base: #2c0618 !important;
+  --background-elevated-base: #460a26 !important;
+  --background-elevated-highlight: #5c1234 !important;
+  --background-elevated-press: #380a20 !important;
+  --background-highlight: #460a26 !important;
+  --background-press: #240412 !important;
+  --background-tinted-base: #ff5c82 !important;
+  --background-tinted-highlight: #ff8da1 !important;
+  --background-tinted-press: #e0446d !important;
+  --decorative-base: #a63a62 !important;
+  --decorative-subdued: #a63a62 !important;
+  --essential-base: #fff2f6 !important;
+  --essential-subdued: #d78fa6 !important;
+  --essential-bright-accent: #ff8da1 !important;
+  --text-base: #fff2f6 !important;
+  --text-subdued: #ffcfdc !important;
+  --text-bright-accent: #ff8da1 !important;
+}
+
+/* The bright accent set: play button, primary CTAs, toggles. Ink on #FF8DA1. */
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: #ff8da1 !important;
+  --background-highlight: #ffb8c6 !important;
+  --background-press: #ff5c82 !important;
+  --background-elevated-base: #ffb8c6 !important;
+  --background-elevated-highlight: #ffd2dc !important;
+  --background-tinted-base: #ff8da1 !important;
+  --background-tinted-highlight: #ffb8c6 !important;
+  --background-tinted-press: #ff5c82 !important;
+  --decorative-base: #ff5c82 !important;
+  --essential-base: #380a20 !important;
+  --essential-subdued: #5c1234 !important;
+  --essential-bright-accent: #380a20 !important;
+  --text-base: #380a20 !important;
+  --text-subdued: #380a20 !important;
+  --text-bright-accent: #380a20 !important;
+}
+
+/* Semantic sets, all kept in the #FF8DA1 family. */
+.encore-dark-theme .encore-negative-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-warning-set,
+.encore-dark-theme .encore-announcement-set {
+  --essential-bright-accent: #380a20 !important;
+  --text-base: #380a20 !important;
+  --text-subdued: #5c1234 !important;
+  --text-bright-accent: #380a20 !important;
+  --decorative-base: #ff5c82 !important;
+}
+
+/* ------------------------------------------------------------- app surface */
+
+html,
+body {
+  background-color: var(--miami-bg);
+  background-image: var(--miami-grad-page);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--miami-text);
+}
+
+body {
+  accent-color: var(--miami-accent);
+}
+
+.Root {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--miami-bg);
+  background-image: var(--miami-grad-page);
+  background-attachment: fixed;
+}
+
+/* Aurora: four blurred neon blobs behind everything. Fixed, so the bloom stays
+   while the list scrolls; `isolation` on .Root keeps the negative z-index
+   above .Root's background and below every row of content. */
+.Root::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(closest-side circle at 24% 14%, #731843e6 0%, #73184300 100%),
+    radial-gradient(closest-side circle at 80% 8%, #ff5c82cc 0%, #ff5c8200 100%),
+    radial-gradient(closest-side circle at 66% 90%, #ff8da1e6 0%, #ff8da100 100%),
+    radial-gradient(closest-side circle at 12% 76%, #ffb8c6cc 0%, #ffb8c600 100%);
+  background-size: 62% 58%, 54% 52%, 70% 66%, 58% 60%;
+  background-position: 0 0, 100% 0, 60% 100%, 0 100%;
+  background-repeat: no-repeat;
+  filter: blur(var(--miami-blur-aurora)) saturate(165%);
+  opacity: 0.85;
+  animation: miami-drift 44s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes miami-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+
+/* A magenta vignette at the top of the content area, so page titles sit on a
+   calm band while the neon rises from the bottom of the window. */
+#main::before,
+[role="main"]::before {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 320px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(70% 110% at 50% 0%, #2c0618b3 0%, #2c061800 100%);
+  filter: blur(50px);
+}
+
+#main > *,
+[role="main"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+#main,
+[role="main"] {
+  background-color: transparent;
+  background-image: var(--miami-grad-main);
+}
+
+/* Spotify paints a per-page gradient over the main view; flatten it so the
+   neon ramp is what shows through. */
+[data-testid="home-page"],
+[data-testid="home-section-page"],
+[data-testid="home-subfeed-page"],
+[data-testid="playlist-page"],
+[data-testid="album-page"],
+[data-testid="artist-page"],
+[data-testid="track-page"],
+[data-testid="your-episodes-page"] {
+  background-color: transparent;
+  background-image: none;
+}
+
+[data-testid="entity-header"] {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #2c0618cc 0%, #490b2899 55%, #5a0f3233 100%);
+  border-bottom: 1px solid var(--miami-border);
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+[role="navigation"] {
+  background-color: #24041299;
+  background-image: var(--miami-grad-sidebar);
+  border-right: 1px solid var(--miami-border);
+  backdrop-filter: blur(var(--miami-blur-soft)) saturate(140%);
+}
+
+[data-testid="left-sidebar-footer"] {
+  background-color: #6c143f99;
+  background-image: linear-gradient(0deg, #9a1e55b3 0%, #6c143f00 100%);
+  border-top: 1px solid #ff8da140;
+  backdrop-filter: blur(var(--miami-blur-soft));
+}
+
+[data-testid="left-sidebar-legal-links"] {
+  color: #ffcfdc;
+}
+
+[role="navigation"] a,
+[role="navigation"] button {
+  color: var(--miami-text-2);
+  transition: color 140ms ease-out, text-shadow 140ms ease-out;
+}
+
+[role="navigation"] a:hover,
+[role="navigation"] button:hover {
+  color: var(--miami-text);
+  text-shadow: 0 0 14px rgb(255 141 161 / 75%);
+}
+
+/* The selected library row. `aria-current` is set by the app itself. */
+[role="navigation"] [aria-current="page"],
+[role="navigation"] [aria-selected="true"] {
+  background-color: var(--miami-elevated);
+  background-image: linear-gradient(90deg, #ff8da166 0%, #ff5c8220 60%, #73184300 100%);
+  color: var(--miami-text);
+  box-shadow: inset 2px 0 0 0 var(--miami-accent);
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+[data-testid="topbar"] {
+  background-color: #2c061899;
+  background-image: linear-gradient(180deg, #3a0820e6 0%, #490b28aa 100%);
+  border-bottom: 1px solid var(--miami-border);
+  backdrop-filter: blur(var(--miami-blur-glass)) saturate(160%);
+}
+
+[data-testid="topbar-content"],
+[data-testid="topbar-content-wrapper"] {
+  background-color: transparent;
+}
+
+[data-testid="top-bar-forward-button"] {
+  color: var(--miami-text);
+  background-color: var(--miami-surface);
+}
+
+[data-testid="top-bar-forward-button"]:hover {
+  background-color: var(--miami-elevated);
+}
+
+/* ----------------------------------------------------------------- search */
+
+[data-testid="search-modal-input"],
+[role="search"] input,
+input[type="search"],
+input[type="text"] {
+  background-color: var(--miami-surface);
+  background-image: linear-gradient(180deg, #a63a62 0%, #731843 100%);
+  color: var(--miami-text);
+  border: 1px solid var(--miami-border);
+  border-radius: 8px;
+  caret-color: var(--miami-accent);
+}
+
+[data-testid="search-modal-input"]:hover,
+[role="search"] input:hover,
+input[type="search"]:hover,
+input[type="text"]:hover {
+  background-color: var(--miami-elevated);
+  background-image: linear-gradient(180deg, #c44a76 0%, #8d1e50 100%);
+  border-color: var(--miami-hot);
+}
+
+[data-testid="search-modal-input"]:focus,
+[role="search"] input:focus,
+input[type="search"]:focus,
+input[type="text"]:focus {
+  background-color: var(--miami-elevated);
+  background-image: linear-gradient(180deg, #c44a76 0%, #8d1e50 100%);
+  border-color: var(--miami-accent);
+  outline: 2px solid rgb(255 141 161 / 50%);
+  outline-offset: 1px;
+}
+
+input::placeholder,
+[data-testid="search-modal-input"]::placeholder {
+  color: var(--miami-subdued);
+}
+
+[data-testid="search-modal-results"],
+[data-testid="search-tracks-result"],
+[data-testid="assisted-curation-search-results"] {
+  background-color: var(--miami-surface);
+}
+
+[data-testid="no-search-results-view"] {
+  color: var(--miami-text-2);
+}
+
+/* ------------------------------------------------------------------ cards */
+
+[data-testid="card-image-fallback"],
+[data-testid="image-container"],
+[data-testid="cover-art-container"],
+[data-testid="track-artist-link-card"],
+[data-testid="track-artist-link-card-container"],
+[data-testid="top-result-card"],
+[data-testid="chart-category-card"],
+[data-testid="concert-card"],
+[data-testid="on-tour-card"],
+[data-testid="venue-card"],
+[data-testid="skeleton-card"],
+[data-testid="plan-card"],
+[data-testid="campaign-card"] {
+  background-color: var(--miami-surface);
+  background-image: var(--miami-grad-surface);
+  border: 1px solid var(--miami-border);
+  border-radius: 8px;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 200ms ease-out,
+              border-color 160ms ease-out;
+}
+
+[data-testid="card-image-fallback"]:hover,
+[data-testid="track-artist-link-card"]:hover,
+[data-testid="track-artist-link-card-container"]:hover,
+[data-testid="top-result-card"]:hover,
+[data-testid="chart-category-card"]:hover,
+[data-testid="concert-card"]:hover,
+[data-testid="on-tour-card"]:hover,
+[data-testid="venue-card"]:hover {
+  background-color: var(--miami-elevated);
+  background-image: var(--miami-grad-elevated);
+  border-color: var(--miami-accent);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 30px 0 #24041299, var(--miami-glow-soft);
+}
+
+[data-testid="skeleton-card"],
+[data-testid="skeleton-section"] {
+  background-color: var(--miami-surface);
+  background-image: var(--miami-grad-surface);
+}
+
+[role="row"]:hover,
+[data-testid="tracklist-row"]:hover,
+[data-testid="list-row-title"]:hover {
+  background-color: #ff8da12e;
+  background-image: linear-gradient(90deg, #ff8da140 0%, #ff5c8214 70%, #ff5c8200 100%);
+}
+
+[data-testid="list-row-title"],
+[data-testid="tracklist-row"] {
+  color: var(--miami-text);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+button,
+[role="button"] {
+  color: var(--miami-text);
+}
+
+[data-testid="play-button"] {
+  background-color: var(--miami-accent);
+  background-image: var(--miami-grad-accent);
+  color: #380a20;
+  box-shadow: 0 2px 16px 0 rgb(255 141 161 / 65%);
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 180ms ease-out,
+              filter 180ms ease-out;
+}
+
+[data-testid="play-button"]:hover {
+  background-color: var(--miami-accent-bright);
+  background-image: var(--miami-grad-accent-hover);
+  box-shadow: var(--miami-glow-strong);
+  transform: translate3d(0, -1px, 0) scale(1.035);
+  filter: brightness(1.06);
+}
+
+[data-testid="play-button"]:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+  box-shadow: 0 0 14px 0 rgb(255 141 161 / 55%);
+  transition-duration: 70ms;
+}
+
+[data-testid="control-button-playpause"]:not([disabled]) {
+  color: var(--miami-text);
+}
+
+[data-testid="play-button"] svg,
+[data-testid="control-button-playpause"] svg {
+  fill: currentColor;
+}
+
+[data-testid="control-button-shuffle"],
+[data-testid="control-button-skip-back"],
+[data-testid="control-button-skip-forward"],
+[data-testid="control-button-repeat"],
+[data-testid="control-button-seek-forward-15"],
+[data-testid="control-button-seek-back-15"],
+[data-testid="control-button-playback-speed"],
+[data-testid="control-button-sleep-timer"],
+[data-testid="context-menu-button"] {
+  color: var(--miami-text-2);
+}
+
+[data-testid="control-button-shuffle"]:hover,
+[data-testid="control-button-skip-back"]:hover,
+[data-testid="control-button-skip-forward"]:hover,
+[data-testid="control-button-repeat"]:hover,
+[data-testid="control-button-seek-forward-15"]:hover,
+[data-testid="control-button-seek-back-15"]:hover,
+[data-testid="context-menu-button"]:hover {
+  color: var(--miami-text);
+}
+
+[data-testid^="control-button-"][aria-checked="true"],
+[data-testid^="control-button-"][aria-pressed="true"] {
+  color: var(--miami-accent);
+}
+
+[data-testid="add-button"],
+[data-testid="save-button"] {
+  color: var(--miami-text-2);
+  border-color: var(--miami-border);
+}
+
+[data-testid="add-button"]:hover,
+[data-testid="save-button"]:hover {
+  color: var(--miami-text);
+  border-color: var(--miami-accent);
+}
+
+[data-testid="close-button"] {
+  color: var(--miami-text-2);
+}
+
+[data-testid="close-button"]:hover {
+  color: var(--miami-text);
+  background-color: var(--miami-elevated);
+}
+
+/* ------------------------------------------------------- now-playing bar */
+
+[data-testid="now-playing-bar"] {
+  background-color: #5c1234aa;
+  background-image: var(--miami-grad-player);
+  border-top: 1px solid #ff8da166;
+  backdrop-filter: blur(var(--miami-blur-glass)) saturate(170%);
+  box-shadow: 0 -10px 38px 0 #2c0618cc, inset 0 1px 0 0 #ff8da166;
+}
+
+[data-testid="now-playing-widget-v2"],
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="desktop-next-now-playing-bar"] {
+  background-color: transparent;
+  color: var(--miami-text);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a,
+[data-testid="context-item-info-first-row"] a {
+  color: var(--miami-text-2);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a:hover,
+[data-testid="context-item-info-first-row"] a:hover {
+  color: var(--miami-accent-bright);
+  text-decoration: underline;
+}
+
+[data-testid="context-item-info-second-row"] {
+  color: #ffcfdc;
+}
+
+[data-testid="cover-art-button"]:hover {
+  box-shadow: 0 0 0 1px var(--miami-accent), var(--miami-glow-accent);
+  transition: box-shadow 200ms ease-out;
+}
+
+[data-testid="image-container"],
+[data-testid="cover-art-container"] {
+  box-shadow: inset 0 0 0 1px #ff8da133;
+}
+
+/* ------------------------------------------------------ progress / volume */
+
+[data-testid="progress-bar-background"] {
+  background-color: var(--miami-border);
+  background-image: none;
+}
+
+[data-testid="progressBarFg"],
+[data-testid="progress-bar-handle"] {
+  background-color: var(--miami-accent);
+  background-image: var(--miami-grad-bar);
+  transition: background-image 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+[data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(255 141 161 / 35%);
+  transition: box-shadow 160ms ease-out;
+}
+
+[data-testid="playback-progressbar"]:hover [data-testid="progressBarFg"] {
+  background-color: var(--miami-accent);
+  background-image: var(--miami-grad-bar);
+  box-shadow: 0 0 16px 0 rgb(255 141 161 / 75%);
+}
+
+/* ---- volume bar: explicit, idle and hover, no fallback to green ---- */
+
+[data-testid="volume-bar"] {
+  --essential-bright-accent: #ff8da1 !important;
+  --essential-base: #fff2f6 !important;
+  --essential-subdued: #d78fa6 !important;
+  --text-subdued: #ffcfdc !important;
+  --encore-status-indicator-essential-color: #ff8da1 !important;
+  accent-color: #ff8da1;
+  color: #ffcfdc;
+}
+
+[data-testid="volume-bar"] input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  background-image: none;
+  accent-color: #ff8da1;
+  color: #ff8da1;
+  height: 12px;
+  cursor: pointer;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-runnable-track {
+  background-color: #a63a62;
+  background-image: linear-gradient(90deg, #ffb8c6 0%, #ff8da1 45%, #ff5c82 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #ff8da1;
+  background-image: var(--miami-grad-thumb);
+  border: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  box-shadow: 0 0 0 0 rgb(255 141 161 / 0%);
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background-color: #ffb8c6;
+  background-image: var(--miami-grad-accent-hover);
+  box-shadow: 0 0 0 3px rgb(255 141 161 / 35%), 0 0 14px 3px rgb(255 141 161 / 70%);
+  animation: miami-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes miami-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgb(255 141 161 / 35%), 0 0 10px 1px rgb(255 141 161 / 55%);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(255 141 161 / 24%), 0 0 20px 4px rgb(255 141 161 / 80%);
+  }
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-runnable-track {
+  background-color: #c44a76;
+  background-image: linear-gradient(90deg, #ffb8c6 0%, #ff8da1 100%);
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-track {
+  background-color: #a63a62;
+  background-image: linear-gradient(90deg, #ffb8c6 0%, #ff8da1 45%, #ff5c82 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-progress {
+  background-color: #ff8da1;
+  background-image: var(--miami-grad-bar);
+  height: 4px;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-thumb {
+  background-color: #ff8da1;
+  background-image: var(--miami-grad-thumb);
+  border: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+[data-testid="volume-bar"] input[type="range"]:hover::-moz-range-progress,
+[data-testid="volume-bar"] input[type="range"]:focus::-moz-range-progress {
+  background-color: #ffb8c6;
+  background-image: linear-gradient(90deg, #ffb8c6 0%, #ff8da1 100%);
+}
+
+[data-testid="volume-bar"] [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"] [role="slider"],
+[data-testid="volume-bar"] [role="progressbar"] > div:last-child > div {
+  background-color: var(--miami-accent);
+  background-image: var(--miami-grad-bar);
+}
+
+[data-testid="volume-bar"]:hover [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progressBarFg"]:hover,
+[data-testid="volume-bar"]:hover [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"]:hover [role="slider"] {
+  background-color: var(--miami-accent);
+  background-image: linear-gradient(90deg, #ffb8c6 0%, #ff8da1 100%);
+}
+
+[data-testid="volume-bar"] [role="slider"][aria-valuenow],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(255 141 161 / 26%);
+}
+
+[data-testid="volume-bar-toggle-mute-button"] {
+  color: var(--miami-text-2);
+}
+
+[data-testid="volume-bar-toggle-mute-button"]:hover {
+  color: var(--miami-text);
+}
+
+/* ---------------------------------------------------------------- panels */
+
+[data-testid="playlist-toolbar"],
+[data-testid="action-bar-row-actions"],
+[data-testid="action-bar-row-trailing"] {
+  background-color: transparent;
+  border-color: var(--miami-border);
+}
+
+[data-testid="lyrics-container"] {
+  background-color: var(--miami-bg);
+  color: var(--miami-text);
+}
+
+[data-testid="lyrics-line-always-visible"] {
+  color: var(--miami-text);
+}
+
+[data-testid="dialog-root"],
+[role="dialog"] {
+  background-color: var(--miami-glass-bg);
+  background-image: linear-gradient(160deg, #731843e0 0%, #5c1234d9 60%, #4c0f2be6 100%);
+  border: 1px solid var(--miami-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px 0 #240412cc, inset 0 1px 0 0 #ff8da14d;
+  backdrop-filter: blur(var(--miami-blur-glass)) saturate(170%);
+}
+
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--miami-glass-bg);
+  background-image: linear-gradient(180deg, #731843e0 0%, #5c1234d9 100%);
+  border: 1px solid var(--miami-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px 0 #240412cc, inset 0 1px 0 0 #ff8da13d;
+  backdrop-filter: blur(var(--miami-blur-glass)) saturate(170%);
+}
+
+[role="menuitem"],
+[role="option"] {
+  transition: background-image 140ms ease-out, color 120ms ease-out;
+}
+
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: var(--miami-elevated);
+  background-image: linear-gradient(90deg, #ff8da13d 0%, #73184300 100%);
+  color: var(--miami-text);
+}
+
+[role="tooltip"] {
+  background-color: #8d1e50e6;
+  background-image: linear-gradient(180deg, #8d1e50 0%, #731843 100%);
+  color: var(--miami-text);
+  border: 1px solid var(--miami-border);
+  box-shadow: 0 6px 18px 0 #240412aa, var(--miami-glow-soft);
+  backdrop-filter: blur(var(--miami-blur-soft)) saturate(160%);
+}
+
+/* -------------------------------------------------------------- scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--miami-accent) #4c0f2b;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #4c0f2b;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--miami-accent);
+  background-image: linear-gradient(180deg, #ffb8c6 0%, #ff8da1 60%, #ff5c82 100%);
+  border: 2px solid #4c0f2b;
+  border-radius: 6px;
+  transition: box-shadow 160ms ease-out;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--miami-accent-bright);
+  background-image: linear-gradient(180deg, #ffd2dc 0%, #ff8da1 100%);
+  box-shadow: inset 0 0 6px 0 #ff8da177;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--miami-accent-bright);
+  background-image: linear-gradient(180deg, #ffd2dc 0%, #ff8da1 100%);
+  box-shadow: inset 0 0 8px 0 #ff8da199;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: #4c0f2b;
+}
+
+/* -------------------------------------------------------------- selection */
+
+::selection {
+  background-color: rgb(255 141 161 / 55%);
+  color: #380a20;
+}
+
+::-moz-selection {
+  background-color: rgb(255 141 161 / 55%);
+  color: #380a20;
+}
+
+/* ------------------------------------------------------------------ focus */
+
+:focus-visible {
+  outline: 2px solid var(--miami-accent-bright);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--miami-text);
+  transition: color 140ms ease-out, text-shadow 140ms ease-out;
+}
+
+a:hover {
+  color: var(--miami-accent);
+  text-shadow: 0 0 16px rgb(255 141 161 / 70%);
+}
+
+/* ------------------------------------------------------------- motion off */
+
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  [data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+    animation: none;
+  }
+
+  [data-testid="play-button"],
+  [data-testid="play-button"]:hover,
+  [data-testid="play-button"]:active,
+  [data-testid="card-image-fallback"]:hover,
+  [data-testid="track-artist-link-card"]:hover,
+  [data-testid="track-artist-link-card-container"]:hover,
+  [data-testid="top-result-card"]:hover,
+  [data-testid="chart-category-card"]:hover,
+  [data-testid="concert-card"]:hover,
+  [data-testid="on-tour-card"]:hover,
+  [data-testid="venue-card"]:hover {
+    transform: none;
+    transition: none;
+  }
+}

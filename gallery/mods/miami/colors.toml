@@ -1,0 +1,149 @@
+# Colours of the Miami theme. Neon pass.
+#
+# Main colour: #FF8DA1 - rgb(255 141 161), hsl(349, 100%, 78%).
+#
+# The surfaces are magenta, not near-black. That is the whole difference from
+# the first pass: background 13% lightness, cards 24%, elevated 27%. The pink
+# is used at full strength everywhere it can be.
+#
+#   background        #380a20
+#   surface / cards   #5c1234
+#   elevated surface  #731843
+#   accent            #ff8da1  (main)
+#   accent bright     #ffb8c6
+#   hot / press       #ff5c82
+#   text primary      #fff2f6
+#   text secondary    #ffcfdc
+#   subdued           #d78fa6
+#   border            #a63a62
+#
+# Derived shades, kept in family:
+#   deepest           #240412  #2c0618  #3a0820
+#   recessed          #4c0f2b
+#
+# Each [section] is one of Spotify's colour sets, each key one of its tokens.
+# spacetify writes these into /spacetify/inject.css as `--token: value
+# !important` on the matching `.encore-*-set` class. Anything left out keeps
+# Spotify's own colour — on 1.3.13 that means green, so every semantic set is
+# filled in below, all of them #FF8DA1.
+#
+# Ink note: `text-base` inside [bright-accent] is #380a20. White on #FF8DA1 is
+# about 2.2:1 and disappears; the magenta is above 7:1.
+
+[base]
+background-base = "#380a20"
+background-highlight = "#5c1234"
+background-press = "#2c0618"
+background-elevated-base = "#5c1234"
+background-elevated-highlight = "#731843"
+background-elevated-press = "#4c0f2b"
+background-tinted-base = "#ff8da1"
+background-tinted-highlight = "#ffb8c6"
+background-tinted-press = "#ff5c82"
+text-base = "#fff2f6"
+text-subdued = "#ffcfdc"
+text-bright-accent = "#ff8da1"
+text-negative = "#ff8da1"
+text-warning = "#ff8da1"
+text-positive = "#ff8da1"
+text-announcement = "#ff8da1"
+essential-base = "#fff2f6"
+essential-subdued = "#d78fa6"
+essential-bright-accent = "#ff8da1"
+essential-negative = "#ff8da1"
+essential-warning = "#ff8da1"
+essential-positive = "#ff8da1"
+essential-announcement = "#ff8da1"
+decorative-base = "#a63a62"
+decorative-subdued = "#a63a62"
+
+[app-frame]
+background-base = "#2c0618"
+background-highlight = "#460a26"
+background-press = "#240412"
+background-elevated-base = "#460a26"
+background-elevated-highlight = "#5c1234"
+background-elevated-press = "#380a20"
+background-tinted-base = "#ff5c82"
+background-tinted-highlight = "#ff8da1"
+background-tinted-press = "#e0446d"
+text-base = "#fff2f6"
+text-subdued = "#ffcfdc"
+text-bright-accent = "#ff8da1"
+text-negative = "#ff8da1"
+text-warning = "#ff8da1"
+text-positive = "#ff8da1"
+text-announcement = "#ff8da1"
+essential-base = "#fff2f6"
+essential-subdued = "#d78fa6"
+essential-bright-accent = "#ff8da1"
+essential-negative = "#ff8da1"
+essential-warning = "#ff8da1"
+essential-positive = "#ff8da1"
+essential-announcement = "#ff8da1"
+decorative-base = "#a63a62"
+decorative-subdued = "#a63a62"
+
+[bright-accent]
+background-base = "#ff8da1"
+background-highlight = "#ffb8c6"
+background-press = "#ff5c82"
+background-elevated-base = "#ffb8c6"
+background-elevated-highlight = "#ffd2dc"
+background-elevated-press = "#ff5c82"
+background-tinted-base = "#ff8da1"
+background-tinted-highlight = "#ffb8c6"
+background-tinted-press = "#ff5c82"
+text-base = "#380a20"
+text-subdued = "#380a20"
+text-bright-accent = "#380a20"
+text-negative = "#380a20"
+text-warning = "#380a20"
+text-positive = "#380a20"
+text-announcement = "#380a20"
+essential-base = "#380a20"
+essential-subdued = "#5c1234"
+essential-bright-accent = "#380a20"
+essential-negative = "#380a20"
+essential-warning = "#380a20"
+essential-positive = "#380a20"
+essential-announcement = "#380a20"
+decorative-base = "#ff5c82"
+decorative-subdued = "#ff5c82"
+
+[negative]
+background-base = "#ff8da1"
+background-highlight = "#ffb8c6"
+background-press = "#ff5c82"
+background-elevated-base = "#ffb8c6"
+background-elevated-highlight = "#ffd2dc"
+background-elevated-press = "#ff5c82"
+text-base = "#380a20"
+text-subdued = "#5c1234"
+essential-base = "#380a20"
+essential-bright-accent = "#380a20"
+decorative-base = "#ff5c82"
+
+[warning]
+background-base = "#ff8da1"
+background-highlight = "#ffb8c6"
+background-press = "#ff5c82"
+background-elevated-base = "#ffb8c6"
+background-elevated-highlight = "#ffd2dc"
+text-base = "#380a20"
+text-subdued = "#5c1234"
+essential-base = "#380a20"
+essential-bright-accent = "#380a20"
+decorative-base = "#ff5c82"
+
+[positive]
+background-base = "#ff8da1"
+background-highlight = "#ffb8c6"
+background-press = "#ff5c82"
+background-elevated-base = "#ffb8c6"
+background-elevated-highlight = "#ffd2dc"
+text-base = "#380a20"
+text-subdued = "#5c1234"
+essential-base = "#380a20"
+essential-bright-accent = "#380a20"
+decorative-base = "#ff5c82"
