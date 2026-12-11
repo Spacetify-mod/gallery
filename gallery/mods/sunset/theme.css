@@ -1,0 +1,918 @@
+﻿/* Sunset v4: an actual sunset sky.
+ *
+ * A sunset is not one hue going lighter. It is the whole horizon band, read
+ * from the zenith down:
+ *
+ *   violet dusk  ->  plum  ->  wine  ->  crimson  ->  ember  ->  orange  ->  gold
+ *
+ * So the page ramp moves both value AND hue: ~255 deg at the top of the
+ * window, through 320-350 in the middle, to 25-42 deg at the bottom edge.
+ * That hue travel is the whole theme. A single-hue ramp is amber; this one is
+ * a sky.
+ *
+ * Two layers:
+ *   1. --encore-*     Spotify's design-system tokens, pinned on the colour-set
+ *                     classes so nothing falls back to Spotify's green.
+ *   2. selectors      the surfaces themselves.
+ *
+ * Only stable hooks are used: element tags, `data-testid`, `role`, `#main`,
+ * `.Root` and the `.encore-*-set` classes. No generated class names.
+ *
+ * Checked against Spotify 1.3.13.2972. --spice-* is dead on this version.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  /* palette */
+  --sunset-bg: #221029;
+  --sunset-surface: #33152c;
+  --sunset-elevated: #43203a;
+  --sunset-accent: #e8541a;
+  --sunset-accent-bright: #ff8a1f;
+  --sunset-gold: #ffc247;
+  --sunset-text: #fff0e2;
+  --sunset-text-2: #ffb98f;
+  --sunset-subdued: #c08a6e;
+  --sunset-border: #5e2748;
+
+  /* gradients - the sky. Ten stops, hue climbing with value: night violet at
+     the zenith, plum and wine at altitude, crimson on the cloud line, ember
+     and orange in the body of the light, gold at the horizon. The horizon
+     sits at the bottom edge of the window, under the player bar. */
+  --sunset-grad-page:
+    radial-gradient(135% 95% at 50% 114%, #ffd27a80 0%, #ffa63c33 42%, #ffa63c00 72%),
+    linear-gradient(180deg,
+      #14061c 0%,
+      #1d0b24 10%,
+      #2c1130 22%,
+      #43163a 34%,
+      #5f1a3c 46%,
+      #83202f 58%,
+      #b0361f 70%,
+      #e0540c 84%,
+      #ff8a1f 94%,
+      #ffc247 100%);
+  --sunset-grad-main:
+    linear-gradient(180deg,
+      #2c113026 0%,
+      #e8541a12 34%,
+      #33152c59 62%,
+      #281020a6 84%,
+      #221029c4 100%);
+  --sunset-grad-sidebar:
+    linear-gradient(180deg,
+      #16071b 0%,
+      #221029 28%,
+      #34122f 50%,
+      #4a1733 72%,
+      #63202c 90%,
+      #7a2824 100%);
+  --sunset-grad-surface:
+    linear-gradient(160deg, #43203a 0%, #33152c 55%, #281020 100%);
+  --sunset-grad-elevated:
+    linear-gradient(160deg, #582a45 0%, #43203a 55%, #33152c 100%);
+  --sunset-grad-player:
+    linear-gradient(0deg,
+      #c2520d 0%,
+      #a33314 26%,
+      #6b1c30 58%,
+      #2c1027 100%);
+  --sunset-grad-bar:
+    linear-gradient(90deg, #ffc247 0%, #ff8a1f 48%, #e8541a 100%);
+  --sunset-grad-accent:
+    linear-gradient(135deg, #ff8a1f 0%, #e8541a 100%);
+  --sunset-grad-accent-hover:
+    linear-gradient(135deg, #ffc247 0%, #f2641a 100%);
+  --sunset-grad-thumb:
+    linear-gradient(180deg, #ffd27a 0%, #ff8a1f 100%);
+
+  /* blur / glow budget - one composited layer per surface */
+  --sunset-blur-glass: 24px;
+  --sunset-blur-soft: 10px;
+  --sunset-blur-aurora: 110px;
+  --sunset-glow-accent: 0 0 24px 0 rgb(255 138 31 / 50%);
+  --sunset-glow-soft: 0 0 16px 0 rgb(232 84 26 / 40%);
+  --sunset-glow-strong: 0 6px 34px 0 rgb(255 138 31 / 60%);
+  --sunset-glass-bg: #33152cc9;
+
+  /* design-system tokens that do not chain to a colour set */
+  --encore-container-bg: #33152c;
+  --encore-container-hover-bg: #43203a;
+  --encore-container-active-bg: #281020;
+  --encore-container-border-color: #5e2748;
+  --encore-list-row-bg: transparent;
+  --encore-list-row-hover-bg: #43203a;
+  --encore-list-row-active-bg: #281020;
+  --encore-list-row-border-bottom: 1px solid #5e2748;
+  --encore-button-tertiary-color: #fff0e2;
+  --encore-link-color: #ffc247;
+  --encore-chip-bordered-color: #5e2748;
+  --encore-focus-outline-color: #ff8a1f;
+  --encore-focus-box-shadow: 0 0 0 2px #ff8a1f66;
+  --encore-box-shadow-color: #5e2748;
+  --encore-field-box-shadow-color: #5e2748;
+  --encore-overlay-box-shadow: 0 4px 12px 0 #14061c99;
+  --encore-image-background-color: #33152c;
+  --encore-image-color: #c08a6e;
+  --encore-app-semantic-background-color: #221029;
+  --encore-logo-fill-color: #ff8a1f;
+  --encore-logo-artists-fill-color: #e8541a;
+  --encore-verified-badge-background: #e8541a;
+  --encore-status-indicator-essential-color: #ff8a1f;
+  --encore-border-radius-rounded: 8px;
+  --encore-corner-radius-base: 6px;
+}
+
+/* The base set: page background, cards, text. */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base: #221029 !important;
+  --background-elevated-base: #33152c !important;
+  --background-elevated-highlight: #43203a !important;
+  --background-elevated-press: #281020 !important;
+  --background-highlight: #33152c !important;
+  --background-press: #1b0a20 !important;
+  --background-tinted-base: #e8541a !important;
+  --background-tinted-highlight: #ff8a1f !important;
+  --background-tinted-press: #c0410f !important;
+  --decorative-base: #5e2748 !important;
+  --decorative-subdued: #5e2748 !important;
+  --essential-base: #fff0e2 !important;
+  --essential-subdued: #c08a6e !important;
+  --essential-bright-accent: #ff8a1f !important;
+  --essential-negative: #ff8a1f !important;
+  --essential-warning: #ff8a1f !important;
+  --essential-positive: #ff8a1f !important;
+  --essential-announcement: #ff8a1f !important;
+  --text-base: #fff0e2 !important;
+  --text-subdued: #ffb98f !important;
+  --text-bright-accent: #ff8a1f !important;
+  --text-negative: #ff8a1f !important;
+  --text-warning: #ff8a1f !important;
+  --text-positive: #ff8a1f !important;
+  --text-announcement: #ff8a1f !important;
+}
+
+/* The app frame / sidebar set. */
+.encore-dark-theme .encore-app-frame-set {
+  --background-base: #16071b !important;
+  --background-elevated-base: #281020 !important;
+  --background-elevated-highlight: #33152c !important;
+  --background-elevated-press: #1b0a20 !important;
+  --background-highlight: #281020 !important;
+  --background-press: #120516 !important;
+  --background-tinted-base: #c0410f !important;
+  --background-tinted-highlight: #e8541a !important;
+  --background-tinted-press: #a33314 !important;
+  --decorative-base: #5e2748 !important;
+  --decorative-subdued: #5e2748 !important;
+  --essential-base: #fff0e2 !important;
+  --essential-subdued: #c08a6e !important;
+  --essential-bright-accent: #ff8a1f !important;
+  --text-base: #fff0e2 !important;
+  --text-subdued: #ffb98f !important;
+  --text-bright-accent: #ff8a1f !important;
+}
+
+/* The bright accent set: play button, primary CTAs, toggles. Ink on ember. */
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: #e8541a !important;
+  --background-highlight: #ff8a1f !important;
+  --background-press: #c0410f !important;
+  --background-elevated-base: #ff8a1f !important;
+  --background-elevated-highlight: #ff8a1f !important;
+  --background-tinted-base: #e8541a !important;
+  --background-tinted-highlight: #ff8a1f !important;
+  --background-tinted-press: #c0410f !important;
+  --decorative-base: #c0410f !important;
+  --essential-base: #1c0714 !important;
+  --essential-subdued: #33152c !important;
+  --essential-bright-accent: #1c0714 !important;
+  --text-base: #1c0714 !important;
+  --text-subdued: #1c0714 !important;
+  --text-bright-accent: #1c0714 !important;
+}
+
+/* Semantic sets, all kept in the sunset band. */
+.encore-dark-theme .encore-negative-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-warning-set,
+.encore-dark-theme .encore-announcement-set {
+  --essential-bright-accent: #fff0e2 !important;
+  --text-base: #fff0e2 !important;
+  --text-subdued: #ffd4b8 !important;
+  --text-bright-accent: #fff0e2 !important;
+  --decorative-base: #c0410f !important;
+}
+
+/* ------------------------------------------------------------- app surface */
+
+html,
+body {
+  background-color: var(--sunset-bg);
+  background-image: var(--sunset-grad-page);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--sunset-text);
+}
+
+body {
+  accent-color: var(--sunset-accent-bright);
+}
+
+.Root {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--sunset-bg);
+  background-image: var(--sunset-grad-page);
+  background-attachment: fixed;
+}
+
+/* Aurora: four blurred blobs of sky behind everything - violet at the zenith,
+   wine on the cloud line, ember and gold near the horizon. Fixed, so the wash
+   stays while the list scrolls; `isolation` on .Root keeps the negative
+   z-index above .Root's background and below every row of content. */
+.Root::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(closest-side circle at 24% 10%, #43163ae6 0%, #43163a00 100%),
+    radial-gradient(closest-side circle at 78% 16%, #8e2a3ab3 0%, #8e2a3a00 100%),
+    radial-gradient(closest-side circle at 66% 90%, #ff8a1fcc 0%, #ff8a1f00 100%),
+    radial-gradient(closest-side circle at 12% 76%, #ffc24799 0%, #ffc24700 100%);
+  background-size: 62% 58%, 54% 52%, 70% 66%, 58% 60%;
+  background-position: 0 0, 100% 0, 60% 100%, 0 100%;
+  background-repeat: no-repeat;
+  filter: blur(var(--sunset-blur-aurora)) saturate(170%);
+  opacity: 0.72;
+  animation: sunset-drift 44s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes sunset-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+
+/* A dusk vignette at the top of the content area, so page titles sit on the
+   violet end of the sky while the gold rises from the bottom of the window. */
+#main::before,
+[role="main"]::before {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 320px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(70% 110% at 50% 0%, #14061cb3 0%, #14061c00 100%);
+  filter: blur(50px);
+}
+
+#main > *,
+[role="main"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+#main,
+[role="main"] {
+  background-color: transparent;
+  background-image: var(--sunset-grad-main);
+}
+
+/* Spotify paints a per-page gradient over the main view; flatten it so the
+   sky is what shows through. */
+[data-testid="home-page"],
+[data-testid="home-section-page"],
+[data-testid="home-subfeed-page"],
+[data-testid="playlist-page"],
+[data-testid="album-page"],
+[data-testid="artist-page"],
+[data-testid="track-page"],
+[data-testid="your-episodes-page"] {
+  background-color: transparent;
+  background-image: none;
+}
+
+[data-testid="entity-header"] {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #14061ccc 0%, #2c113099 55%, #43163a33 100%);
+  border-bottom: 1px solid var(--sunset-border);
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+[role="navigation"] {
+  background-color: #16071b80;
+  background-image: var(--sunset-grad-sidebar);
+  border-right: 1px solid var(--sunset-border);
+  backdrop-filter: blur(var(--sunset-blur-soft)) saturate(140%);
+}
+
+[data-testid="left-sidebar-footer"] {
+  background-color: #7a282499;
+  background-image: linear-gradient(0deg, #b0361fb3 0%, #7a282400 100%);
+  border-top: 1px solid #e8541a40;
+  backdrop-filter: blur(var(--sunset-blur-soft));
+}
+
+[data-testid="left-sidebar-legal-links"] {
+  color: #ffd4b8;
+}
+
+[role="navigation"] a,
+[role="navigation"] button {
+  color: var(--sunset-text-2);
+  transition: color 140ms ease-out, text-shadow 140ms ease-out;
+}
+
+[role="navigation"] a:hover,
+[role="navigation"] button:hover {
+  color: var(--sunset-text);
+  text-shadow: 0 0 12px rgb(255 138 31 / 65%);
+}
+
+/* The selected library row. `aria-current` is set by the app itself. */
+[role="navigation"] [aria-current="page"],
+[role="navigation"] [aria-selected="true"] {
+  background-color: var(--sunset-elevated);
+  background-image: linear-gradient(90deg, #ff8a1f4d 0%, #e8541a14 60%, #43203a00 100%);
+  color: var(--sunset-text);
+  box-shadow: inset 2px 0 0 0 var(--sunset-gold);
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+[data-testid="topbar"] {
+  background-color: #14061c99;
+  background-image: linear-gradient(180deg, #1d0b24e6 0%, #2c1130aa 100%);
+  border-bottom: 1px solid var(--sunset-border);
+  backdrop-filter: blur(var(--sunset-blur-glass)) saturate(160%);
+}
+
+[data-testid="topbar-content"],
+[data-testid="topbar-content-wrapper"] {
+  background-color: transparent;
+}
+
+[data-testid="top-bar-forward-button"] {
+  color: var(--sunset-text);
+  background-color: var(--sunset-surface);
+}
+
+[data-testid="top-bar-forward-button"]:hover {
+  background-color: var(--sunset-elevated);
+}
+
+/* ----------------------------------------------------------------- search */
+
+[data-testid="search-modal-input"],
+[role="search"] input,
+input[type="search"],
+input[type="text"] {
+  background-color: var(--sunset-surface);
+  background-image: linear-gradient(180deg, #4f2440 0%, #33152c 100%);
+  color: var(--sunset-text);
+  border: 1px solid var(--sunset-border);
+  border-radius: 8px;
+  caret-color: var(--sunset-accent-bright);
+}
+
+[data-testid="search-modal-input"]:hover,
+[role="search"] input:hover,
+input[type="search"]:hover,
+input[type="text"]:hover {
+  background-color: var(--sunset-elevated);
+  background-image: linear-gradient(180deg, #63304f 0%, #43203a 100%);
+  border-color: var(--sunset-accent);
+}
+
+[data-testid="search-modal-input"]:focus,
+[role="search"] input:focus,
+input[type="search"]:focus,
+input[type="text"]:focus {
+  background-color: var(--sunset-elevated);
+  background-image: linear-gradient(180deg, #63304f 0%, #43203a 100%);
+  border-color: var(--sunset-accent-bright);
+  outline: 2px solid rgb(255 138 31 / 45%);
+  outline-offset: 1px;
+}
+
+input::placeholder,
+[data-testid="search-modal-input"]::placeholder {
+  color: var(--sunset-subdued);
+}
+
+[data-testid="search-modal-results"],
+[data-testid="search-tracks-result"],
+[data-testid="assisted-curation-search-results"] {
+  background-color: var(--sunset-surface);
+}
+
+[data-testid="no-search-results-view"] {
+  color: var(--sunset-text-2);
+}
+
+/* ------------------------------------------------------------------ cards */
+
+[data-testid="card-image-fallback"],
+[data-testid="image-container"],
+[data-testid="cover-art-container"],
+[data-testid="track-artist-link-card"],
+[data-testid="track-artist-link-card-container"],
+[data-testid="top-result-card"],
+[data-testid="chart-category-card"],
+[data-testid="concert-card"],
+[data-testid="on-tour-card"],
+[data-testid="venue-card"],
+[data-testid="skeleton-card"],
+[data-testid="plan-card"],
+[data-testid="campaign-card"] {
+  background-color: var(--sunset-surface);
+  background-image: var(--sunset-grad-surface);
+  border: 1px solid var(--sunset-border);
+  border-radius: 8px;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 200ms ease-out,
+              border-color 160ms ease-out;
+}
+
+[data-testid="card-image-fallback"]:hover,
+[data-testid="track-artist-link-card"]:hover,
+[data-testid="track-artist-link-card-container"]:hover,
+[data-testid="top-result-card"]:hover,
+[data-testid="chart-category-card"]:hover,
+[data-testid="concert-card"]:hover,
+[data-testid="on-tour-card"]:hover,
+[data-testid="venue-card"]:hover {
+  background-color: var(--sunset-elevated);
+  background-image: var(--sunset-grad-elevated);
+  border-color: var(--sunset-accent);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 28px 0 #14061c99, var(--sunset-glow-soft);
+}
+
+[data-testid="skeleton-card"],
+[data-testid="skeleton-section"] {
+  background-color: var(--sunset-surface);
+  background-image: var(--sunset-grad-surface);
+}
+
+[role="row"]:hover,
+[data-testid="tracklist-row"]:hover,
+[data-testid="list-row-title"]:hover {
+  background-color: #e8541a22;
+  background-image: linear-gradient(90deg, #ff8a1f2e 0%, #e8541a0a 70%, #e8541a00 100%);
+}
+
+[data-testid="list-row-title"],
+[data-testid="tracklist-row"] {
+  color: var(--sunset-text);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+button,
+[role="button"] {
+  color: var(--sunset-text);
+}
+
+[data-testid="play-button"] {
+  background-color: var(--sunset-accent);
+  background-image: var(--sunset-grad-accent);
+  color: #1c0714;
+  box-shadow: 0 2px 12px 0 rgb(232 84 26 / 55%);
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 180ms ease-out,
+              filter 180ms ease-out;
+}
+
+[data-testid="play-button"]:hover {
+  background-color: var(--sunset-accent-bright);
+  background-image: var(--sunset-grad-accent-hover);
+  box-shadow: var(--sunset-glow-strong);
+  transform: translate3d(0, -1px, 0) scale(1.035);
+  filter: brightness(1.08);
+}
+
+[data-testid="play-button"]:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+  box-shadow: 0 0 12px 0 rgb(255 138 31 / 45%);
+  transition-duration: 70ms;
+}
+
+[data-testid="control-button-playpause"]:not([disabled]) {
+  color: var(--sunset-text);
+}
+
+[data-testid="play-button"] svg,
+[data-testid="control-button-playpause"] svg {
+  fill: currentColor;
+}
+
+[data-testid="control-button-shuffle"],
+[data-testid="control-button-skip-back"],
+[data-testid="control-button-skip-forward"],
+[data-testid="control-button-repeat"],
+[data-testid="control-button-seek-forward-15"],
+[data-testid="control-button-seek-back-15"],
+[data-testid="control-button-playback-speed"],
+[data-testid="control-button-sleep-timer"],
+[data-testid="context-menu-button"] {
+  color: var(--sunset-text-2);
+}
+
+[data-testid="control-button-shuffle"]:hover,
+[data-testid="control-button-skip-back"]:hover,
+[data-testid="control-button-skip-forward"]:hover,
+[data-testid="control-button-repeat"]:hover,
+[data-testid="control-button-seek-forward-15"]:hover,
+[data-testid="control-button-seek-back-15"]:hover,
+[data-testid="context-menu-button"]:hover {
+  color: var(--sunset-text);
+}
+
+[data-testid^="control-button-"][aria-checked="true"],
+[data-testid^="control-button-"][aria-pressed="true"] {
+  color: var(--sunset-gold);
+}
+
+[data-testid="add-button"],
+[data-testid="save-button"] {
+  color: var(--sunset-text-2);
+  border-color: var(--sunset-border);
+}
+
+[data-testid="add-button"]:hover,
+[data-testid="save-button"]:hover {
+  color: var(--sunset-text);
+  border-color: var(--sunset-accent);
+}
+
+[data-testid="close-button"] {
+  color: var(--sunset-text-2);
+}
+
+[data-testid="close-button"]:hover {
+  color: var(--sunset-text);
+  background-color: var(--sunset-elevated);
+}
+
+/* ------------------------------------------------------- now-playing bar */
+
+[data-testid="now-playing-bar"] {
+  background-color: #33152caa;
+  background-image: var(--sunset-grad-player);
+  border-top: 1px solid #ffc24759;
+  backdrop-filter: blur(var(--sunset-blur-glass)) saturate(165%);
+  box-shadow: 0 -10px 36px 0 #14061ccc, inset 0 1px 0 0 #ffc24766;
+}
+
+[data-testid="now-playing-widget-v2"],
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="desktop-next-now-playing-bar"] {
+  background-color: transparent;
+  color: var(--sunset-text);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a,
+[data-testid="context-item-info-first-row"] a {
+  color: var(--sunset-text-2);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a:hover,
+[data-testid="context-item-info-first-row"] a:hover {
+  color: var(--sunset-gold);
+  text-decoration: underline;
+}
+
+[data-testid="context-item-info-second-row"] {
+  color: #ffb98f;
+}
+
+[data-testid="cover-art-button"]:hover {
+  box-shadow: 0 0 0 1px var(--sunset-accent), var(--sunset-glow-accent);
+  transition: box-shadow 200ms ease-out;
+}
+
+[data-testid="image-container"],
+[data-testid="cover-art-container"] {
+  box-shadow: inset 0 0 0 1px #ff8a1f26;
+}
+
+/* ------------------------------------------------------ progress / volume */
+
+[data-testid="progress-bar-background"] {
+  background-color: #5e2748;
+  background-image: none;
+}
+
+[data-testid="progressBarFg"],
+[data-testid="progress-bar-handle"] {
+  background-color: var(--sunset-accent-bright);
+  background-image: var(--sunset-grad-bar);
+  transition: background-image 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+[data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(255 138 31 / 30%);
+  transition: box-shadow 160ms ease-out;
+}
+
+[data-testid="playback-progressbar"]:hover [data-testid="progressBarFg"] {
+  background-color: var(--sunset-accent-bright);
+  background-image: var(--sunset-grad-bar);
+  box-shadow: 0 0 14px 0 rgb(255 138 31 / 65%);
+}
+
+/* ---- volume bar: explicit, idle and hover, no fallback to green ---- */
+
+[data-testid="volume-bar"] {
+  --essential-bright-accent: #ff8a1f !important;
+  --essential-base: #fff0e2 !important;
+  --essential-subdued: #c08a6e !important;
+  --text-subdued: #ffb98f !important;
+  --encore-status-indicator-essential-color: #ff8a1f !important;
+  accent-color: #ff8a1f;
+  color: #ffb98f;
+}
+
+[data-testid="volume-bar"] input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  background-image: none;
+  accent-color: #ff8a1f;
+  color: #ff8a1f;
+  height: 12px;
+  cursor: pointer;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-runnable-track {
+  background-color: #5e2748;
+  background-image: linear-gradient(90deg, #ffc247 0%, #ff8a1f 48%, #e8541a 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #ff8a1f;
+  background-image: var(--sunset-grad-thumb);
+  border: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  box-shadow: 0 0 0 0 rgb(255 138 31 / 0%);
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background-color: #ff8a1f;
+  background-image: var(--sunset-grad-accent-hover);
+  box-shadow: 0 0 0 3px rgb(255 138 31 / 30%), 0 0 12px 2px rgb(255 138 31 / 55%);
+  animation: sunset-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes sunset-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgb(255 138 31 / 30%), 0 0 10px 1px rgb(255 138 31 / 45%);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(255 138 31 / 20%), 0 0 18px 3px rgb(255 138 31 / 65%);
+  }
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-runnable-track {
+  background-color: #7a3060;
+  background-image: linear-gradient(90deg, #ffd27a 0%, #ff8a1f 100%);
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-track {
+  background-color: #5e2748;
+  background-image: linear-gradient(90deg, #ffc247 0%, #ff8a1f 48%, #e8541a 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-progress {
+  background-color: #ff8a1f;
+  background-image: var(--sunset-grad-bar);
+  height: 4px;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-thumb {
+  background-color: #ff8a1f;
+  background-image: var(--sunset-grad-thumb);
+  border: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+[data-testid="volume-bar"] input[type="range"]:hover::-moz-range-progress,
+[data-testid="volume-bar"] input[type="range"]:focus::-moz-range-progress {
+  background-color: #ff8a1f;
+  background-image: linear-gradient(90deg, #ffd27a 0%, #ff8a1f 100%);
+}
+
+[data-testid="volume-bar"] [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"] [role="slider"],
+[data-testid="volume-bar"] [role="progressbar"] > div:last-child > div {
+  background-color: var(--sunset-accent-bright);
+  background-image: var(--sunset-grad-bar);
+}
+
+[data-testid="volume-bar"]:hover [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progressBarFg"]:hover,
+[data-testid="volume-bar"]:hover [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"]:hover [role="slider"] {
+  background-color: var(--sunset-accent-bright);
+  background-image: linear-gradient(90deg, #ffd27a 0%, #ff8a1f 100%);
+}
+
+[data-testid="volume-bar"] [role="slider"][aria-valuenow],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(255 138 31 / 22%);
+}
+
+[data-testid="volume-bar-toggle-mute-button"] {
+  color: var(--sunset-text-2);
+}
+
+[data-testid="volume-bar-toggle-mute-button"]:hover {
+  color: var(--sunset-text);
+}
+
+/* ---------------------------------------------------------------- panels */
+
+[data-testid="playlist-toolbar"],
+[data-testid="action-bar-row-actions"],
+[data-testid="action-bar-row-trailing"] {
+  background-color: transparent;
+  border-color: var(--sunset-border);
+}
+
+[data-testid="lyrics-container"] {
+  background-color: var(--sunset-bg);
+  color: var(--sunset-text);
+}
+
+[data-testid="lyrics-line-always-visible"] {
+  color: var(--sunset-text);
+}
+
+[data-testid="dialog-root"],
+[role="dialog"] {
+  background-color: var(--sunset-glass-bg);
+  background-image: linear-gradient(160deg, #43203ae0 0%, #33152cd9 60%, #281020e6 100%);
+  border: 1px solid var(--sunset-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px 0 #14061ccc, inset 0 1px 0 0 #ff8a1f40;
+  backdrop-filter: blur(var(--sunset-blur-glass)) saturate(170%);
+}
+
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--sunset-glass-bg);
+  background-image: linear-gradient(180deg, #43203ae0 0%, #33152cd9 100%);
+  border: 1px solid var(--sunset-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px 0 #14061ccc, inset 0 1px 0 0 #ff8a1f33;
+  backdrop-filter: blur(var(--sunset-blur-glass)) saturate(170%);
+}
+
+[role="menuitem"],
+[role="option"] {
+  transition: background-image 140ms ease-out, color 120ms ease-out;
+}
+
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: var(--sunset-elevated);
+  background-image: linear-gradient(90deg, #ff8a1f2e 0%, #43203a00 100%);
+  color: var(--sunset-text);
+}
+
+[role="tooltip"] {
+  background-color: #582a45e6;
+  background-image: linear-gradient(180deg, #582a45 0%, #43203a 100%);
+  color: var(--sunset-text);
+  border: 1px solid var(--sunset-border);
+  box-shadow: 0 6px 18px 0 #14061caa, var(--sunset-glow-soft);
+  backdrop-filter: blur(var(--sunset-blur-soft)) saturate(160%);
+}
+
+/* -------------------------------------------------------------- scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sunset-accent-bright) #281020;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #281020;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--sunset-accent);
+  background-image: linear-gradient(180deg, #ffc247 0%, #ff8a1f 60%, #e8541a 100%);
+  border: 2px solid #281020;
+  border-radius: 6px;
+  transition: box-shadow 160ms ease-out;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--sunset-accent-bright);
+  background-image: linear-gradient(180deg, #ffd27a 0%, #ff8a1f 100%);
+  box-shadow: inset 0 0 6px 0 #ffc24766;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--sunset-accent-bright);
+  background-image: linear-gradient(180deg, #ffd27a 0%, #ff8a1f 100%);
+  box-shadow: inset 0 0 8px 0 #ffc24788;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: #281020;
+}
+
+/* -------------------------------------------------------------- selection */
+
+::selection {
+  background-color: rgb(255 138 31 / 45%);
+  color: #1c0714;
+}
+
+::-moz-selection {
+  background-color: rgb(255 138 31 / 45%);
+  color: #1c0714;
+}
+
+/* ------------------------------------------------------------------ focus */
+
+:focus-visible {
+  outline: 2px solid var(--sunset-accent-bright);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--sunset-text);
+  transition: color 140ms ease-out, text-shadow 140ms ease-out;
+}
+
+a:hover {
+  color: var(--sunset-gold);
+  text-shadow: 0 0 14px rgb(255 138 31 / 60%);
+}
+
+/* ------------------------------------------------------------- motion off */
+
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  [data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+    animation: none;
+  }
+
+  [data-testid="play-button"],
+  [data-testid="play-button"]:hover,
+  [data-testid="play-button"]:active,
+  [data-testid="card-image-fallback"]:hover,
+  [data-testid="track-artist-link-card"]:hover,
+  [data-testid="track-artist-link-card-container"]:hover,
+  [data-testid="top-result-card"]:hover,
+  [data-testid="chart-category-card"]:hover,
+  [data-testid="concert-card"]:hover,
+  [data-testid="on-tour-card"]:hover,
+  [data-testid="venue-card"]:hover {
+    transform: none;
+    transition: none;
+  }
+}

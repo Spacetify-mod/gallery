@@ -1,0 +1,28 @@
+# Sunset: violet dusk at the top of the window, gold at the horizon.
+#
+# The manifest shape spacetify 0.6.1 loads: flat top-level keys.
+# Six fields, all mandatory, nothing else tolerated.
+# The colour map lives in colors.toml, the surface rules in theme.css.
+#
+# Sky ramp, zenith to horizon
+#   #14061c  #1d0b24  #2c1130  #43163a  #5f1a3c
+#   #83202f  #b0361f  #e0540c  #ff8a1f  #ffc247
+#
+# Palette
+#   background        #221029   violet dusk
+#   surface / cards   #33152c   plum
+#   elevated surface  #43203a   plum, lifted
+#   accent            #e8541a   ember
+#   accent bright     #ff8a1f   orange
+#   horizon           #ffc247   gold
+#   text primary      #fff0e2
+#   text secondary    #ffb98f
+#   subdued           #c08a6e
+#   border            #5e2748
+
+id = "sunset"
+name = "Sunset"
+version = "1.0.0"
+author = "Xem"
+description = "Sunset sky theme: violet dusk at the top of the window, gold at the horizon"
+spacetify = ">=0.2.0"
