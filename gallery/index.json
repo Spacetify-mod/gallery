@@ -9960,6 +9960,59 @@
         ]
       },
       "updated": "2026-12-11"
+    },
+    {
+      "id": "pink",
+      "kind": "theme",
+      "name": "Pink",
+      "author": "Xem",
+      "version": "1.0.0",
+      "description": "A pastel pink light theme, with bubblegum accents and plum text.",
+      "description_fr": "Un thème clair rose pastel, avec des touches rose bonbon et un texte prune.",
+      "path": "gallery/mods/pink",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "ba4facd1d45cc48604cbc53b7a4df4fe3e7a1259eea1debfb2c79b539709b159"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "b38fc4ce0d97f57dd519d47a110e82101eae4d8b198d89612b4541fd7629c2ca"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "d38b5e1b30215cdff1bb5216b7650550bb6491f40a1dd83a0500eaea027d0e7d"
+        }
+      ],
+      "preview": {
+        "frame": "#fff7fb",
+        "background": "#fff0f7",
+        "highlight": "#ffe9f4",
+        "text": "#3d1229",
+        "accent": "#ff5c9e"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "0197c397a64bf8a86cf3d2dd529ce5bf1937845f43d334e92d2acef957b9ffbc"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "c43fecd2b8e63930b74535a9e111343a160b76b9226e3594a9e7b9f64bcc9379"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "facbf679a64d5f175a6053c7d074dedb8dd01b7a4ba8307e6b786ce1654c84f0"
+        },
+        "tags": [
+          "light",
+          "pink",
+          "pastel"
+        ]
+      },
+      "updated": "2026-12-11"
     }
   ]
 }
