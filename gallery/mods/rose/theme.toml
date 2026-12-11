@@ -1,0 +1,24 @@
+# Rose: deep rose-black surfaces, magenta accents, blush highlight.
+#
+# The manifest shape spacetify 0.6.1 loads: flat top-level keys.
+# Six fields, all mandatory, nothing else tolerated.
+# The colour map lives in colors.toml, the surface rules in theme.css.
+#
+# Palette
+#   background        #1c0510
+#   surface / cards   #2b0819
+#   elevated surface  #3c0b23
+#   accent            #e01e6b
+#   accent bright     #ff3d8f
+#   blush             #ff8ab8
+#   text primary      #fff0f6
+#   text secondary    #ffa8cc
+#   subdued           #b05a80
+#   border            #5e1236
+
+id = "rose"
+name = "Rose"
+version = "1.0.0"
+author = "Xem"
+description = "Deep rose surfaces with magenta accents and a blush highlight"
+spacetify = ">=0.2.0"
