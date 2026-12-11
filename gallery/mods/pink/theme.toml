@@ -1,0 +1,24 @@
+# Pink: pastel light theme, bubblegum accents, plum ink.
+#
+# The manifest shape spacetify 0.6.1 loads: flat top-level keys.
+# Six fields, all mandatory, nothing else tolerated.
+# The colour map lives in colors.toml, the surface rules in theme.css.
+#
+# Palette
+#   background        #fff0f7
+#   surface / cards   #fff7fb
+#   elevated surface  #ffe3f1
+#   accent            #ff5c9e
+#   accent bright     #ff7ab8
+#   blush             #ffc0dc
+#   text primary      #3d1229
+#   text secondary    #7d3f60
+#   subdued           #b98aa8
+#   border            #f7c4dd
+
+id = "pink"
+name = "Pink"
+version = "1.0.0"
+author = "Xem"
+description = "Pastel pink light theme: bubblegum accents, cotton candy wash, plum ink"
+spacetify = ">=0.2.0"

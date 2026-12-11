@@ -1,0 +1,144 @@
+# Colours of the Pink theme. Pastel light, bubblegum accents.
+#
+# Palette
+#   background        #fff0f7
+#   surface / cards   #fff7fb
+#   elevated surface  #ffe3f1
+#   accent            #ff5c9e
+#   accent bright     #ff7ab8
+#   blush             #ffc0dc
+#   text primary      #3d1229
+#   text secondary    #7d3f60
+#   subdued           #b98aa8
+#   border            #f7c4dd
+#
+# Derived shades, kept in family:
+#   lightest          #ffffff  #fff7fb  #ffe9f4
+#   accent press      #e84b8c
+#
+# Each [section] is one of Spotify's colour sets, each key one of its tokens.
+# spacetify writes these into /spacetify/inject.css as `--token: value
+# !important` on the matching `.encore-*-set` class. Anything left out keeps
+# Spotify's own colour — on 1.3.13 that means green, so every semantic set is
+# filled in below, all of them pink.
+#
+# Ink note: this is a light theme. `text-base` is deep plum, not white. White on
+# #ff5c9e sits near 3:1 and fails; #3d1229 on #fff0f7 sits above 12:1.
+
+[base]
+background-base = "#fff0f7"
+background-highlight = "#ffe9f4"
+background-press = "#ffdcee"
+background-elevated-base = "#fff7fb"
+background-elevated-highlight = "#ffe9f4"
+background-elevated-press = "#ffdcee"
+background-tinted-base = "#ffc0dc"
+background-tinted-highlight = "#ffd6ea"
+background-tinted-press = "#ffa9cf"
+text-base = "#3d1229"
+text-subdued = "#7d3f60"
+text-bright-accent = "#d81b6b"
+text-negative = "#d81b6b"
+text-warning = "#d81b6b"
+text-positive = "#d81b6b"
+text-announcement = "#d81b6b"
+essential-base = "#3d1229"
+essential-subdued = "#b98aa8"
+essential-bright-accent = "#e0236f"
+essential-negative = "#e0236f"
+essential-warning = "#e0236f"
+essential-positive = "#e0236f"
+essential-announcement = "#e0236f"
+decorative-base = "#f7c4dd"
+decorative-subdued = "#fbd6e7"
+
+[app-frame]
+background-base = "#fff7fb"
+background-highlight = "#ffe9f4"
+background-press = "#ffdcee"
+background-elevated-base = "#fff0f7"
+background-elevated-highlight = "#ffe9f4"
+background-elevated-press = "#ffdcee"
+background-tinted-base = "#ffc0dc"
+background-tinted-highlight = "#ffd6ea"
+background-tinted-press = "#ffa9cf"
+text-base = "#3d1229"
+text-subdued = "#7d3f60"
+text-bright-accent = "#d81b6b"
+text-negative = "#d81b6b"
+text-warning = "#d81b6b"
+text-positive = "#d81b6b"
+text-announcement = "#d81b6b"
+essential-base = "#3d1229"
+essential-subdued = "#b98aa8"
+essential-bright-accent = "#e0236f"
+essential-negative = "#e0236f"
+essential-warning = "#e0236f"
+essential-positive = "#e0236f"
+essential-announcement = "#e0236f"
+decorative-base = "#f7c4dd"
+decorative-subdued = "#fbd6e7"
+
+[bright-accent]
+background-base = "#ff5c9e"
+background-highlight = "#ff7ab8"
+background-press = "#e84b8c"
+background-elevated-base = "#ff7ab8"
+background-elevated-highlight = "#ff8fc2"
+background-elevated-press = "#e84b8c"
+background-tinted-base = "#ff5c9e"
+background-tinted-highlight = "#ff7ab8"
+background-tinted-press = "#e84b8c"
+text-base = "#2a0a1a"
+text-subdued = "#2a0a1a"
+text-bright-accent = "#2a0a1a"
+text-negative = "#2a0a1a"
+text-warning = "#2a0a1a"
+text-positive = "#2a0a1a"
+text-announcement = "#2a0a1a"
+essential-base = "#2a0a1a"
+essential-subdued = "#4d1730"
+essential-bright-accent = "#2a0a1a"
+essential-negative = "#2a0a1a"
+essential-warning = "#2a0a1a"
+essential-positive = "#2a0a1a"
+essential-announcement = "#2a0a1a"
+decorative-base = "#e84b8c"
+decorative-subdued = "#e84b8c"
+
+[negative]
+background-base = "#ff5c9e"
+background-highlight = "#ff7ab8"
+background-press = "#e84b8c"
+background-elevated-base = "#ff7ab8"
+background-elevated-highlight = "#ff8fc2"
+background-elevated-press = "#e84b8c"
+text-base = "#2a0a1a"
+text-subdued = "#4d1730"
+essential-base = "#2a0a1a"
+essential-bright-accent = "#2a0a1a"
+decorative-base = "#e84b8c"
+
+[warning]
+background-base = "#ffd6ea"
+background-highlight = "#ffe3f1"
+background-press = "#ffc0dc"
+background-elevated-base = "#ffe3f1"
+background-elevated-highlight = "#ffebf5"
+text-base = "#3d1229"
+text-subdued = "#7d3f60"
+essential-base = "#3d1229"
+essential-bright-accent = "#3d1229"
+decorative-base = "#f7c4dd"
+
+[positive]
+background-base = "#ff5c9e"
+background-highlight = "#ff7ab8"
+background-press = "#e84b8c"
+background-elevated-base = "#ff7ab8"
+background-elevated-highlight = "#ff8fc2"
+text-base = "#2a0a1a"
+text-subdued = "#4d1730"
+essential-base = "#2a0a1a"
+essential-bright-accent = "#2a0a1a"
+decorative-base = "#e84b8c"
