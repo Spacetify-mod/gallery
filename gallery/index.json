@@ -10013,6 +10013,59 @@
         ]
       },
       "updated": "2026-12-11"
+    },
+    {
+      "id": "miami",
+      "kind": "theme",
+      "name": "Miami",
+      "author": "Xem",
+      "version": "2.0.0",
+      "description": "Flashy neon pink on bright magenta surfaces: pink all the way.",
+      "description_fr": "Un rose néon flashy sur des surfaces magenta lumineuses : du rose partout.",
+      "path": "gallery/mods/miami",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "9c9177bb14dbca8136cb771cbddce02c2b276d04a5dcece0ac794509fc40abcd"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "eb7b87f2011e4b00c638134c7b203d202240febe8715e71195916a19dc3fec0f"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "3fe8add2c856f6c3e8e7344707b826e98da3ca97eb6d895860a3425e8b501c2b"
+        }
+      ],
+      "preview": {
+        "frame": "#2c0618",
+        "background": "#380a20",
+        "highlight": "#5c1234",
+        "text": "#fff2f6",
+        "accent": "#ff8da1"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "00019ddf7c810486ea2448e3fdd0b058d54b967554cf2a5ace9ca483277074e2"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "41b436576482531b54eb616c5f0f784321446d9dcb4a3d1221dbd0848519ae9d"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "1f200aeb59965d14c83dbbe9e859fd1db62bee2789b071eaa4559469934e66f4"
+        },
+        "tags": [
+          "dark",
+          "pink",
+          "neon"
+        ]
+      },
+      "updated": "2026-12-11"
     }
   ]
 }
