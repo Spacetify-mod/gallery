@@ -9907,6 +9907,59 @@
         ]
       },
       "updated": "2026-12-11"
+    },
+    {
+      "id": "glace",
+      "kind": "theme",
+      "name": "Glace",
+      "author": "Xem",
+      "version": "1.0.0",
+      "description": "A light theme in pastel cyan, with deep teal text.",
+      "path": "gallery/mods/glace",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "470c03c76d0b7b0beb833f68b5056f7ece8b3ac96787891c1517ceb3365370cb"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "72a39ee619be78abab7342ebe3915cc5c3a4e512a2e89de32dbfacb735eca83c"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "2a2a417270dd058ce24936959ce4b0945ef6a7850be5ef945a3f1c856390034c"
+        }
+      ],
+      "preview": {
+        "frame": "#c9f2f8",
+        "background": "#b3ebf2",
+        "highlight": "#cdf3f8",
+        "text": "#0a3b45",
+        "accent": "#b3ebf2"
+      },
+      "description_fr": "Un thème clair cyan pastel, avec un texte bleu canard foncé.",
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "1452bb8cb3dfd42c26ac5d8152b82f4abc21f870e857f79ece74fcd69843ece1"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "b7a55d17bd4ecd81b95554bcbe9986974a1a8ea98619f10138c1f14b20b108ef"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "50968d129752399c59940eb5eca5d18581a76e6eff500ed94e0486794138c7ea"
+        },
+        "tags": [
+          "light",
+          "blue",
+          "pastel"
+        ]
+      },
+      "updated": "2026-12-11"
     }
   ]
 }

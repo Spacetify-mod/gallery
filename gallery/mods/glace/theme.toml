@@ -1,0 +1,28 @@
+# Glace: pastel cyan, main colour #B3EBF2, deep teal ink.
+#
+# The manifest shape spacetify 0.6.1 loads: flat top-level keys.
+# Six fields, all mandatory, nothing else tolerated.
+# The colour map lives in colors.toml, the surface rules in theme.css.
+#
+# Main colour
+#   #B3EBF2  rgb(179 235 242)  hsl(187, 71%, 83%)
+#
+# Palette
+#   background        #b3ebf2
+#   surface / cards   #cdf3f8
+#   elevated surface  #e3fafd
+#   accent            #b3ebf2
+#   accent bright     #dff7fb
+#   accent deep       #6fd3e4
+#   text primary      #0a3b45
+#   text secondary    #2a6d7a
+#   subdued           #5e97a3
+#   border            #8fdeea
+#   link / progress   #0e6f84  #14879e
+
+id = "glace"
+name = "Glace"
+version = "1.0.0"
+author = "Xem"
+description = "Pastel cyan everywhere: #B3EBF2 surfaces, deep teal ink"
+spacetify = ">=0.2.0"
