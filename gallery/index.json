@@ -10186,6 +10186,26 @@
         ]
       },
       "updated": "2026-12-11"
+    },
+    {
+      "id": "ad-blocker",
+      "kind": "extension",
+      "name": "Ad Blocker",
+      "author": "Community",
+      "version": "1.0.0",
+      "description": "Hides visual ads and Premium upsells, mutes audio/video ads automatically, and skips skippable ads in Spotify.",
+      "path": "gallery/mods/ad-blocker",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "cfc2460629fe5695b7a616ea898f72b42d69b7e8b8119bb7526373d367658feb"
+        },
+        {
+          "path": "main.js",
+          "sha256": "db536e03e6881894f3727484648f999d9c5f2731712c534287cf2c9db0b691b2"
+        }
+      ],
+      "updated": "2026-12-11"
     }
   ]
 }

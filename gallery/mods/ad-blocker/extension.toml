@@ -1,0 +1,52 @@
+# Ad Blocker: a spacetify extension.
+# See docs/extensions.md in spacetify's repository for every field.
+
+id = "ad-blocker"
+name = "Ad Blocker"
+version = "1.0.0"
+author = "Community"
+description = "Hides visual ads and Premium upsells, mutes audio/video ads automatically, and skips skippable ads in Spotify."
+spacetify = ">=0.6.0"
+
+# Every selector main.js relies on, checked by `spacetify doctor`.
+selectors = [
+  '[data-testid="home-ads-container"]',
+  '[data-testid="home-ad-card"]',
+  '[data-testid="embedded-ad"]',
+  '[data-testid="embedded-ad-carousel"]',
+  '[data-testid="canvas-ad-container"]',
+  '[data-testid="ads-video-player-npv"]',
+  '[data-testid="standalone-video-ad-player"]',
+  '[data-testid="video-player-ad-wrapper"]',
+  '[data-testid="ad-companion-card"]',
+  '[data-testid="survey-ad"]',
+  '[data-testid="ad-controls"]',
+  '[data-testid="skippable-ad-skip-button"]',
+  '[data-testid="upsell-download-app-button"]',
+  '[data-testid="context-item-info-ad-subtitle"]',
+]
+
+[settings.hide_visual_ads]
+type = "boolean"
+default = true
+label = "Hide visual ads and banners"
+
+[settings.hide_upsells]
+type = "boolean"
+default = true
+label = "Hide Premium upgrade buttons and upsells"
+
+[settings.mute_audio_ads]
+type = "boolean"
+default = true
+label = "Automatically mute audio and video ads"
+
+[settings.auto_skip_ads]
+type = "boolean"
+default = true
+label = "Automatically skip skippable ads"
+
+[settings.show_toast]
+type = "boolean"
+default = true
+label = "Show a notification when an ad is muted or skipped"
