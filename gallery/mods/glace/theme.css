@@ -1,0 +1,914 @@
+/* Glace: pastel cyan on pastel cyan, deep teal ink.
+ *
+ * Main colour #B3EBF2 - rgb(179 235 242), hsl(187, 71%, 83%).
+ *
+ * The brief was a pastel blue theme, so the main colour is not trim - it is the
+ * page, the cards, the sidebar, the player bar. #B3EBF2 is light enough that
+ * dark ink is the only readable option: #0a3b45 on it is 9.4:1, white on it is
+ * 1.3:1 and vanishes.
+ *
+ * The surfaces climb the other way from a dark theme: the page is the palest
+ * end of the ramp, the cards sit a shade above it, and the borders are a
+ * saturated cyan so objects still read as objects on a low-contrast palette.
+ *
+ * Two layers:
+ *   1. --encore-*     Spotify's design-system tokens, pinned on the colour-set
+ *                     classes so nothing falls back to Spotify's green.
+ *   2. selectors      the surfaces themselves.
+ *
+ * Only stable hooks are used: element tags, `data-testid`, `role`, `#main`,
+ * `.Root` and the `.encore-*-set` classes. No generated class names.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  /* palette */
+  --glace-bg: #b3ebf2;
+  --glace-surface: #cdf3f8;
+  --glace-elevated: #e3fafd;
+  --glace-accent: #b3ebf2;
+  --glace-accent-bright: #dff7fb;
+  --glace-accent-deep: #6fd3e4;
+  --glace-text: #0a3b45;
+  --glace-text-2: #2a6d7a;
+  --glace-subdued: #5e97a3;
+  --glace-border: #8fdeea;
+
+  /* gradients - the page runs from almost-white cyan at the top of the window
+     to the full #b3ebf2 at the bottom edge, so long lists end on the colour
+     rather than on a grey. Nothing here drops below 83% lightness. */
+  --glace-grad-page:
+    radial-gradient(130% 90% at 50% 112%, #b3ebf2cc 0%, #b3ebf200 70%),
+    radial-gradient(90% 60% at 82% 6%, #b3ebf266 0%, #b3ebf200 100%),
+    linear-gradient(180deg,
+      #eafbfd 0%,
+      #e4fafc 10%,
+      #dcf8fb 24%,
+      #d4f5f9 38%,
+      #cbf2f7 52%,
+      #c2eff5 66%,
+      #b9edf3 80%,
+      #b3ebf2 92%,
+      #a8e6ef 100%);
+  --glace-grad-main:
+    linear-gradient(180deg,
+      #ffffff42 0%,
+      #b3ebf214 35%,
+      #8fdeea1a 70%,
+      #6fd3e41f 100%);
+  --glace-grad-sidebar:
+    linear-gradient(180deg,
+      #eafbfd 0%,
+      #e1f9fc 26%,
+      #d7f6fa 48%,
+      #cdf3f8 70%,
+      #c4f0f6 88%,
+      #bceef4 100%);
+  --glace-grad-surface:
+    linear-gradient(160deg, #e3fafd 0%, #d3f6fa 55%, #c5f0f6 100%);
+  --glace-grad-elevated:
+    linear-gradient(160deg, #f2fdfe 0%, #e3fafd 55%, #d3f6fa 100%);
+  --glace-grad-player:
+    linear-gradient(0deg,
+      #b3ebf2 0%,
+      #c3eff5 26%,
+      #d7f6fa 62%,
+      #e9fbfd 100%);
+  --glace-grad-bar:
+    linear-gradient(90deg, #4fc6da 0%, #2fb0c7 45%, #14879e 100%);
+  --glace-grad-accent:
+    linear-gradient(135deg, #dff7fb 0%, #b3ebf2 55%, #8ce2ee 100%);
+  --glace-grad-accent-hover:
+    linear-gradient(135deg, #f0fdfe 0%, #c8f2f8 100%);
+  --glace-grad-thumb:
+    linear-gradient(180deg, #ffffff 0%, #2fb0c7 100%);
+
+  /* blur / glow budget - one composited layer per surface */
+  --glace-blur-glass: 24px;
+  --glace-blur-soft: 10px;
+  --glace-blur-aurora: 110px;
+  --glace-glow-accent: 0 0 20px 0 rgb(47 176 199 / 32%);
+  --glace-glow-soft: 0 0 14px 0 rgb(47 176 199 / 22%);
+  --glace-glow-strong: 0 6px 26px 0 rgb(20 135 158 / 38%);
+  --glace-glass-bg: #e9fbfdcc;
+
+  /* design-system tokens that do not chain to a colour set */
+  --encore-container-bg: #cdf3f8;
+  --encore-container-hover-bg: #e3fafd;
+  --encore-container-active-bg: #b3ebf2;
+  --encore-container-border-color: #8fdeea;
+  --encore-list-row-bg: transparent;
+  --encore-list-row-hover-bg: #c9f2f8;
+  --encore-list-row-active-bg: #b3ebf2;
+  --encore-list-row-border-bottom: 1px solid #8fdeea;
+  --encore-button-tertiary-color: #0a3b45;
+  --encore-link-color: #0e6f84;
+  --encore-chip-bordered-color: #8fdeea;
+  --encore-focus-outline-color: #14879e;
+  --encore-focus-box-shadow: 0 0 0 2px #14879e40;
+  --encore-box-shadow-color: #8fdeea;
+  --encore-field-box-shadow-color: #8fdeea;
+  --encore-overlay-box-shadow: 0 4px 12px 0 #0a3b4526;
+  --encore-image-background-color: #cdf3f8;
+  --encore-image-color: #5e97a3;
+  --encore-app-semantic-background-color: #b3ebf2;
+  --encore-logo-fill-color: #0e6f84;
+  --encore-logo-artists-fill-color: #14879e;
+  --encore-verified-badge-background: #14879e;
+  --encore-status-indicator-essential-color: #14879e;
+  --encore-border-radius-rounded: 8px;
+  --encore-corner-radius-base: 6px;
+}
+
+/* The base set: page background, cards, text. */
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base: #b3ebf2 !important;
+  --background-elevated-base: #cdf3f8 !important;
+  --background-elevated-highlight: #e3fafd !important;
+  --background-elevated-press: #a8e6ef !important;
+  --background-highlight: #cdf3f8 !important;
+  --background-press: #a8e6ef !important;
+  --background-tinted-base: #8fdeea !important;
+  --background-tinted-highlight: #b3ebf2 !important;
+  --background-tinted-press: #6fd3e4 !important;
+  --decorative-base: #8fdeea !important;
+  --decorative-subdued: #b3ebf2 !important;
+  --essential-base: #0a3b45 !important;
+  --essential-subdued: #5e97a3 !important;
+  --essential-bright-accent: #0e6f84 !important;
+  --essential-negative: #0e6f84 !important;
+  --essential-warning: #0e6f84 !important;
+  --essential-positive: #0e6f84 !important;
+  --essential-announcement: #0e6f84 !important;
+  --text-base: #0a3b45 !important;
+  --text-subdued: #2a6d7a !important;
+  --text-bright-accent: #0e6f84 !important;
+  --text-negative: #0e6f84 !important;
+  --text-warning: #0e6f84 !important;
+  --text-positive: #0e6f84 !important;
+  --text-announcement: #0e6f84 !important;
+}
+
+/* The app frame / sidebar set. */
+.encore-dark-theme .encore-app-frame-set {
+  --background-base: #c9f2f8 !important;
+  --background-elevated-base: #d7f6fa !important;
+  --background-elevated-highlight: #e3fafd !important;
+  --background-elevated-press: #b3ebf2 !important;
+  --background-highlight: #d7f6fa !important;
+  --background-press: #a8e6ef !important;
+  --background-tinted-base: #8fdeea !important;
+  --background-tinted-highlight: #b3ebf2 !important;
+  --background-tinted-press: #6fd3e4 !important;
+  --decorative-base: #8fdeea !important;
+  --decorative-subdued: #b3ebf2 !important;
+  --essential-base: #0a3b45 !important;
+  --essential-subdued: #5e97a3 !important;
+  --essential-bright-accent: #0e6f84 !important;
+  --text-base: #0a3b45 !important;
+  --text-subdued: #2a6d7a !important;
+  --text-bright-accent: #0e6f84 !important;
+}
+
+/* The bright accent set: play button, primary CTAs, toggles. Deep teal ink on
+   the main colour, because pastel on pastel needs the ink to carry it. */
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: #b3ebf2 !important;
+  --background-highlight: #dff7fb !important;
+  --background-press: #8ce2ee !important;
+  --background-elevated-base: #dff7fb !important;
+  --background-elevated-highlight: #f0fdfe !important;
+  --background-tinted-base: #b3ebf2 !important;
+  --background-tinted-highlight: #dff7fb !important;
+  --background-tinted-press: #8ce2ee !important;
+  --decorative-base: #14879e !important;
+  --essential-base: #0a3b45 !important;
+  --essential-subdued: #2a6d7a !important;
+  --essential-bright-accent: #0a3b45 !important;
+  --text-base: #0a3b45 !important;
+  --text-subdued: #0a3b45 !important;
+  --text-bright-accent: #0a3b45 !important;
+}
+
+/* Semantic sets, all kept in the pastel cyan family. */
+.encore-dark-theme .encore-negative-set,
+.encore-dark-theme .encore-positive-set,
+.encore-dark-theme .encore-warning-set,
+.encore-dark-theme .encore-announcement-set {
+  --essential-bright-accent: #0a3b45 !important;
+  --text-base: #0a3b45 !important;
+  --text-subdued: #2a6d7a !important;
+  --text-bright-accent: #0a3b45 !important;
+  --decorative-base: #8ce2ee !important;
+}
+
+/* ------------------------------------------------------------- app surface */
+
+html,
+body {
+  background-color: var(--glace-bg);
+  background-image: var(--glace-grad-page);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--glace-text);
+}
+
+body {
+  accent-color: #14879e;
+}
+
+.Root {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--glace-bg);
+  background-image: var(--glace-grad-page);
+  background-attachment: fixed;
+}
+
+/* Aurora: four blurred cyan blobs behind everything. Fixed, so the wash stays
+   while the list scrolls; `isolation` on .Root keeps the negative z-index
+   above .Root's background and below every row of content. */
+.Root::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(closest-side circle at 24% 14%, #b3ebf2e6 0%, #b3ebf200 100%),
+    radial-gradient(closest-side circle at 80% 8%, #8fdeeacc 0%, #8fdeea00 100%),
+    radial-gradient(closest-side circle at 66% 90%, #6fd3e4cc 0%, #6fd3e400 100%),
+    radial-gradient(closest-side circle at 12% 76%, #ffffffd9 0%, #ffffff00 100%);
+  background-size: 62% 58%, 54% 52%, 70% 66%, 58% 60%;
+  background-position: 0 0, 100% 0, 60% 100%, 0 100%;
+  background-repeat: no-repeat;
+  filter: blur(var(--glace-blur-aurora)) saturate(118%);
+  opacity: 0.85;
+  animation: glace-drift 44s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes glace-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+
+/* A clear band at the top of the content area, so page titles sit on the
+   lightest end of the ramp while the colour deepens toward the player bar. */
+#main::before,
+[role="main"]::before {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 320px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(70% 110% at 50% 0%, #ffffffb3 0%, #ffffff00 100%);
+  filter: blur(50px);
+}
+
+#main > *,
+[role="main"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+#main,
+[role="main"] {
+  background-color: transparent;
+  background-image: var(--glace-grad-main);
+}
+
+/* Spotify paints a per-page gradient over the main view; flatten it so the
+   pastel ramp is what shows through. */
+[data-testid="home-page"],
+[data-testid="home-section-page"],
+[data-testid="home-subfeed-page"],
+[data-testid="playlist-page"],
+[data-testid="album-page"],
+[data-testid="artist-page"],
+[data-testid="track-page"],
+[data-testid="your-episodes-page"] {
+  background-color: transparent;
+  background-image: none;
+}
+
+[data-testid="entity-header"] {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #eafbfdcc 0%, #d7f6fa99 55%, #c2eff533 100%);
+  border-bottom: 1px solid var(--glace-border);
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+[role="navigation"] {
+  background-color: #e9fbfd99;
+  background-image: var(--glace-grad-sidebar);
+  border-right: 1px solid var(--glace-border);
+  backdrop-filter: blur(var(--glace-blur-soft)) saturate(118%);
+}
+
+[data-testid="left-sidebar-footer"] {
+  background-color: #bceef499;
+  background-image: linear-gradient(0deg, #a8e6efb3 0%, #bceef400 100%);
+  border-top: 1px solid #8fdeea66;
+  backdrop-filter: blur(var(--glace-blur-soft));
+}
+
+[data-testid="left-sidebar-legal-links"] {
+  color: #2a6d7a;
+}
+
+[role="navigation"] a,
+[role="navigation"] button {
+  color: var(--glace-text-2);
+  transition: color 140ms ease-out;
+}
+
+[role="navigation"] a:hover,
+[role="navigation"] button:hover {
+  color: var(--glace-text);
+}
+
+/* The selected library row. `aria-current` is set by the app itself. */
+[role="navigation"] [aria-current="page"],
+[role="navigation"] [aria-selected="true"] {
+  background-color: var(--glace-elevated);
+  background-image: linear-gradient(90deg, #6fd3e44d 0%, #b3ebf21f 60%, #cdf3f800 100%);
+  color: var(--glace-text);
+  box-shadow: inset 2px 0 0 0 #14879e;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+[data-testid="topbar"] {
+  background-color: #e9fbfdbf;
+  background-image: linear-gradient(180deg, #f4fdfee6 0%, #e1f9fcb3 100%);
+  border-bottom: 1px solid var(--glace-border);
+  backdrop-filter: blur(var(--glace-blur-glass)) saturate(125%);
+}
+
+[data-testid="topbar-content"],
+[data-testid="topbar-content-wrapper"] {
+  background-color: transparent;
+}
+
+[data-testid="top-bar-forward-button"] {
+  color: var(--glace-text);
+  background-color: var(--glace-surface);
+}
+
+[data-testid="top-bar-forward-button"]:hover {
+  background-color: var(--glace-elevated);
+}
+
+/* ----------------------------------------------------------------- search */
+
+[data-testid="search-modal-input"],
+[role="search"] input,
+input[type="search"],
+input[type="text"] {
+  background-color: var(--glace-surface);
+  background-image: linear-gradient(180deg, #f2fdfe 0%, #dff7fb 100%);
+  color: var(--glace-text);
+  border: 1px solid var(--glace-border);
+  border-radius: 8px;
+  caret-color: #0e6f84;
+}
+
+[data-testid="search-modal-input"]:hover,
+[role="search"] input:hover,
+input[type="search"]:hover,
+input[type="text"]:hover {
+  background-color: var(--glace-elevated);
+  background-image: linear-gradient(180deg, #f8fefe 0%, #e8fbfd 100%);
+  border-color: var(--glace-accent-deep);
+}
+
+[data-testid="search-modal-input"]:focus,
+[role="search"] input:focus,
+input[type="search"]:focus,
+input[type="text"]:focus {
+  background-color: var(--glace-elevated);
+  background-image: linear-gradient(180deg, #f8fefe 0%, #e8fbfd 100%);
+  border-color: #14879e;
+  outline: 2px solid rgb(20 135 158 / 30%);
+  outline-offset: 1px;
+}
+
+input::placeholder,
+[data-testid="search-modal-input"]::placeholder {
+  color: var(--glace-subdued);
+}
+
+[data-testid="search-modal-results"],
+[data-testid="search-tracks-result"],
+[data-testid="assisted-curation-search-results"] {
+  background-color: var(--glace-surface);
+}
+
+[data-testid="no-search-results-view"] {
+  color: var(--glace-text-2);
+}
+
+/* ------------------------------------------------------------------ cards */
+
+[data-testid="card-image-fallback"],
+[data-testid="image-container"],
+[data-testid="cover-art-container"],
+[data-testid="track-artist-link-card"],
+[data-testid="track-artist-link-card-container"],
+[data-testid="top-result-card"],
+[data-testid="chart-category-card"],
+[data-testid="concert-card"],
+[data-testid="on-tour-card"],
+[data-testid="venue-card"],
+[data-testid="skeleton-card"],
+[data-testid="plan-card"],
+[data-testid="campaign-card"] {
+  background-color: var(--glace-surface);
+  background-image: var(--glace-grad-surface);
+  border: 1px solid var(--glace-border);
+  border-radius: 8px;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 200ms ease-out,
+              border-color 160ms ease-out;
+}
+
+[data-testid="card-image-fallback"]:hover,
+[data-testid="track-artist-link-card"]:hover,
+[data-testid="track-artist-link-card-container"]:hover,
+[data-testid="top-result-card"]:hover,
+[data-testid="chart-category-card"]:hover,
+[data-testid="concert-card"]:hover,
+[data-testid="on-tour-card"]:hover,
+[data-testid="venue-card"]:hover {
+  background-color: var(--glace-elevated);
+  background-image: var(--glace-grad-elevated);
+  border-color: var(--glace-accent-deep);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 26px 0 #0a3b451f, var(--glace-glow-soft);
+}
+
+[data-testid="skeleton-card"],
+[data-testid="skeleton-section"] {
+  background-color: var(--glace-surface);
+  background-image: var(--glace-grad-surface);
+}
+
+[role="row"]:hover,
+[data-testid="tracklist-row"]:hover,
+[data-testid="list-row-title"]:hover {
+  background-color: #6fd3e41a;
+  background-image: linear-gradient(90deg, #6fd3e426 0%, #b3ebf20d 70%, #b3ebf200 100%);
+}
+
+[data-testid="list-row-title"],
+[data-testid="tracklist-row"] {
+  color: var(--glace-text);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+button,
+[role="button"] {
+  color: var(--glace-text);
+}
+
+[data-testid="play-button"] {
+  background-color: var(--glace-accent);
+  background-image: var(--glace-grad-accent);
+  color: #0a3b45;
+  box-shadow: 0 2px 14px 0 rgb(20 135 158 / 30%),
+              inset 0 0 0 1px rgb(20 135 158 / 22%);
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.3, 1),
+              box-shadow 180ms ease-out,
+              filter 180ms ease-out;
+}
+
+[data-testid="play-button"]:hover {
+  background-color: var(--glace-accent-bright);
+  background-image: var(--glace-grad-accent-hover);
+  box-shadow: var(--glace-glow-strong), inset 0 0 0 1px rgb(20 135 158 / 35%);
+  transform: translate3d(0, -1px, 0) scale(1.035);
+  filter: brightness(1.02);
+}
+
+[data-testid="play-button"]:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+  box-shadow: 0 0 12px 0 rgb(20 135 158 / 26%);
+  transition-duration: 70ms;
+}
+
+[data-testid="control-button-playpause"]:not([disabled]) {
+  color: var(--glace-text);
+}
+
+[data-testid="play-button"] svg,
+[data-testid="control-button-playpause"] svg {
+  fill: currentColor;
+}
+
+[data-testid="control-button-shuffle"],
+[data-testid="control-button-skip-back"],
+[data-testid="control-button-skip-forward"],
+[data-testid="control-button-repeat"],
+[data-testid="control-button-seek-forward-15"],
+[data-testid="control-button-seek-back-15"],
+[data-testid="control-button-playback-speed"],
+[data-testid="control-button-sleep-timer"],
+[data-testid="context-menu-button"] {
+  color: var(--glace-text-2);
+}
+
+[data-testid="control-button-shuffle"]:hover,
+[data-testid="control-button-skip-back"]:hover,
+[data-testid="control-button-skip-forward"]:hover,
+[data-testid="control-button-repeat"]:hover,
+[data-testid="control-button-seek-forward-15"]:hover,
+[data-testid="control-button-seek-back-15"]:hover,
+[data-testid="context-menu-button"]:hover {
+  color: var(--glace-text);
+}
+
+[data-testid^="control-button-"][aria-checked="true"],
+[data-testid^="control-button-"][aria-pressed="true"] {
+  color: #14879e;
+}
+
+[data-testid="add-button"],
+[data-testid="save-button"] {
+  color: var(--glace-text-2);
+  border-color: var(--glace-border);
+}
+
+[data-testid="add-button"]:hover,
+[data-testid="save-button"]:hover {
+  color: var(--glace-text);
+  border-color: var(--glace-accent-deep);
+}
+
+[data-testid="close-button"] {
+  color: var(--glace-text-2);
+}
+
+[data-testid="close-button"]:hover {
+  color: var(--glace-text);
+  background-color: var(--glace-elevated);
+}
+
+/* ------------------------------------------------------- now-playing bar */
+
+[data-testid="now-playing-bar"] {
+  background-color: #cdf3f8aa;
+  background-image: var(--glace-grad-player);
+  border-top: 1px solid var(--glace-border);
+  backdrop-filter: blur(var(--glace-blur-glass)) saturate(130%);
+  box-shadow: 0 -8px 30px 0 #0a3b4517, inset 0 1px 0 0 #ffffffcc;
+}
+
+[data-testid="now-playing-widget-v2"],
+[data-testid="now-playing-widget-v2-byline"],
+[data-testid="desktop-next-now-playing-bar"] {
+  background-color: transparent;
+  color: var(--glace-text);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a,
+[data-testid="context-item-info-first-row"] a {
+  color: var(--glace-text-2);
+}
+
+[data-testid="now-playing-widget-v2-byline"] a:hover,
+[data-testid="context-item-info-first-row"] a:hover {
+  color: #0e6f84;
+  text-decoration: underline;
+}
+
+[data-testid="context-item-info-second-row"] {
+  color: #2a6d7a;
+}
+
+[data-testid="cover-art-button"]:hover {
+  box-shadow: 0 0 0 1px var(--glace-accent-deep), var(--glace-glow-accent);
+  transition: box-shadow 200ms ease-out;
+}
+
+[data-testid="image-container"],
+[data-testid="cover-art-container"] {
+  box-shadow: inset 0 0 0 1px #14879e26;
+}
+
+/* ------------------------------------------------------ progress / volume */
+
+[data-testid="progress-bar-background"] {
+  background-color: #8fdeea;
+  background-image: none;
+}
+
+[data-testid="progressBarFg"],
+[data-testid="progress-bar-handle"] {
+  background-color: #14879e;
+  background-image: var(--glace-grad-bar);
+  transition: background-image 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+[data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(20 135 158 / 22%);
+  transition: box-shadow 160ms ease-out;
+}
+
+[data-testid="playback-progressbar"]:hover [data-testid="progressBarFg"] {
+  background-color: #14879e;
+  background-image: var(--glace-grad-bar);
+  box-shadow: 0 0 14px 0 rgb(20 135 158 / 40%);
+}
+
+/* ---- volume bar: explicit, idle and hover, no fallback to green ---- */
+
+[data-testid="volume-bar"] {
+  --essential-bright-accent: #14879e !important;
+  --essential-base: #0a3b45 !important;
+  --essential-subdued: #5e97a3 !important;
+  --text-subdued: #2a6d7a !important;
+  --encore-status-indicator-essential-color: #14879e !important;
+  accent-color: #14879e;
+  color: #2a6d7a;
+}
+
+[data-testid="volume-bar"] input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  background-image: none;
+  accent-color: #14879e;
+  color: #14879e;
+  height: 12px;
+  cursor: pointer;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-runnable-track {
+  background-color: #8fdeea;
+  background-image: linear-gradient(90deg, #4fc6da 0%, #2fb0c7 45%, #14879e 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #14879e;
+  background-image: var(--glace-grad-thumb);
+  border: 0;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  box-shadow: 0 0 0 0 rgb(20 135 158 / 0%);
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+[data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background-color: #0e6f84;
+  background-image: var(--glace-grad-accent-hover);
+  box-shadow: 0 0 0 3px rgb(20 135 158 / 22%), 0 0 12px 2px rgb(20 135 158 / 45%);
+  animation: glace-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes glace-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgb(20 135 158 / 22%), 0 0 10px 1px rgb(20 135 158 / 35%);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgb(20 135 158 / 14%), 0 0 18px 3px rgb(20 135 158 / 55%);
+  }
+}
+
+[data-testid="volume-bar"]:hover input[type="range"]::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-runnable-track,
+[data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-runnable-track {
+  background-color: #6fd3e4;
+  background-image: linear-gradient(90deg, #6fd3e4 0%, #14879e 100%);
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-track {
+  background-color: #8fdeea;
+  background-image: linear-gradient(90deg, #4fc6da 0%, #2fb0c7 45%, #14879e 100%);
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-progress {
+  background-color: #14879e;
+  background-image: var(--glace-grad-bar);
+  height: 4px;
+  border-radius: 2px;
+}
+
+[data-testid="volume-bar"] input[type="range"]::-moz-range-thumb {
+  background-color: #14879e;
+  background-image: var(--glace-grad-thumb);
+  border: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+[data-testid="volume-bar"] input[type="range"]:hover::-moz-range-progress,
+[data-testid="volume-bar"] input[type="range"]:focus::-moz-range-progress {
+  background-color: #0e6f84;
+  background-image: linear-gradient(90deg, #6fd3e4 0%, #14879e 100%);
+}
+
+[data-testid="volume-bar"] [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"] [role="slider"],
+[data-testid="volume-bar"] [role="progressbar"] > div:last-child > div {
+  background-color: #14879e;
+  background-image: var(--glace-grad-bar);
+}
+
+[data-testid="volume-bar"]:hover [data-testid="progressBarFg"],
+[data-testid="volume-bar"] [data-testid="progressBarFg"]:hover,
+[data-testid="volume-bar"]:hover [data-testid="progress-bar-handle"],
+[data-testid="volume-bar"]:hover [role="slider"] {
+  background-color: #0e6f84;
+  background-image: linear-gradient(90deg, #6fd3e4 0%, #14879e 100%);
+}
+
+[data-testid="volume-bar"] [role="slider"][aria-valuenow],
+[data-testid="volume-bar"] [data-testid="progress-bar-handle"] {
+  box-shadow: 0 0 0 3px rgb(20 135 158 / 18%);
+}
+
+[data-testid="volume-bar-toggle-mute-button"] {
+  color: var(--glace-text-2);
+}
+
+[data-testid="volume-bar-toggle-mute-button"]:hover {
+  color: var(--glace-text);
+}
+
+/* ---------------------------------------------------------------- panels */
+
+[data-testid="playlist-toolbar"],
+[data-testid="action-bar-row-actions"],
+[data-testid="action-bar-row-trailing"] {
+  background-color: transparent;
+  border-color: var(--glace-border);
+}
+
+[data-testid="lyrics-container"] {
+  background-color: var(--glace-bg);
+  color: var(--glace-text);
+}
+
+[data-testid="lyrics-line-always-visible"] {
+  color: var(--glace-text);
+}
+
+[data-testid="dialog-root"],
+[role="dialog"] {
+  background-color: var(--glace-glass-bg);
+  background-image: linear-gradient(160deg, #f2fdfef2 0%, #e3fafde6 60%, #d3f6faf2 100%);
+  border: 1px solid var(--glace-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px 0 #0a3b4522, inset 0 1px 0 0 #ffffff;
+  backdrop-filter: blur(var(--glace-blur-glass)) saturate(135%);
+}
+
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--glace-glass-bg);
+  background-image: linear-gradient(180deg, #f2fdfef2 0%, #e3fafde6 100%);
+  border: 1px solid var(--glace-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px 0 #0a3b4522, inset 0 1px 0 0 #ffffff;
+  backdrop-filter: blur(var(--glace-blur-glass)) saturate(135%);
+}
+
+[role="menuitem"],
+[role="option"] {
+  transition: background-image 140ms ease-out, color 120ms ease-out;
+}
+
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: var(--glace-surface);
+  background-image: linear-gradient(90deg, #6fd3e426 0%, #e3fafd00 100%);
+  color: var(--glace-text);
+}
+
+[role="tooltip"] {
+  background-color: #f2fdfef2;
+  background-image: linear-gradient(180deg, #f8fefe 0%, #e3fafd 100%);
+  color: var(--glace-text);
+  border: 1px solid var(--glace-border);
+  box-shadow: 0 6px 18px 0 #0a3b451f, var(--glace-glow-soft);
+  backdrop-filter: blur(var(--glace-blur-soft)) saturate(130%);
+}
+
+/* -------------------------------------------------------------- scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #6fd3e4 #e1f9fc;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: #e1f9fc;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #6fd3e4;
+  background-image: linear-gradient(180deg, #7fd9e8 0%, #4fc6da 60%, #2fb0c7 100%);
+  border: 2px solid #e1f9fc;
+  border-radius: 6px;
+  transition: box-shadow 160ms ease-out;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #2fb0c7;
+  background-image: linear-gradient(180deg, #4fc6da 0%, #14879e 100%);
+  box-shadow: inset 0 0 6px 0 #0a3b4555;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: #14879e;
+  background-image: linear-gradient(180deg, #2fb0c7 0%, #0e6f84 100%);
+  box-shadow: inset 0 0 8px 0 #0a3b4577;
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: #e1f9fc;
+}
+
+/* -------------------------------------------------------------- selection */
+
+::selection {
+  background-color: #8fdeea;
+  color: #0a3b45;
+}
+
+::-moz-selection {
+  background-color: #8fdeea;
+  color: #0a3b45;
+}
+
+/* ------------------------------------------------------------------ focus */
+
+:focus-visible {
+  outline: 2px solid #14879e;
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--glace-text);
+  transition: color 140ms ease-out;
+}
+
+a:hover {
+  color: #0e6f84;
+}
+
+/* ------------------------------------------------------------- motion off */
+
+@media (prefers-reduced-motion: reduce) {
+  .Root::before,
+  [data-testid="volume-bar"] input[type="range"]:hover::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:active::-webkit-slider-thumb,
+  [data-testid="volume-bar"] input[type="range"]:focus-visible::-webkit-slider-thumb {
+    animation: none;
+  }
+
+  [data-testid="play-button"],
+  [data-testid="play-button"]:hover,
+  [data-testid="play-button"]:active,
+  [data-testid="card-image-fallback"]:hover,
+  [data-testid="track-artist-link-card"]:hover,
+  [data-testid="track-artist-link-card-container"]:hover,
+  [data-testid="top-result-card"]:hover,
+  [data-testid="chart-category-card"]:hover,
+  [data-testid="concert-card"]:hover,
+  [data-testid="on-tour-card"]:hover,
+  [data-testid="venue-card"]:hover {
+    transform: none;
+    transition: none;
+  }
+}
