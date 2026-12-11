@@ -1,0 +1,8 @@
+# Pétille: a holographic soda behind Spotify.
+
+id = "petille"
+name = "Pétille"
+version = "1.0.0"
+author = "spacetify"
+description = "A holographic soda: iridescent bubbles rising, sparkles that fizz, a liquid rainbow background and light running around the panels."
+spacetify = ">=0.2.0"

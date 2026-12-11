@@ -9915,6 +9915,7 @@
       "author": "Xem",
       "version": "1.0.0",
       "description": "A light theme in pastel cyan, with deep teal text.",
+      "description_fr": "Un thème clair cyan pastel, avec un texte bleu canard foncé.",
       "path": "gallery/mods/glace",
       "files": [
         {
@@ -9937,7 +9938,6 @@
         "text": "#0a3b45",
         "accent": "#b3ebf2"
       },
-      "description_fr": "Un thème clair cyan pastel, avec un texte bleu canard foncé.",
       "showcase": {
         "images": [
           {
@@ -10074,6 +10074,7 @@
       "author": "Xem",
       "version": "2.0.0",
       "description": "Saturated candy pink surfaces, bubblegum accents and warm white text.",
+      "description_fr": "Des surfaces rose bonbon saturé, des touches chewing-gum et un texte blanc chaud.",
       "path": "gallery/mods/bubblegum",
       "files": [
         {
@@ -10096,7 +10097,6 @@
         "text": "#fff4f9",
         "accent": "#ff5fa8"
       },
-      "description_fr": "Des surfaces rose bonbon saturé, des touches chewing-gum et un texte blanc chaud.",
       "showcase": {
         "images": [
           {
@@ -10115,6 +10115,74 @@
         "tags": [
           "pink",
           "colorful"
+        ]
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "petille",
+      "kind": "theme",
+      "name": "Pétille",
+      "author": "spacetify",
+      "version": "1.0.0",
+      "description": "A holographic soda: iridescent bubbles rising, sparkles that fizz, a liquid rainbow background and light running around the panels.",
+      "description_fr": "Des petites bulles c'est mignon",
+      "path": "gallery/mods/petille",
+      "files": [
+        {
+          "path": "assets/bubbles.svg",
+          "sha256": "eb9678b640f18482b26214fd2e9e524b6055cfff424cbfc34c8eb6f7c5f97c36"
+        },
+        {
+          "path": "assets/fizz.svg",
+          "sha256": "dcaabb1f6d718138ee83eb6772514d566225f3c0ced0a173e9efc95754665296"
+        },
+        {
+          "path": "assets/sparkles.svg",
+          "sha256": "0f7421c8bdeb2a5f89117506e0da5d26587bf79817837f6bb68e0784c5cbea06"
+        },
+        {
+          "path": "colors.toml",
+          "sha256": "c2bc0caeb306a7f614c87476d0b0b34dab0cff3245cf88edd9a8ae6a955aa6f6"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "d9e89a774a8a65e30d3d973153af4e8628d5bd0b7843a0dd9d3dd17cef7eedb0"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "2fe740a1e849309abe296437ed823ec548e91ed829d83e29a2349ecf57521e78"
+        }
+      ],
+      "preview": {
+        "frame": "#06050b",
+        "background": "#0d0b16",
+        "highlight": "#1e1a2e",
+        "text": "#fbf4ff",
+        "accent": "#ff9be8"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "7622f13e1ee887d74db326e654966cfbd5f3f41f6e44811a0c37c5fee0480a5b"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "7bd6b34b0586b7ebc3ebd2b3985a568d9a9e3dd2fc4b79fa471acfaf7fb7e2fc"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "da3889d0f93656a26c739eb7ce970242d6e9f244a4722650a21ff49422ecdb89"
+        },
+        "tags": [
+          "animated",
+          "dark",
+          "holographic",
+          "bubbles",
+          "iridescent",
+          "pink"
         ]
       },
       "updated": "2026-12-11"
