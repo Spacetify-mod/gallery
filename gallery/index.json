@@ -9855,6 +9855,58 @@
         ]
       },
       "updated": "2026-12-10"
+    },
+    {
+      "id": "rose",
+      "kind": "theme",
+      "name": "Rose",
+      "author": "Xem",
+      "version": "1.0.0",
+      "description": "Deep rose surfaces with magenta accents and a blush highlight.",
+      "description_fr": "Des surfaces rose profond, des touches magenta et un éclat rosé.",
+      "path": "gallery/mods/rose",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "70ed1a40e9bf047318d8b5075ef0cd481d5b99c9810399a5f86952433123dc2b"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "491c657c15ae2646e21736a1e07c14be7d86c6c5263e07230b97cfd5f2708bb6"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "18cbb671e9abf7b31277999d897988e9669fdcac31863212e0e7a5be4b16a289"
+        }
+      ],
+      "preview": {
+        "frame": "#14030b",
+        "background": "#1c0510",
+        "highlight": "#2b0819",
+        "text": "#fff0f6",
+        "accent": "#e01e6b"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "85ef6bbfecde5a9a8f9bb15d59fc01e6901d9d235794f122b6b135f9291b6e84"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "84d79c4b44321c50868f417df97347a9e23a802d6bd1f14b54fa889926ac2525"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "c2ccd2e0d0dd68d38846a6efe706d8fa9de6df6f7b7cabbbfc8f0569f74ae749"
+        },
+        "tags": [
+          "dark",
+          "pink"
+        ]
+      },
+      "updated": "2026-12-11"
     }
   ]
 }
