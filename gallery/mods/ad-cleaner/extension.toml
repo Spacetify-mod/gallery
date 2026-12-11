@@ -1,0 +1,12 @@
+﻿id = "ad-cleaner"
+name = "Spacetify Ad Cleaner"
+version = "1.0.0"
+author = "Community"
+description = "Hides detectable advertising elements in Spotify."
+spacetify = ">=0.2.0"
+selectors = [
+  '[data-testid*="ad-slot" i]',
+  '[data-testid*="advert" i]',
+  '[data-testid*="sponsor" i]',
+  '[aria-label*="advertisement" i]'
+]

@@ -10186,6 +10186,26 @@
         ]
       },
       "updated": "2026-12-11"
+    },
+    {
+      "id": "ad-cleaner",
+      "kind": "extension",
+      "name": "Spacetify Ad Cleaner",
+      "author": "Community",
+      "version": "1.0.0",
+      "description": "Hides detectable advertising elements in Spotify.",
+      "path": "gallery/mods/ad-cleaner",
+      "files": [
+        {
+          "path": "extension.toml",
+          "sha256": "2d3af16f39fc8a33b0155318f2905fced65768039bad6fa2107653c181e44a45"
+        },
+        {
+          "path": "main.js",
+          "sha256": "37f9b35ea24f7ccda6c5e0e1cc127b94600035617460d0be242cadbf164cbd39"
+        }
+      ],
+      "updated": "2026-12-11"
     }
   ]
 }
