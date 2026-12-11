@@ -9809,8 +9809,8 @@
       "name": "Sunset",
       "author": "Xem",
       "version": "1.0.0",
-      "description": "Sunset sky theme: violet dusk at the top of the window, gold at the horizon",
-      "description_fr": "Thème « ciel au coucher du soleil » : crépuscule violet en haut de la fenêtre, doré à l’horizon",
+      "description": "A sunset sky: violet dusk at the top of the window, gold at the horizon.",
+      "description_fr": "Un ciel de coucher de soleil : crépuscule violet en haut de la fenêtre, doré à l'horizon.",
       "path": "gallery/mods/sunset",
       "files": [
         {
@@ -9832,6 +9832,27 @@
         "highlight": "#33152c",
         "text": "#fff0e2",
         "accent": "#e8541a"
+      },
+      "showcase": {
+        "images": [
+          {
+            "path": "showcase/1-home.webp",
+            "sha256": "13b9714cf3fae829a052eb87688cd0c890d9b7d7b8e4268a0eb459538e14c24c"
+          }
+        ],
+        "about": {
+          "path": "showcase/about.md",
+          "sha256": "d8c1b4a620ed51c5de527d053dacc7908bb84f69061d2d09bc28d9997d46220a"
+        },
+        "about_fr": {
+          "path": "showcase/about.fr.md",
+          "sha256": "2c881ebc9faa05cde8855bb0eaef142c6d85c5301950e876ecd94ff7609e059d"
+        },
+        "tags": [
+          "dark",
+          "orange",
+          "gradient"
+        ]
       },
       "updated": "2026-12-10"
     }
