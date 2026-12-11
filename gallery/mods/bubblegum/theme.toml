@@ -1,0 +1,24 @@
+# Bubblegum: saturated candy pink, gum accents, warm white ink.
+#
+# The manifest shape spacetify 0.6.1 loads: flat top-level keys.
+# Six fields, all mandatory, nothing else tolerated.
+# The colour map lives in colors.toml, the surface rules in theme.css.
+#
+# Palette
+#   background        #c4115f
+#   surface / cards   #d4156a
+#   elevated surface  #e01b74
+#   accent            #ff5fa8
+#   accent bright     #ff8ec4
+#   hot               #ff2d87
+#   text primary      #fff4f9
+#   text secondary    #ffd2e6
+#   subdued           #ff9ec9
+#   border            #ff6fb0
+
+id = "bubblegum"
+name = "Bubblegum"
+version = "2.0.0"
+author = "Xem"
+description = "Saturated candy pink: #c4115f surfaces, #ff5fa8 gum accents, warm white ink"
+spacetify = ">=0.2.0"
