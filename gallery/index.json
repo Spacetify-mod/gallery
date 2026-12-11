@@ -9749,6 +9749,38 @@
         ]
       },
       "updated": "2026-12-08"
+    },
+    {
+      "id": "violet",
+      "kind": "theme",
+      "name": "Violet",
+      "author": "Xem",
+      "version": "1.0.0",
+      "description": "Deep violet and black for Spotify: a three-tier color gradient, frosted glass surfaces, an animated aurora, and violet accents wherever Spotify typically uses green.",
+      "description_fr": "Violet profond et noir pour Spotify : rampe de couleurs à trois étages, surfaces en verre flouté, aurora animée et accents violets partout où Spotify met du vert.",
+      "path": "gallery/mods/violet",
+      "files": [
+        {
+          "path": "colors.toml",
+          "sha256": "18d2d584014a0ee4e98ba146968c15dfb5e0f6aae513b701db7be9960d937623"
+        },
+        {
+          "path": "theme.css",
+          "sha256": "9060c439cba4f74684fca1e20671671012ddddb84d0f0b19324d7fd73912afe9"
+        },
+        {
+          "path": "theme.toml",
+          "sha256": "0874b7c2bb05d227a3081a3b157b86b774db2bdc3f589a4226fa544f0e399798"
+        }
+      ],
+      "preview": {
+        "frame": "#080010",
+        "background": "#0d0014",
+        "highlight": "#1a0a24",
+        "text": "#ede0f5",
+        "accent": "#6b1fb0"
+      },
+      "updated": "2026-12-10"
     }
   ]
 }
